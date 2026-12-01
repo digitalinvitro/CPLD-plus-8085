@@ -1,0 +1,76 @@
+WARNING: /home/z/my-project/scripts/cpld8085/tb_exec_v4.vh:334: $readmemh(scripts/memh/test_RAM.memh): Not enough words in the file for the requested range [0:65535].
+=== СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[20000] ИНДИКАТОР: seg=ff dig=f
+[20000] ИНДИКАТОР: seg=ff dig=f
+[20000] КЛАВИАТУРА: kbcol=0000 snd=0
+[2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
+[3540000] READ 0000 -> byte=f3 (bus_reg=f3 state=0 busD=f3 busA=00)
+[4500000] READ 0001 -> byte=3e (bus_reg=3e state=0 busD=3e busA=01)
+[5460000] READ 0002 -> byte=a5 (bus_reg=a5 state=0 busD=a5 busA=02)
+[6420000] READ 0003 -> byte=32 (bus_reg=32 state=0 busD=32 busA=03)
+[7380000] READ 0004 -> byte=02 (bus_reg=02 state=0 busD=02 busA=04)
+[8340000] READ 0005 -> byte=80 (bus_reg=80 state=0 busD=80 busA=05)
+[8940000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[9140000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[9420000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[9510000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[9580000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[9740000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[9740000] SRAM WRITE addr=08002 data=a5 (/WE=160000 пс, окон с X-адресом: 0)
+[9950000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[11220000] READ 0006 -> byte=00 (bus_reg=00 state=0 busD=00 busA=06)
+[12180000] READ 0007 -> byte=00 (bus_reg=00 state=0 busD=00 busA=07)
+[13140000] READ 0008 -> byte=3a (bus_reg=3a state=0 busD=3a busA=08)
+[14100000] READ 0009 -> byte=02 (bus_reg=02 state=0 busD=02 busA=09)
+[15060000] READ 000a -> byte=80 (bus_reg=80 state=0 busD=80 busA=0a)
+[16020000] READ 8002 -> byte=a5 (bus_reg=a5 state=0 busD=a5 busA=02)
+[16980000] READ 000b -> byte=fe (bus_reg=fe state=0 busD=fe busA=0b)
+[17940000] READ 000c -> byte=a5 (bus_reg=a5 state=0 busD=a5 busA=0c)
+[18900000] READ 000d -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=0d)
+[19860000] READ 000e -> byte=1b (bus_reg=1b state=0 busD=1b busA=0e)
+[20820000] READ 000f -> byte=00 (bus_reg=00 state=0 busD=00 busA=0f)
+[21780000] READ 0010 -> byte=16 (bus_reg=16 state=0 busD=16 busA=10)
+[22740000] READ 0011 -> byte=73 (bus_reg=73 state=0 busD=73 busA=11)
+[23700000] READ 0012 -> byte=1e (bus_reg=1e state=0 busD=1e busA=12)
+[24660000] READ 0013 -> byte=77 (bus_reg=77 state=0 busD=77 busA=13)
+[25620000] READ 0014 -> byte=26 (bus_reg=26 state=0 busD=26 busA=14)
+[26580000] READ 0015 -> byte=6d (bus_reg=6d state=0 busD=6d busA=15)
+[27540000] READ 0016 -> byte=2e (bus_reg=2e state=0 busD=2e busA=16)
+[28500000] READ 0017 -> byte=6d (bus_reg=6d state=0 busD=6d busA=17)
+[29460000] READ 0018 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=18)
+[30420000] READ 0019 -> byte=23 (bus_reg=23 state=0 busD=23 busA=19)
+[31380000] READ 001a -> byte=00 (bus_reg=00 state=0 busD=00 busA=1a)
+[32340000] READ 0023 -> byte=7d (bus_reg=7d state=0 busD=7d busA=23)
+[33300000] READ 0024 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=24)
+[34260000] READ 0025 -> byte=01 (bus_reg=01 state=0 busD=01 busA=25)
+[34900000] ИНДИКАТОР: seg=6d dig=f
+[36500000] READ 0026 -> byte=0f (bus_reg=0f state=0 busD=0f busA=26)
+[37460000] READ 0027 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=27)
+[38420000] READ 0028 -> byte=01 (bus_reg=01 state=0 busD=01 busA=28)
+[39060000] ИНДИКАТОР: seg=b6 dig=f
+[40660000] READ 0029 -> byte=0f (bus_reg=0f state=0 busD=0f busA=29)
+[41620000] READ 002a -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=2a)
+[42580000] READ 002b -> byte=01 (bus_reg=01 state=0 busD=01 busA=2b)
+[43220000] ИНДИКАТОР: seg=5b dig=f
+[44820000] READ 002c -> byte=0f (bus_reg=0f state=0 busD=0f busA=2c)
+[45780000] READ 002d -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=2d)
+[46740000] READ 002e -> byte=01 (bus_reg=01 state=0 busD=01 busA=2e)
+[47380000] ИНДИКАТОР: seg=ad dig=f
+[48980000] READ 002f -> byte=0f (bus_reg=0f state=0 busD=0f busA=2f)
+[49940000] READ 0030 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=30)
+[50900000] READ 0031 -> byte=01 (bus_reg=01 state=0 busD=01 busA=31)
+[51540000] ИНДИКАТОР: seg=d6 dig=f
+[53140000] READ 0032 -> byte=0f (bus_reg=0f state=0 busD=0f busA=32)
+[54100000] READ 0033 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=33)
+[55700000] ИНДИКАТОР: seg=6b dig=f
+[59860000] ИНДИКАТОР: seg=b5 dig=f
+[67860000] ИНДИКАТОР: seg=b5 dig=0
+[72020000] ИНДИКАТОР: seg=6d dig=0
+[76180000] ИНДИКАТОР: seg=b6 dig=0
+[80340000] ИНДИКАТОР: seg=5b dig=0
+[84500000] ИНДИКАТОР: seg=ad dig=0
+[88660000] ИНДИКАТОР: seg=d6 dig=0
+[92820000] ИНДИКАТОР: seg=6b dig=0
+[96980000] ИНДИКАТОР: seg=b5 dig=0
+=== ИТОГ: инструкций=48, UNMODELED=0, SOD-фронтов=0 ===
+/home/z/my-project/scripts/cpld8085/tb_exec_v4.vh:342: $finish called at 102420000 (1ps)

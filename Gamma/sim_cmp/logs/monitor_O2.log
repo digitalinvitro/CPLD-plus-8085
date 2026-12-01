@@ -1,0 +1,136 @@
+=== СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[20000] ИНДИКАТОР: seg=ff dig=f
+[20000] ИНДИКАТОР: seg=ff dig=f
+[20000] КЛАВИАТУРА: kbcol=0000 snd=0
+[2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
+[3540000] READ 0000 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=00)
+[4500000] READ 0001 -> byte=00 (bus_reg=00 state=0 busD=00 busA=01)
+[5460000] READ 0002 -> byte=01 (bus_reg=01 state=0 busD=01 busA=02)
+[6420000] READ 0100 -> byte=f3 (bus_reg=f3 state=0 busD=f3 busA=00)
+[7380000] READ 0101 -> byte=31 (bus_reg=31 state=0 busD=31 busA=01)
+[8340000] READ 0102 -> byte=e0 (bus_reg=e0 state=0 busD=e0 busA=02)
+[9300000] READ 0103 -> byte=ff (bus_reg=ff state=0 busD=ff busA=03)
+[10260000] READ 0104 -> byte=3e (bus_reg=3e state=0 busD=3e busA=04)
+[11220000] READ 0105 -> byte=0f (bus_reg=0f state=0 busD=0f busA=05)
+[12180000] READ 0106 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=06)
+[13140000] READ 0107 -> byte=02 (bus_reg=02 state=0 busD=02 busA=07)
+[15380000] READ 0108 -> byte=af (bus_reg=af state=0 busD=af busA=08)
+[16340000] READ 0109 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=09)
+[17300000] READ 010a -> byte=04 (bus_reg=04 state=0 busD=04 busA=0a)
+[19540000] READ 010b -> byte=32 (bus_reg=32 state=0 busD=32 busA=0b)
+[20500000] READ 010c -> byte=e5 (bus_reg=e5 state=0 busD=e5 busA=0c)
+[21460000] READ 010d -> byte=ff (bus_reg=ff state=0 busD=ff busA=0d)
+[22020000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[22260000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[22500000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[22630000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[22660000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[22820000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[22820000] SRAM WRITE addr=0ffe5 data=00 (/WE=160000 пс, окон с X-адресом: 0)
+[23030000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[24020000] READ 010e -> byte=3e (bus_reg=3e state=0 busD=3e busA=0e)
+[24980000] READ 010f -> byte=80 (bus_reg=80 state=0 busD=80 busA=0f)
+[25940000] READ 0110 -> byte=32 (bus_reg=32 state=0 busD=32 busA=10)
+[26900000] READ 0111 -> byte=e4 (bus_reg=e4 state=0 busD=e4 busA=11)
+[27860000] READ 0112 -> byte=ff (bus_reg=ff state=0 busD=ff busA=12)
+[28420000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[28660000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[28900000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[29030000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[29060000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[29220000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[29220000] SRAM WRITE addr=0ffe4 data=80 (/WE=160000 пс, окон с X-адресом: 0)
+[29430000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[30420000] READ 0113 -> byte=3e (bus_reg=3e state=0 busD=3e busA=13)
+[31380000] READ 0114 -> byte=ff (bus_reg=ff state=0 busD=ff busA=14)
+[32340000] READ 0115 -> byte=32 (bus_reg=32 state=0 busD=32 busA=15)
+[33300000] READ 0116 -> byte=ec (bus_reg=ec state=0 busD=ec busA=16)
+[34260000] READ 0117 -> byte=ff (bus_reg=ff state=0 busD=ff busA=17)
+[34820000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[35060000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[35300000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[35430000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[35460000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[35620000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[35620000] SRAM WRITE addr=0ffec data=ff (/WE=160000 пс, окон с X-адресом: 0)
+[35830000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[36820000] READ 0118 -> byte=3e (bus_reg=3e state=0 busD=3e busA=18)
+[37780000] READ 0119 -> byte=c0 (bus_reg=c0 state=0 busD=c0 busA=19)
+[38740000] READ 011a -> byte=30 (bus_reg=30 state=0 busD=30 busA=1a)
+[39700000] READ 011b -> byte=cd (bus_reg=cd state=0 busD=cd busA=1b)
+[40660000] READ 011c -> byte=fe (bus_reg=fe state=0 busD=fe busA=1c)
+[41620000] READ 011d -> byte=05 (bus_reg=05 state=0 busD=05 busA=1d)
+[42180000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[42420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[42660000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[42790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[42820000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[42980000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[42980000] SRAM WRITE addr=0ffdf data=01 (/WE=160000 пс, окон с X-адресом: 0)
+[43190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[43780000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[44020000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[44260000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[44390000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[44420000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[44580000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[44580000] SRAM WRITE addr=0ffde data=1e (/WE=160000 пс, окон с X-адресом: 0)
+[44790000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[45780000] READ 05fe -> byte=0e (bus_reg=0e state=0 busD=0e busA=fe)
+[46740000] READ 05ff -> byte=3c (bus_reg=3c state=0 busD=3c busA=ff)
+[47700000] READ 0600 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=00)
+[48660000] READ 0601 -> byte=ec (bus_reg=ec state=0 busD=ec busA=01)
+[49620000] READ 0602 -> byte=05 (bus_reg=05 state=0 busD=05 busA=02)
+[50580000] READ 05ec -> byte=3e (bus_reg=3e state=0 busD=3e busA=ec)
+[51540000] READ 05ed -> byte=80 (bus_reg=80 state=0 busD=80 busA=ed)
+[52500000] READ 05ee -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=ee)
+[53460000] READ 05ef -> byte=04 (bus_reg=04 state=0 busD=04 busA=ef)
+[55700000] READ 05f0 -> byte=cd (bus_reg=cd state=0 busD=cd busA=f0)
+[56660000] READ 05f1 -> byte=9b (bus_reg=9b state=0 busD=9b busA=f1)
+[57620000] READ 05f2 -> byte=05 (bus_reg=05 state=0 busD=05 busA=f2)
+[58180000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[58420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[58660000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[58790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[58820000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[58980000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[58980000] SRAM WRITE addr=0ffdd data=05 (/WE=160000 пс, окон с X-адресом: 0)
+[59190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[59780000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[60020000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[60260000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[60390000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[60420000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[60580000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[60580000] SRAM WRITE addr=0ffdc data=f3 (/WE=160000 пс, окон с X-адресом: 0)
+[60790000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[61780000] READ 059b -> byte=3e (bus_reg=3e state=0 busD=3e busA=9b)
+[62740000] READ 059c -> byte=80 (bus_reg=80 state=0 busD=80 busA=9c)
+[63700000] READ 059d -> byte=3d (bus_reg=3d state=0 busD=3d busA=9d)
+[63700000] *** UNMODELED opcode 3d @0000059d - поведение ЦП далее не моделируется честно
+[64660000] READ 059e -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=9e)
+[65620000] READ 059f -> byte=9d (bus_reg=9d state=0 busD=9d busA=9f)
+[66580000] READ 05a0 -> byte=05 (bus_reg=05 state=0 busD=05 busA=a0)
+[67540000] READ 05a1 -> byte=c9 (bus_reg=c9 state=0 busD=c9 busA=a1)
+[68500000] READ ffdc -> byte=f3 (bus_reg=f3 state=0 busD=f3 busA=dc)
+[69460000] READ ffdd -> byte=05 (bus_reg=05 state=0 busD=05 busA=dd)
+[70420000] READ 05f3 -> byte=af (bus_reg=af state=0 busD=af busA=f3)
+[77060000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[77540000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[77700000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[77860000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[77860000] SRAM WRITE addr=0ffdd data=05 (/WE=160000 пс, окон с X-адресом: 0)
+[78660000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[79140000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[79300000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[79460000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[79460000] SRAM WRITE addr=0ffdc data=f9 (/WE=160000 пс, окон с X-адресом: 0)
+[82580000] *** UNMODELED opcode 3d @0000059d - поведение ЦП далее не моделируется честно
+[100740000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+[101220000] FSM: state=5 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[101380000] FSM: state=6 HOLD=1 WE_n=0 OE_n=1 CS_n=0
+[101540000] FSM: state=7 HOLD=1 WE_n=1 OE_n=1 CS_n=0
+[101540000] SRAM WRITE addr=0ffdd data=05 (/WE=160000 пс, окон с X-адресом: 0)
+[102340000] FSM: state=4 HOLD=0 WE_n=1 OE_n=1 CS_n=0
+=== ИТОГ: инструкций=36, UNMODELED=2, SOD-фронтов=0 ===
+/home/z/my-project/scripts/cpld8085/tb_exec_v4.vh:342: $finish called at 102790000 (1ps)
