@@ -1,0 +1,131 @@
+=== СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
+[3540000] READ 0000 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=00)
+[4500000] READ 0001 -> byte=00 (bus_reg=00 state=0 busD=00 busA=01)
+[5460000] READ 0002 -> byte=01 (bus_reg=01 state=0 busD=01 busA=02)
+[6420000] READ 0100 -> byte=f3 (bus_reg=f3 state=0 busD=f3 busA=00)
+[7380000] READ 0101 -> byte=31 (bus_reg=31 state=0 busD=31 busA=01)
+[8340000] READ 0102 -> byte=e0 (bus_reg=e0 state=0 busD=e0 busA=02)
+[9300000] READ 0103 -> byte=ff (bus_reg=ff state=0 busD=ff busA=03)
+[10260000] READ 0104 -> byte=3e (bus_reg=3e state=0 busD=3e busA=04)
+[11220000] READ 0105 -> byte=0f (bus_reg=0f state=0 busD=0f busA=05)
+[12180000] READ 0106 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=06)
+[13140000] READ 0107 -> byte=02 (bus_reg=02 state=0 busD=02 busA=07)
+[15380000] READ 0108 -> byte=af (bus_reg=af state=0 busD=af busA=08)
+[16340000] READ 0109 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=09)
+[17300000] READ 010a -> byte=04 (bus_reg=04 state=0 busD=04 busA=0a)
+[19540000] READ 010b -> byte=32 (bus_reg=32 state=0 busD=32 busA=0b)
+[20500000] READ 010c -> byte=e5 (bus_reg=e5 state=0 busD=e5 busA=0c)
+[21460000] READ 010d -> byte=ff (bus_reg=ff state=0 busD=ff busA=0d)
+[22260000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[22630000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[23030000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[24020000] READ 010e -> byte=3e (bus_reg=3e state=0 busD=3e busA=0e)
+[24980000] READ 010f -> byte=80 (bus_reg=80 state=0 busD=80 busA=0f)
+[25940000] READ 0110 -> byte=32 (bus_reg=32 state=0 busD=32 busA=10)
+[26900000] READ 0111 -> byte=e4 (bus_reg=e4 state=0 busD=e4 busA=11)
+[27860000] READ 0112 -> byte=ff (bus_reg=ff state=0 busD=ff busA=12)
+[28660000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[29030000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[29430000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[30420000] READ 0113 -> byte=3e (bus_reg=3e state=0 busD=3e busA=13)
+[31380000] READ 0114 -> byte=ff (bus_reg=ff state=0 busD=ff busA=14)
+[32340000] READ 0115 -> byte=32 (bus_reg=32 state=0 busD=32 busA=15)
+[33300000] READ 0116 -> byte=ec (bus_reg=ec state=0 busD=ec busA=16)
+[34260000] READ 0117 -> byte=ff (bus_reg=ff state=0 busD=ff busA=17)
+[35060000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[35430000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[35830000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[36820000] READ 0118 -> byte=3e (bus_reg=3e state=0 busD=3e busA=18)
+[37780000] READ 0119 -> byte=c0 (bus_reg=c0 state=0 busD=c0 busA=19)
+[38740000] READ 011a -> byte=30 (bus_reg=30 state=0 busD=30 busA=1a)
+[39700000] READ 011b -> byte=cd (bus_reg=cd state=0 busD=cd busA=1b)
+[40660000] READ 011c -> byte=6d (bus_reg=6d state=0 busD=6d busA=1c)
+[41620000] READ 011d -> byte=06 (bus_reg=06 state=0 busD=06 busA=1d)
+[42420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[42790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[43190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[44020000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[44390000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[44790000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[45780000] READ 066d -> byte=0e (bus_reg=0e state=0 busD=0e busA=6d)
+[46740000] READ 066e -> byte=01 (bus_reg=01 state=0 busD=01 busA=6e)
+[47700000] READ 066f -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=6f)
+[48660000] READ 0670 -> byte=5b (bus_reg=5b state=0 busD=5b busA=70)
+[49620000] READ 0671 -> byte=06 (bus_reg=06 state=0 busD=06 busA=71)
+[50580000] READ 065b -> byte=3e (bus_reg=3e state=0 busD=3e busA=5b)
+[51540000] READ 065c -> byte=80 (bus_reg=80 state=0 busD=80 busA=5c)
+[52500000] READ 065d -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=5d)
+[53460000] READ 065e -> byte=04 (bus_reg=04 state=0 busD=04 busA=5e)
+[54060000] SND: 1
+[55700000] READ 065f -> byte=cd (bus_reg=cd state=0 busD=cd busA=5f)
+[56660000] READ 0660 -> byte=f8 (bus_reg=f8 state=0 busD=f8 busA=60)
+[57620000] READ 0661 -> byte=05 (bus_reg=05 state=0 busD=05 busA=61)
+[58420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[58790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[59190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[60020000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[60390000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[60790000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[61780000] READ 05f8 -> byte=3e (bus_reg=3e state=0 busD=3e busA=f8)
+[62740000] READ 05f9 -> byte=08 (bus_reg=08 state=0 busD=08 busA=f9)
+[63700000] READ 05fa -> byte=3d (bus_reg=3d state=0 busD=3d busA=fa)
+[64660000] READ 05fb -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=fb)
+[65620000] READ 05fc -> byte=fa (bus_reg=fa state=0 busD=fa busA=fc)
+[66580000] READ 05fd -> byte=05 (bus_reg=05 state=0 busD=05 busA=fd)
+[67540000] READ 05fa -> byte=3d (bus_reg=3d state=0 busD=3d busA=fa)
+[68500000] READ 05fb -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=fb)
+[99820000] SND: 0
+[299180000] ИНДИКАТОР: seg=88 dig=1111
+[301500000] КЛАВИАТУРА: нажата K(col=3,row=2)
+[304300000] ИНДИКАТОР: seg=88 dig=0111
+[307500000] IN 04h ОК: D4..D0=00100 (разряд 0111, col=1000)
+[360300000] ИНДИКАТОР: seg=88 dig=1111
+[368300000] ИНДИКАТОР: seg=c6 dig=1111
+[373420000] ИНДИКАТОР: seg=c6 dig=1011
+[376620000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
+[429420000] ИНДИКАТОР: seg=c6 dig=1111
+[437420000] ИНДИКАТОР: seg=a1 dig=1111
+[442540000] ИНДИКАТОР: seg=a1 dig=1101
+[445740000] IN 04h ОК: D4..D0=00000 (разряд 1101, col=0010)
+[498540000] ИНДИКАТОР: seg=a1 dig=1111
+[506540000] ИНДИКАТОР: seg=86 dig=1111
+[511660000] ИНДИКАТОР: seg=86 dig=1110
+[514860000] IN 04h ОК: D4..D0=00000 (разряд 1110, col=0001)
+[567660000] ИНДИКАТОР: seg=86 dig=1111
+[746220000] SND: 1
+[791980000] SND: 0
+[842540000] SND: 1
+[888300000] SND: 0
+[938860000] SND: 1
+[984620000] SND: 0
+[2301500000] КЛАВИАТУРА: отпущена K(col=3,row=2)
+[10895660000] ИНДИКАТОР: seg=8c dig=1111
+[10900780000] ИНДИКАТОР: seg=8c dig=0111
+[10903980000] IN 04h ОК: D4..D0=00000 (разряд 0111, col=1000)
+[10956780000] ИНДИКАТОР: seg=8c dig=1111
+[10964780000] ИНДИКАТОР: seg=88 dig=1111
+[10973100000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
+[11042220000] IN 04h ОК: D4..D0=00000 (разряд 1101, col=0010)
+[11111340000] IN 04h ОК: D4..D0=00000 (разряд 1110, col=0001)
+[11255980000] IN 04h ОК: D4..D0=00000 (разряд 0111, col=1000)
+[11325100000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
+[МЯ] *** дамп слов 8080h НЕ СОВПАЛ
+[МЯ] *** M 8100: OK не получен
+[МЯ] *** дамп 8100h после M НЕ СОВПАЛ
+[МЯ] *** L: '>' или OK не получены
+[МЯ] *** дамп 8200h НЕ СОВПАЛ
+[МЯ] *** E 8100: GO не получен
+
+============ ИТОГИ СИМУЛЯЦИИ ============
+SRAM записей (ОЗУ/ДМА)        : 2655 (ошибок окна /WE: 0)
+Событий индикатора (seg/dig)  : 1392
+Событий SND                   : 40
+Ошибок гейтинга колонок       : 0
+IN 04h: чтений 506, верных 506, ОШИБОК 0
+PASS-глифы RAM-теста: 1111
+UART-почтовый ящик: байт принято 0
+Сессия: дамп-слова=0 M=0 дамп-M=0 L=0 дамп-L=0 E=0
+ВЕРДИКТ: FAIL (см. строки *** выше)
+=========================================
+scripts/cpld8085/tb_o4.v:452: $finish called at 54999000000 (1ps)

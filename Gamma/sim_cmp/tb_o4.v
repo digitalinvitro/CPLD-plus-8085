@@ -36,7 +36,8 @@ module tb;
     reg [6:0]  ah8_14    = 7'b0000000;
     reg        A15       = 0;
     reg        S0r = 0, S1r = 0, RSTOUT = 0, INTAn = 1, HLDA = 0;
-    wire       RX = 1'b1;
+    reg        RX_reg = 1'b1;      // v5: UART RX (драйвер сценария MON_SIM)
+    wire       RX = RX_reg;
     wire       SND;
     reg        SOD_cpu = 1'bz;
     wire col0, col1, col2, col3;
@@ -105,8 +106,22 @@ module tb;
         if (d_strong && (^busD !== 1'bx)) d_charge <= busD;
     assign (weak1, weak0) busD = d_strong ? 8'hZZ : d_charge;
     integer sram_writes = 0;
+    // ---- трасса FSM в окне баннера (диагностика ДМА) ----
+    reg [2:0] last_fsm = 0;
+    always @(posedge cpld_clk) begin
+        if ($time > 204000 && $time < 215000)
+            $display("[%0t] FSM st=%0d HOLD=%b HLDA=%b WE=%b a=%h d=%h A15=%b ah=%b",
+                     $time, dut.state, dut.HOLD, HLDA, we_n, dut.cpld_a, dut.cpld_d, A15, ah8_14);
+    end
+    integer mb_wr_cnt = 0;
     always @(negedge swe)
         if (sce) begin
+            if (saddr[15:8] == 8'hFF && mb_wr_cnt < 60) begin
+                mb_wr_cnt = mb_wr_cnt + 1;
+                $display("[%0t] MB-WR#%0d %h <- %h (cpld_a=%h cpld_d=%h busA=%h a15=%b ah=%b HLDA=%b)",
+                         $time, mb_wr_cnt, saddr, busD, dut.cpld_a, dut.cpld_d, busA,
+                         A15, ah8_14, HLDA);
+            end
             if (^saddr === 1'bx) begin
                 $display("[%0t] *** SRAM WRITE: АДРЕС=X (бой на A-шине!) data=%h", $time, busD);
             end else if ((`TWP_REQ > 0) && (($time - we_fall_t) < `TWP_REQ)) begin
@@ -156,18 +171,22 @@ module tb;
               $display("[%0t] КЛАВИАТУРА: отпущена K(col=%0d,row=%0d)", $time, c, r); end
     endtask
 
+`ifndef MON_SIM
     // Сценарий: K(2,3) до старта ЦП; K(0,4) на 1.0 мс; отпуск K(2,3) на 1.8 мс
+    // (в MON_SIM клавиши чистые: только F из сценария монитора)
     initial begin
         #1 kpress(2, 3);
         #999999; kpress(0, 4);
         #800000; krelease(2, 3);
     end
+`endif
 
     // =================================================================
     // МОНИТОРЫ: дисплея (пины), колонок (по режиму), IN 04h, SND
     // =================================================================
     reg [7:0] last_seg = 8'hxx; reg [3:0] last_dig = 4'hx;
     integer disp_events = 0;
+    reg pass_dig0 = 0, pass_dig1 = 0, pass_dig2 = 0, pass_dig3 = 0;
     integer kb_reads = 0, kb_ok = 0, kb_err = 0, col_err = 0;
     integer snd_events = 0;
     reg last_snd = 1'bx;
@@ -189,6 +208,12 @@ module tb;
     endfunction
 
     always @(posedge cpld_clk) begin
+        // PASS-глифы RAM-теста: P,A,S,S = 73,77,6D,6D (на пине ~глиф)
+        if (dig === 4'b0111 && seg === (8'h73 ^ 8'hFF)) pass_dig0 = 1;
+        if (dig === 4'b1011 && seg === (8'h77 ^ 8'hFF)) pass_dig1 = 1;
+        if (dig === 4'b1101 && seg === (8'h6D ^ 8'hFF)) pass_dig2 = 1;
+        if (dig === 4'b1110 && seg === (8'h6D ^ 8'hFF)) pass_dig3 = 1;
+
         // дисплей: события по пинам
         if ({seg, dig} !== {last_seg, last_dig} && first_activity) begin
             disp_events = disp_events + 1;
@@ -284,6 +309,133 @@ module tb;
         if (dut.state !== 0) first_activity = 1;
     end
 
+
+`ifdef MON_SIM
+    // =============================================================
+    // Почтовый ящик симуляции: RX-кольцо 24 байта с FF80h (пишем мы,
+    // монитор читает: head FFA8h / tail FFA9h), TX-кольцо 16 байт с
+    // FF98h (монитор пишет: head FFAAh / tail FFABh). Байт-транспорт
+    // вместо битового UART: машинный цикл в сим ~12 мкс.
+    // =============================================================
+    reg [7:0] tx_buf [0:16383];
+    integer tx_n = 0;
+
+    // выталкивание TX-кольца монитора в буфер (каждый такт 25 МГц)
+    reg [7:0] mb_head, mb_tail;
+    always @(posedge cpld_clk) begin
+        mb_head = smem[8'hFFAA];
+        mb_tail = smem[8'hFFAB];
+        while (mb_tail !== mb_head) begin
+            tx_buf[tx_n] = smem[8'hFF98 + mb_tail];
+            tx_n = tx_n + 1;
+            mb_tail = (mb_tail == 15) ? 8'd0 : mb_tail + 8'd1;
+            smem[8'hFFAB] = mb_tail;
+        end
+    end
+
+    // положить байт в RX-кольцо
+    task mb_send(input [7:0] b);
+        integer idx;
+        begin
+            idx = smem[8'hFFA8];
+            smem[8'hFF80 + idx] = b;
+            smem[8'hFFA8] = (idx == 23) ? 8'd0 : idx + 8'd1;
+        end
+    endtask
+
+    task mb_send_str(input [8*24-1:0] s);
+        // ВАЖНО: Verilog кладёт ПЕРВЫЙ символ строки в СТАРШИЕ биты -
+        // отправляем от старшего индекса к младшему (естественный порядок).
+        integer i;
+        reg [7:0] c;
+        begin
+            for (i = 23; i >= 0; i = i - 1) begin
+                c = s[i*8 +: 8];
+                if (c != 8'h00) mb_send(c);
+            end
+        end
+    endtask
+
+    // поиск строки s в tx_buf с позиции from (с ожиданием до T мкс)
+    task wait_seq(input [8*24-1:0] s, input integer from, input integer twait,
+                  output integer found);
+        // паттерн s хранится первым-символом-в-MSB: сравниваем в обратном
+        // порядке байт (s[(slen-1-j)*8 +: 8] - j-й символ строки).
+        integer i, j, m, slen;
+        time dl;
+        begin
+            slen = 0;
+            for (m = 0; m < 24; m = m + 1) if (s[m*8 +: 8] != 8'h00) slen = m + 1;
+            dl = $time + twait;
+            found = 0;
+            while (!found && $time < dl) begin
+                #(twait / 20);
+                for (i = from; i + slen <= tx_n && !found; i = i + 1) begin
+                    j = 0;
+                    while (j < slen && tx_buf[i+j] === s[(slen-1-j)*8 +: 8]) j = j + 1;
+                    if (j == slen) found = 1;
+                end
+            end
+        end
+    endtask
+
+    // ---- СЦЕНАРИЙ ----
+    integer from_pos, res;
+    reg dump_word_ok = 0, mod_ok = 0, dump_mod_ok = 0, load_ok = 0,
+        dump_load_ok = 0, exec_ok = 0;
+    time dl;
+    initial begin
+        #(T_CONF + 300_000);            // конфигурация + старт монитора
+
+        // --- клавиша F (row2, col3) -> расширенный RAM-тест ---
+        kpress(3, 2);
+        #2_000_000;                     // удержание через начало меню
+        krelease(3, 2);
+
+        // --- ждём PASS-глифы (конец RAM-теста) ---
+        dl = $time + 25_000_000;
+        while (!(pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3) && $time < dl)
+            #500_000;
+
+        // --- терминальная сессия ---
+        from_pos = tx_n;
+        mb_send_str("D 8080 08"); mb_send(8'h0D);
+        wait_seq("8080: 80 80 81 80 82 80 83 80", from_pos, 4_000_000, dump_word_ok);
+        if (!dump_word_ok) $display("[МЯ] *** дамп слов 8080h НЕ СОВПАЛ");
+
+        from_pos = tx_n;
+        mb_send_str("M 8100"); mb_send(8'h0D);
+        mb_send_str("C9"); mb_send(8'h0D);
+        wait_seq("OK", from_pos, 3_000_000, mod_ok);
+        if (!mod_ok) $display("[МЯ] *** M 8100: OK не получен");
+
+        from_pos = tx_n;
+        mb_send_str("D 8100 02"); mb_send(8'h0D);
+        wait_seq("8100: C9 00", from_pos, 3_000_000, dump_mod_ok);
+        if (!dump_mod_ok) $display("[МЯ] *** дамп 8100h после M НЕ СОВПАЛ");
+
+        from_pos = tx_n;
+        mb_send_str("L"); mb_send(8'h0D);
+        wait_seq(">", from_pos, 3_000_000, res);
+        mb_send_str(":0482000011223344D0"); mb_send(8'h0D);
+        mb_send_str(":00000001FF"); mb_send(8'h0D);
+        wait_seq("OK", from_pos, 5_000_000, load_ok);
+        load_ok = load_ok && res;
+        if (!load_ok) $display("[МЯ] *** L: '>' или OK не получены");
+
+        from_pos = tx_n;
+        mb_send_str("D 8200 04"); mb_send(8'h0D);
+        wait_seq("8200: 11 22 33 44", from_pos, 3_000_000, dump_load_ok);
+        if (!dump_load_ok) $display("[МЯ] *** дамп 8200h НЕ СОВПАЛ");
+
+        from_pos = tx_n;
+        mb_send_str("E 8100"); mb_send(8'h0D);
+        wait_seq("GO", from_pos, 4_000_000, exec_ok);
+        if (!exec_ok) $display("[МЯ] *** E 8100: GO не получен");
+    end
+
+`endif
+
     // ---- ИТОГИ ----
     initial begin
         #(`STOP - 1000);
@@ -294,10 +446,29 @@ module tb;
         $display("Событий SND                   : %0d", snd_events);
         $display("Ошибок гейтинга колонок       : %0d", col_err);
         $display("IN 04h: чтений %0d, верных %0d, ОШИБОК %0d", kb_reads, kb_ok, kb_err);
+`ifdef MON_SIM
+        $display("PASS-глифы RAM-теста: %b%b%b%b", pass_dig0, pass_dig1, pass_dig2, pass_dig3);
+        $display("UART-почтовый ящик: байт принято %0d", tx_n);
+        $display("МЯ state: RH=%0d RT=%0d TH=%0d TT=%0d RXq[0..5]=%h %h %h %h %h %h",
+                 smem[8'hFFA8], smem[8'hFFA9], smem[8'hFFAA], smem[8'hFFAB],
+                 smem[8'hFF80], smem[8'hFF81], smem[8'hFF82], smem[8'hFF83],
+                 smem[8'hFF84], smem[8'hFF85]);
+        $display("МЯ RAM@FF98=...");
+
+        $display("МЯ RAM@FF98(head->data)=%h %h", smem[8'hFFAA] ? smem[8'hFF98] : 0, smem[8'hFF98]);
+        $display("Сессия: дамп-слова=%b M=%b дамп-M=%b L=%b дамп-L=%b E=%b",
+                 dump_word_ok, mod_ok, dump_mod_ok, load_ok, dump_load_ok, exec_ok);
+        if (pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3 &&
+            dump_word_ok && mod_ok && dump_mod_ok && load_ok && dump_load_ok && exec_ok)
+            $display("ВЕРДИКТ: PASS (RAM-тест расширенный, КБ col=~dig, UART D/M/L/E)");
+        else
+            $display("ВЕРДИКТ: FAIL (см. строки *** выше)");
+`else
         if ((sram_writes > 0 || kb_reads > 0) && sram_win_err == 0 && kb_err == 0 && col_err == 0)
             $display("ВЕРДИКТ: PASS (проверенные блоки: ОЗУ/ДМА, дисплей, клавиатура)");
         else
             $display("ВЕРДИКТ: FAIL (см. ошибки выше)");
+`endif
         $display("=========================================");
         $finish;
     end

@@ -44,7 +44,8 @@ reg [7:0]  ra, rb, rc, rd_, re_, rh, rl;
 reg        cy = 0, iff = 0;
 reg        sod_bit = 0, sde = 0;                // SIM: SOD/SDE
 reg        m75 = 0, m65 = 0, m55 = 0, mse = 0;
-reg        force_io = 0;                        // IN/OUT: следующий цикл - I/O
+reg        force_io = 0;
+        integer     ff_rd_cnt = 0;                        // IN/OUT: следующий цикл - I/O
 reg [7:0]  op, tmp;
 reg [15:0] tmp16;
 integer    k;
@@ -99,9 +100,12 @@ task mc_read(input [15:0] addr, output [7:0] data);
         #20;
         data = busA;                              // байт, который увидит ЦП
         RDn = 1; #`CPU_RD_TAIL;
-        if (n_instr < 25)
-            $display("[%0t] READ %h -> byte=%h (bus_reg=%h state=%0d busD=%h busA=%h)",
-                     $time, addr, data, dut.cpld_d, dut.state, busD, busA);
+        if (addr >= 16'hFFA0 && addr <= 16'hFFB0 && $time > 3000000 && ff_rd_cnt < 25) begin
+            ff_rd_cnt = ff_rd_cnt + 1;
+            $display("[%0t] MB-RD#%0d %h -> %h (state=%0d cpld_d=%h cpld_a=%h busD=%h busA=%h csr=%b cs=%b oe=%b)",
+                     $time, ff_rd_cnt, addr, data, dut.state, dut.cpld_d, dut.cpld_a,
+                     busD, busA, csr_n, cs_n, oe_n);
+        end
     end
 endtask
 
@@ -208,6 +212,14 @@ task do_sim;                                    // SIM (30h)
     end
 endtask
 
+task do_rim;                                    // RIM (20h) - v5: SID -> A.7
+    begin
+        // Полная модель RIM не нужна (маски прерываний не используются
+        // монитором); критичен только вход SID (последовательный приём).
+        ra = (ra & 8'h7F) | (RX ? 8'h80 : 8'h00);
+    end
+endtask
+
 task push16(input [15:0] v);
     begin sp = sp - 1; mc_write(sp, v[15:8]);
           sp = sp - 1; mc_write(sp, v[7:0]); end
@@ -226,8 +238,65 @@ task cpu_step;
             8'hF3: iff = 0;                                  // DI
             8'hFB: iff = 1;                                  // EI
             8'h30: do_sim;                                   // SIM
-            8'h20: ;                                         // RIM
+            8'h20: do_rim;                                   // RIM - v5: SID->A.7
             8'h00: ;                                         // NOP
+            // ---- v5: опкоды монитора ACdE v3.2 ----
+            8'h12: begin mc_write({rd_, re_}, ra); end       // STAX D: mem[DE]=A
+            8'h02: begin mc_write({rb, rc}, ra); end         // STAX B
+            8'h1A: begin mc_read({rd_, re_}, ra); end        // LDAX D
+            8'h0A: begin mc_read({rb, rc}, ra); end          // LDAX B
+            8'h1F: begin tmp = ra; ra = {cy, tmp[7:1]}; cy = tmp[0]; end // RAR
+            8'h17: begin {cy, ra} = {ra[7], ra[6:0], cy}; end // RAL
+            8'h3D: begin ra = ra - 8'h01; zero_flag = (ra == 0); end // DCR A
+            // v5: полная семья INR/DCR (Z-флаг, CY не меняется)
+            8'h04: begin rb = rb + 8'h01; zero_flag = (rb == 0); end // INR B
+            8'h0C: begin rc = rc + 8'h01; zero_flag = (rc == 0); end // INR C
+            8'h14: begin rd_ = rd_ + 8'h01; zero_flag = (rd_ == 0); end
+            8'h1C: begin re_ = re_ + 8'h01; zero_flag = (re_ == 0); end
+            8'h2C: begin rl = rl + 8'h01; zero_flag = (rl == 0); end // INR L
+            8'h0D: begin rc = rc - 8'h01; zero_flag = (rc == 0); end // DCR C
+            8'h15: begin rd_ = rd_ - 8'h01; zero_flag = (rd_ == 0); end
+            8'h1D: begin re_ = re_ - 8'h01; zero_flag = (re_ == 0); end
+            8'h2D: begin rl = rl - 8'h01; zero_flag = (rl == 0); end
+            8'h34: begin mc_read({rh, rl}, tmp); tmp = tmp + 8'h01;  // INR M
+                    zero_flag = (tmp == 0); mc_write({rh, rl}, tmp); end
+            8'h35: begin mc_read({rh, rl}, tmp); tmp = tmp - 8'h01;  // DCR M
+                    zero_flag = (tmp == 0); mc_write({rh, rl}, tmp); end
+            8'h56: begin mc_read({rh, rl}, rd_); end         // MOV D,M
+            8'h5E: begin mc_read({rh, rl}, re_); end         // MOV E,M
+            8'h70: begin mc_write({rh, rl}, rb); end         // MOV M,B
+            8'h71: begin mc_write({rh, rl}, rc); end         // MOV M,C
+            8'h72: begin mc_write({rh, rl}, rd_); end        // MOV M,D
+            8'h73: begin mc_write({rh, rl}, re_); end        // MOV M,E
+            8'h74: begin mc_write({rh, rl}, rh); end         // MOV M,H
+            8'h75: begin mc_write({rh, rl}, rl); end         // MOV M,L
+            8'h80: begin {cy, ra} = ra + rb; zero_flag = (ra == 0); end // ADD B
+            8'h81: begin {cy, ra} = ra + rc; zero_flag = (ra == 0); end // ADD C
+            8'h82: begin {cy, ra} = ra + rd_; zero_flag = (ra == 0); end
+            8'h83: begin {cy, ra} = ra + re_; zero_flag = (ra == 0); end
+            8'h84: begin {cy, ra} = ra + rh; zero_flag = (ra == 0); end
+            8'h85: begin {cy, ra} = ra + rl; zero_flag = (ra == 0); end // ADD L
+            8'hB0: begin ra = ra | rb; zero_flag = (ra == 0); cy = 0; end // ORA B
+            8'hB1: begin ra = ra | rc; zero_flag = (ra == 0); cy = 0; end
+            8'hB2: begin ra = ra | rd_; zero_flag = (ra == 0); cy = 0; end // ORA D
+            8'hB3: begin ra = ra | re_; zero_flag = (ra == 0); cy = 0; end
+            8'hB4: begin ra = ra | rh; zero_flag = (ra == 0); cy = 0; end
+            8'hB5: begin ra = ra | rl; zero_flag = (ra == 0); cy = 0; end
+            8'hA4: begin ra = ra & rh; zero_flag = (ra == 0); cy = 0; end // ANA H
+            8'hA5: begin ra = ra & rl; zero_flag = (ra == 0); cy = 0; end
+            8'hAC: begin ra = ra ^ rh; zero_flag = (ra == 0); cy = 0; end // XRA H
+            8'hAD: begin ra = ra ^ rl; zero_flag = (ra == 0); cy = 0; end
+            8'hBE: begin mc_read({rh, rl}, tmp); cy = (ra < tmp); zero_flag = (ra == tmp); end // CMP M
+            8'hD6: begin mc_read(pc, tmp); pc = pc + 1; {cy, ra} = ra - tmp; zero_flag = (ra == 0); end // SUI
+            8'hC6: begin mc_read(pc, tmp); pc = pc + 1; {cy, ra} = ra + tmp; zero_flag = (ra == 0); end // ADI
+            8'hDA: begin mc_read(pc, tmp); pc = pc + 1; mc_read(pc, tmp16[15:8]); pc = pc + 1; if (cy) pc = {tmp16[15:8], tmp}; end // JC
+            8'hFA: begin mc_read(pc, tmp); pc = pc + 1; mc_read(pc, tmp16[15:8]); pc = pc + 1; if (ra[7]) pc = {tmp16[15:8], tmp}; end // JM (S! флаг знака = A.7)
+            8'hE9: begin pc = {rh, rl}; end                  // PCHL
+            8'hEB: begin tmp16 = {rh, rl}; {rh, rl} = {rd_, re_}; {rd_, re_} = tmp16; end // XCHG
+            8'h22: begin mc_read(pc, tmp); pc = pc + 1; mc_read(pc, tmp16[15:8]); pc = pc + 1;   // SHLD
+                    mc_write({tmp16[15:8], tmp}, rl); mc_write({tmp16[15:8], tmp} + 16'h0001, rh); end
+            8'h2A: begin mc_read(pc, tmp); pc = pc + 1; mc_read(pc, tmp16[15:8]); pc = pc + 1;   // LHLD
+                    mc_read({tmp16[15:8], tmp}, rl); mc_read({tmp16[15:8], tmp} + 16'h0001, rh); end
             8'h76: begin $display("[%0t] HLT - стоп", $time); #4000; end
             // MVI r,imm
             8'h06: begin mc_read(pc, rb); pc = pc + 1; end
@@ -278,7 +347,7 @@ task cpu_step;
             8'hF1: begin pop16(tmp16); ra = tmp16[15:8]; end
             // ALU/прочее теста
             8'h87: begin {cy, ra} = ra + ra; zero_flag = (ra == 0); end
-            8'hB7: zero_flag = (ra == 0);
+            8'hB7: begin zero_flag = (ra == 0); cy = 0; end  // ORA A (CY=0! - важно для RX)
             8'hAF: begin ra = 8'h00; zero_flag = 1; cy = 0; end  // XRA A
             8'h2F: ra = ~ra;                                     // CMA
             8'hB8: begin cy = (ra < rb); zero_flag = (ra == rb); end // CMP B
