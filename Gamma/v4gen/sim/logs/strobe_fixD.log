@@ -1,0 +1,105 @@
+=== СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[1000] КЛАВИАТУРА: нажата K(col=2,row=3)
+[2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
+[3540000] READ 0000 -> byte=f3 (bus_reg=f3 state=0 busD=f3 busA=00)
+[4500000] READ 0001 -> byte=3e (bus_reg=3e state=0 busD=3e busA=01)
+[5460000] READ 0002 -> byte=80 (bus_reg=80 state=0 busD=80 busA=02)
+[6420000] READ 0003 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=03)
+[7380000] READ 0004 -> byte=01 (bus_reg=01 state=0 busD=01 busA=04)
+[7780000]   СДВИГ #1 (латентность от спада /WR: 80000 пс, D7=1)
+[7820000] IO-запись #1: shift_sel=1 blank_sel=0 shift_reg=1fff blk=0
+[9620000] READ 0005 -> byte=3e (bus_reg=3e state=0 busD=3e busA=05)
+[10580000] READ 0006 -> byte=00 (bus_reg=00 state=0 busD=00 busA=06)
+[11540000] READ 0007 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=07)
+[12500000] READ 0008 -> byte=01 (bus_reg=01 state=0 busD=01 busA=08)
+[12900000]   СДВИГ #2 (латентность от спада /WR: 80000 пс, D7=0)
+[12940000] IO-запись #2: shift_sel=1 blank_sel=0 shift_reg=1ffe blk=1
+[14740000] READ 0009 -> byte=3e (bus_reg=3e state=0 busD=3e busA=09)
+[15700000] READ 000a -> byte=55 (bus_reg=55 state=0 busD=55 busA=0a)
+[16660000] READ 000b -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=0b)
+[17620000] READ 000c -> byte=01 (bus_reg=01 state=0 busD=01 busA=0c)
+[18020000]   СДВИГ #3 (латентность от спада /WR: 80000 пс, D7=0)
+[18060000] IO-запись #3: shift_sel=1 blank_sel=0 shift_reg=1ffc blk=2
+[19860000] READ 000d -> byte=3e (bus_reg=3e state=0 busD=3e busA=0d)
+[20820000] READ 000e -> byte=aa (bus_reg=aa state=0 busD=aa busA=0e)
+[21780000] READ 000f -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=0f)
+[22740000] READ 0010 -> byte=01 (bus_reg=01 state=0 busD=01 busA=10)
+[23140000]   СДВИГ #4 (латентность от спада /WR: 80000 пс, D7=1)
+[23180000] IO-запись #4: shift_sel=1 blank_sel=0 shift_reg=1ff9 blk=3
+[24980000] READ 0011 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=11)
+[25940000] READ 0012 -> byte=02 (bus_reg=02 state=0 busD=02 busA=12)
+[26340000]   СДВИГ #5 (латентность от спада /WR: 80000 пс, D7=1)
+[26380000] IO-запись #5: shift_sel=0 blank_sel=1 shift_reg=1fff blk=4
+[26380000]   ГАШЕНИЕ #1 (shift_reg=1fff, стробов всего: 5)
+[28180000] READ 0013 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=13)
+[29140000] READ 0014 -> byte=03 (bus_reg=03 state=0 busD=03 busA=14)
+[29540000]   СДВИГ #6 (латентность от спада /WR: 80000 пс, D7=1)
+[29580000] IO-запись #6: shift_sel=1 blank_sel=1 shift_reg=1fff blk=0
+[29580000]   ГАШЕНИЕ #2 (shift_reg=1fff, стробов всего: 6)
+[31380000] READ 0015 -> byte=3e (bus_reg=3e state=0 busD=3e busA=15)
+[32340000] READ 0016 -> byte=00 (bus_reg=00 state=0 busD=00 busA=16)
+[33300000] READ 0017 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=17)
+[34260000] READ 0018 -> byte=05 (bus_reg=05 state=0 busD=05 busA=18)
+[34660000]   СДВИГ #7 (латентность от спада /WR: 80000 пс, D7=0)
+[34700000] IO-запись #7: shift_sel=1 blank_sel=0 shift_reg=1ffe blk=0
+[36500000] READ 0019 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=19)
+[37460000] READ 001a -> byte=06 (bus_reg=06 state=0 busD=06 busA=1a)
+[37860000]   СДВИГ #8 (латентность от спада /WR: 80000 пс, D7=0)
+[37900000] IO-запись #8: shift_sel=0 blank_sel=1 shift_reg=1fff blk=1
+[37900000]   ГАШЕНИЕ #3 (shift_reg=1fff, стробов всего: 8)
+[39700000] READ 001b -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=1b)
+[40660000] READ 001c -> byte=07 (bus_reg=07 state=0 busD=07 busA=1c)
+[41060000]   СДВИГ #9 (латентность от спада /WR: 80000 пс, D7=0)
+[41100000] IO-запись #9: shift_sel=1 blank_sel=1 shift_reg=1fff blk=0
+[41100000]   ГАШЕНИЕ #4 (shift_reg=1fff, стробов всего: 9)
+[42900000] READ 001d -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=1d)
+[43860000] READ 001e -> byte=04 (bus_reg=04 state=0 busD=04 busA=1e)
+[44260000]   СДВИГ #10 (латентность от спада /WR: 80000 пс, D7=0)
+[44300000] IO-запись #10: shift_sel=0 blank_sel=0 shift_reg=1fff blk=0
+[46100000] READ 001f -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=1f)
+[47060000] READ 0020 -> byte=01 (bus_reg=01 state=0 busD=01 busA=20)
+[47460000]   СДВИГ #11 (латентность от спада /WR: 80000 пс, D7=0)
+[47500000] IO-запись #11: shift_sel=1 blank_sel=0 shift_reg=1ffe blk=0
+[49300000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[50260000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[51220000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[52180000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[53140000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[54100000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[55060000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[56020000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[56980000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[57940000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[58900000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[59860000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[60820000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[61780000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[62740000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[63700000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[64660000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[65620000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[66580000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+[67540000] READ 0022 -> byte=21 (bus_reg=21 state=0 busD=21 busA=22)
+[68500000] READ 0023 -> byte=00 (bus_reg=00 state=0 busD=00 busA=23)
+[69460000] READ 0021 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=21)
+
+============ ИТОГИ СИМУЛЯЦИИ v4 stage1 ============
+Время симуляции (дисплей активен с первой IO-записи)
+IO-записей (OUT) всего          : 11
+Сдвигов цепочки (port_wr_stb)  : 11
+Сдвигов на 1 OUT (в среднем)   : 1.000  <-- ДОЛЖНО БЫТЬ 1.000
+Кадров посажено верно/неверно  : 0 / 0
+Средний цикл одной цифры       : 4907 нс (записей 3)
+Частота обновления одной цифры : 203790.503 Гц
+DUTY пинов дисплея (тактов 25МГц: 9780):
+  ГАШЕНИЕ (blank_ff=1)      : 100.00 %
+  ЧИСТАЯ цифра (1 разряд)   : 0.00 %
+  ФАНТОМ (>=2 разрядов!)    : 0.00 %
+  ТЕМНО (blank=0, dig=1111) : 0.00 %
+Смен кадра в чистом состоянии  : 0
+Ошибок гейтинга col vs dig     : 0
+IN 04h: прочитано 0, верных 0, ОШИБОК 0
+Итоговый shift_reg             : 1ffe
+ВЕРДИКТ: PASS - ровно 1 сдвиг за OUT, цепочка = 1FFE
+===================================================
+CPLD-plus-8085/Gamma/v4gen/tb_v4_stage1.v:462: $finish called at 399000000 (1ps)
