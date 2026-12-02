@@ -312,4 +312,4 @@ module RESET_CPU(
     assign reset_in = (tt == 2'b11);
 endmodule
 
-`include "display.v"
+`include "display_v4_stage1.v"
