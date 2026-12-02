@@ -1,0 +1,88 @@
+=== СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[1000] КЛАВИАТУРА: нажата K(col=2,row=3)
+[2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
+[3540000] READ 0000 -> byte=31 (bus_reg=31 state=0 busD=31 busA=00)
+[4500000] READ 0001 -> byte=ff (bus_reg=ff state=0 busD=ff busA=01)
+[5460000] READ 0002 -> byte=ff (bus_reg=ff state=0 busD=ff busA=02)
+[6420000] READ 0003 -> byte=3e (bus_reg=3e state=0 busD=3e busA=03)
+[7380000] READ 0004 -> byte=0f (bus_reg=0f state=0 busD=0f busA=04)
+[8340000] READ 0005 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=05)
+[9300000] READ 0006 -> byte=02 (bus_reg=02 state=0 busD=02 busA=06)
+[11540000] READ 0007 -> byte=21 (bus_reg=21 state=0 busD=21 busA=07)
+[12500000] READ 0008 -> byte=00 (bus_reg=00 state=0 busD=00 busA=08)
+[13460000] READ 0009 -> byte=80 (bus_reg=80 state=0 busD=80 busA=09)
+[14420000] READ 000a -> byte=06 (bus_reg=06 state=0 busD=06 busA=0a)
+[15380000] READ 000b -> byte=55 (bus_reg=55 state=0 busD=55 busA=0b)
+[16340000] READ 000c -> byte=70 (bus_reg=70 state=0 busD=70 busA=0c)
+[16340000] *** UNMODELED opcode 70 @0000000c - поведение ЦП далее не моделируется честно
+[17300000] READ 000d -> byte=4e (bus_reg=4e state=0 busD=4e busA=0d)
+[18260000] READ 8000 -> byte=00 (bus_reg=00 state=0 busD=00 busA=00)
+[19220000] READ 000e -> byte=79 (bus_reg=79 state=0 busD=79 busA=0e)
+[20180000] READ 000f -> byte=b8 (bus_reg=b8 state=0 busD=b8 busA=0f)
+[21140000] READ 0010 -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=10)
+[22100000] READ 0011 -> byte=35 (bus_reg=35 state=0 busD=35 busA=11)
+[23060000] READ 0012 -> byte=00 (bus_reg=00 state=0 busD=00 busA=12)
+[24020000] READ 0035 -> byte=c5 (bus_reg=c5 state=0 busD=c5 busA=35)
+[24820000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[25190000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[25590000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[26420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[26790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[27190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[28180000] READ 0036 -> byte=50 (bus_reg=50 state=0 busD=50 busA=36)
+[28180000] *** UNMODELED opcode 50 @00000036 - поведение ЦП далее не моделируется честно
+[29140000] READ 0037 -> byte=59 (bus_reg=59 state=0 busD=59 busA=37)
+[29140000] *** UNMODELED opcode 59 @00000037 - поведение ЦП далее не моделируется честно
+[30100000] READ 0038 -> byte=cd (bus_reg=cd state=0 busD=cd busA=38)
+[31060000] READ 0039 -> byte=3f (bus_reg=3f state=0 busD=3f busA=39)
+[32020000] READ 003a -> byte=00 (bus_reg=00 state=0 busD=00 busA=3a)
+[32820000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[33190000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[33590000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[34420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[34790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[35190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[36180000] READ 003f -> byte=3e (bus_reg=3e state=0 busD=3e busA=3f)
+[37140000] READ 0040 -> byte=0f (bus_reg=0f state=0 busD=0f busA=40)
+[38100000] READ 0041 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=41)
+[39060000] READ 0042 -> byte=02 (bus_reg=02 state=0 busD=02 busA=42)
+[41300000] READ 0043 -> byte=7a (bus_reg=7a state=0 busD=7a busA=43)
+[42260000] READ 0044 -> byte=0f (bus_reg=0f state=0 busD=0f busA=44)
+[43220000] READ 0045 -> byte=0f (bus_reg=0f state=0 busD=0f busA=45)
+[44180000] READ 0046 -> byte=0f (bus_reg=0f state=0 busD=0f busA=46)
+[45140000] READ 0047 -> byte=0f (bus_reg=0f state=0 busD=0f busA=47)
+[46100000] READ 0048 -> byte=e6 (bus_reg=e6 state=0 busD=e6 busA=48)
+[47060000] READ 0049 -> byte=0f (bus_reg=0f state=0 busD=0f busA=49)
+[48020000] READ 004a -> byte=cd (bus_reg=cd state=0 busD=cd busA=4a)
+[48980000] READ 004b -> byte=ac (bus_reg=ac state=0 busD=ac busA=4b)
+[49940000] READ 004c -> byte=00 (bus_reg=00 state=0 busD=00 busA=4c)
+[50740000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[51110000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[51510000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[52340000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[52710000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[53110000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[54100000] READ 00ac -> byte=e5 (bus_reg=e5 state=0 busD=e5 busA=ac)
+[54900000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[55270000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[55670000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[56500000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
+[56870000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[57270000] ЦП: HOLD снят -> HLDA=0, шина возвращена
+[58260000] READ 00ad -> byte=21 (bus_reg=21 state=0 busD=21 busA=ad)
+[61140000] *** UNMODELED opcode 85 @000000b0 - поведение ЦП далее не моделируется честно
+[76140000] ИНДИКАТОР: seg=xx dig=1111
+[81260000] ИНДИКАТОР: seg=xx dig=0111
+[90900000] *** UNMODELED opcode 3d @000000bb - поведение ЦП далее не моделируется честно
+[94740000] *** UNMODELED opcode 3d @000000bb - поведение ЦП далее не моделируется честно
+[98580000] *** UNMODELED opcode 3d @000000bb - поведение ЦП далее не моделируется честно
+
+============ ИТОГИ СИМУЛЯЦИИ ============
+SRAM записей (ОЗУ/ДМА)        : 10 (ошибок окна /WE: 0)
+Событий индикатора (seg/dig)  : 2
+Событий SND                   : 0
+Ошибок гейтинга колонок       : 0
+IN 04h: чтений 0, верных 0, ОШИБОК 0
+ВЕРДИКТ: PASS (ОЗУ+ДМА, дисплей, клавиатура)
+=========================================
+/home/z/my-project/scripts/cpld8085/tb_o4.v:296: $finish called at 99000000 (1ps)
