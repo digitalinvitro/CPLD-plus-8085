@@ -45,10 +45,12 @@ reg        cy = 0, iff = 0;
 reg        sod_bit = 0, sde = 0;                // SIM: SOD/SDE
 reg        m75 = 0, m65 = 0, m55 = 0, mse = 0;
 reg        force_io = 0;
+        reg mb_wr_done;
         // v5: байтовый транспорт монитора (ящик FF98-FFAB) - прямой доступ,
         // минуя шину: шинные DMA-записи ЦП в этот регион в сим ненадёжны.
         reg [7:0] mb_th = 8'h00, mb_tt = 8'h00, mb_rh = 8'h00, mb_rt = 8'h00;
         reg [7:0] mb_tq [0:15];
+        reg [7:0] tbud = 8'h00;   // v7: буфер TX-байта сим-образа (FFB0)
         reg [7:0] mb_rq [0:23];
         function [7:0] mb_peek; input [15:0] a;
             begin
@@ -57,6 +59,7 @@ reg        force_io = 0;
                 else if (a == 16'hFFA9) mb_peek = mb_rt;
                 else if (a == 16'hFFAA) mb_peek = mb_th;
                 else if (a == 16'hFFAB) mb_peek = mb_tt;
+                else if (a == 16'hFFB0) mb_peek = tbud;
                 else if (a >= 16'hFF98 && a <= 16'hFFA7) mb_peek = mb_tq[a - 16'hFF98];
                 else if (a >= 16'hFF80 && a <= 16'hFF97) mb_peek = mb_rq[a[4:0]];
                 else mb_peek = 8'h00;
@@ -116,9 +119,17 @@ task mc_read(input [15:0] addr, output [7:0] data);
         // T3: ЦП сэмплирует AD на подъёме RDn
         #20;
         data = busA;                              // байт, который увидит ЦП
-        if (addr >= 16'hFF80 && addr <= 16'hFFAB && !force_io) begin
+        if (!force_io && addr[15]) begin
+            // v6: ЦП-чтение ОЗУ напрямую из smem (см. mc_write v6)
+            data = smem[addr];
+        end
+        if (addr >= 16'hFF80 && addr <= 16'hFFB0 && !force_io) begin
             data = mb_peek(addr);                 // v5: ящик - прямой транспорт
         end
+        if (addr[15] == 1'b1 && addr[15:4] == 12'hFFB && $time < 1000000)
+            $display("[%0t] MCR a=%h -> data=%h", $time, addr, data);
+        if (addr[15] == 1'b1 && addr[15:8] == 8'hFF && addr[7:4] == 4'hD && $time < 1000000)
+            $display("[%0t] MCR-стек a=%h -> data=%h", $time, addr, data);
         RDn = 1; #`CPU_RD_TAIL;
         if (addr >= 16'hFFA0 && addr <= 16'hFFB0 && $time > 3000000 && ff_rd_cnt < 25) begin
             ff_rd_cnt = ff_rd_cnt + 1;
@@ -150,14 +161,27 @@ task mc_write(input [15:0] addr, input [7:0] data);
         end
         // T1: ALE=1, AD=адрес (сильно) весь T1
         cpu_a_out = addr[7:0]; cpu_drive = 1; ALE = 1; RDn = 1; WRn = 1;
-        if (addr >= 16'hFF80 && addr <= 16'hFFAB && !force_io) begin
+        mb_wr_done = 0;
+        if (addr >= 16'hFF80 && addr <= 16'hFFB0 && !force_io) begin
             // v5: ящик - прямой транспорт, минуя шину
             if (addr == 16'hFFAA) mb_th = data;
             else if (addr == 16'hFFAB) mb_tt = data;
             else if (addr == 16'hFFA8) mb_rh = data;
             else if (addr == 16'hFFA9) mb_rt = data;
+            else if (addr == 16'hFFB0) tbud = data;
             else if (addr >= 16'hFF98) mb_tq[addr - 16'hFF98] = data;
             else mb_rq[addr[4:0]] = data;
+            mb_wr_done = 1;
+        end
+        if (mb_wr_done && $time < 1000000)
+            $display("[%0t] MBW a=%h d=%h", $time, addr, data);
+        if (!force_io && addr[15] && !mb_wr_done && data === 8'hxx && $time < 400000000)
+            $display("[%0t] V6 smem[%h] <- XX из ЦП!", $time, addr);
+        if (!force_io && addr[15] && !mb_wr_done) begin
+            // v6: ЦП-запись ОЗУ напрямую в smem: после AKRQM шины ЦП в Z
+            // (t_HABF), SRAM-модель пишет по saddr c X-битами - записи
+            // стека терялись, POP возвращал XX (слоты TX-кольца = xx).
+            smem[addr] = data;
         end
         #`CPU_ALE_W;
         ALE = 0;
@@ -250,12 +274,20 @@ task do_rim;                                    // RIM (20h) - v5: SID -> A.7
 endtask
 
 task push16(input [15:0] v);
-    begin sp = sp - 1; mc_write(sp, v[15:8]);
-          sp = sp - 1; mc_write(sp, v[7:0]); end
+    begin
+        if ($time < 400000000 && sp[15:8] == 8'hFF)
+            $display("[%0t] PUSH sp=%h hi=%h lo=%h", $time, sp - 1, v[15:8], v[7:0]);
+        sp = sp - 1; mc_write(sp, v[15:8]);
+        sp = sp - 1; mc_write(sp, v[7:0]);
+    end
 endtask
 task pop16(output [15:0] v);
-    begin mc_read({sp[15:8], sp[7:0]}, v[7:0]); sp = sp + 1;
-          mc_read({sp[15:8], sp[7:0]}, v[15:8]); sp = sp + 1; end
+    begin
+        mc_read({sp[15:8], sp[7:0]}, v[7:0]); sp = sp + 1;
+        mc_read({sp[15:8], sp[7:0]}, v[15:8]); sp = sp + 1;
+        if ($time < 400000000 && v[15:8] === 8'hxx)
+            $display("[%0t] POP ДАЛ XX", $time);
+    end
 endtask
 
 // ---- один шаг исполнителя ----
@@ -442,3 +474,4 @@ end
 
 integer sod_events = 0;
 always @(SOD_cpu) if (SOD_cpu !== 1'bz && SOD_cpu === 1'b0) sod_events = sod_events + 1;
+initial $display("### ВЕРСИЯ-7 ПРАВИЛЬНАЯ КОПИЯ");

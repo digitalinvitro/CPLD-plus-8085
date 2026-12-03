@@ -36,8 +36,10 @@ module tb;
     reg [6:0]  ah8_14    = 7'b0000000;
     reg        A15       = 0;
     reg        S0r = 0, S1r = 0, RSTOUT = 0, INTAn = 1, HLDA = 0;
-    reg        RX_reg = 1'b1;      // v5: UART RX (драйвер сценария MON_SIM)
-    wire       RX = RX_reg;
+    // v6 (v3.3): линия RX = «очередь непуста». Покой = 1, данные = 0:
+    // TERM_SLICE ловит это как старт-бит через реальный RIM, а приём
+    // байта идёт из mailbox-версии RX_BYTE сим-образа.
+    wire       RX = (mb_rh !== mb_rt) ? 1'b0 : 1'b1;
     wire       SND;
     reg        SOD_cpu = 1'bz;
     wire col0, col1, col2, col3;
@@ -92,7 +94,10 @@ module tb;
     // ---- SRAM 64Kx8 ----
     reg [7:0] smem [0:65535];
     wire sce = !cs_n, soe = !oe_n, swe = !we_n;
-    wire [15:0] saddr = {a15_net, ah_net, busA};
+    // v7: при DMA адрес ОЗУ = защёлканный в CPLD cpld_a (в железе SRAM
+    // адресуется защёлкой); живые A15/AH ЦП уходят в Z после AKRQM/HABF,
+    // из-за чего saddr получал X-биты и шинные записи терялись.
+    wire [15:0] saddr = dut.in_dma_bus ? dut.cpld_a : {a15_net, ah_net, busA};
     reg  [7:0] sdata;
     reg    win_bad = 1'b0;
     integer sram_win_err = 0;
@@ -106,9 +111,11 @@ module tb;
         if (d_strong && (^busD !== 1'bx)) d_charge <= busD;
     assign (weak1, weak0) busD = d_strong ? 8'hZZ : d_charge;
     integer sram_writes = 0;
-    // ---- сторож изменения TH (диагностика ящика) ----
-    always @(smem[8'hFFAA])
-        if ($time < 3000000) $display("[%0t] TH <- %h", $time, smem[8'hFFAA]);
+    // ---- сторож изменения TH: кто инкрементирует и что в слоте ----
+    always @(mb_th)
+        $display("[%0t] TH <- %h; tq[(th-1)&15]=%h tq[th]=%h",
+                 $time, mb_th, mb_tq[(mb_th == 0) ? 15 : mb_th - 1],
+                 mb_tq[mb_th]);
     integer drain_hits = 0;
 
     // ---- трасса FSM в окне баннера (диагностика ДМА) ----
@@ -133,6 +140,9 @@ module tb;
                 $display("[%0t] *** SRAM WRITE НЕ СОВЕРШЁН (tWP=%0t пс < %0d нс) addr=%05h data=%02h",
                          $time, $time - we_fall_t, `TWP_REQ, saddr, busD);
             end else begin
+                if (saddr[15:8] == 8'hFF && saddr < 8'hFFE6 && saddr > 8'hFFD8
+                    && (busD === 8'hxx || busD[7:3] === 5'bxxxxx))
+                    $display("[%0t] SRAM smem[%h] <- XX! (busD=%h)", $time, saddr, busD);
                 smem[saddr] <= busD;
                 sram_writes = sram_writes + 1;
             end
@@ -332,6 +342,9 @@ module tb;
         mb_tail = mb_tt;
         while (mb_tail !== mb_head) begin
             drain_hits = drain_hits + 1;
+            if (^mb_tq[mb_tail] === 1'bx)
+                $display("[%0t] DRAIN: X-слот %0d (th=%h tt=%h tx_n=%0d)",
+                         $time, mb_tail, mb_th, mb_tt, tx_n);
             tx_buf[tx_n] = mb_tq[mb_tail];
             tx_n = tx_n + 1;
             mb_tail = (mb_tail == 15) ? 8'd0 : mb_tail + 8'd1;
@@ -389,6 +402,8 @@ module tb;
     integer from_pos, res;
     reg dump_word_ok = 0, mod_ok = 0, dump_mod_ok = 0, load_ok = 0,
         dump_load_ok = 0, exec_ok = 0;
+    reg echo_ok = 0, dump_short_ok = 0, lc_ok = 0, rem_ok = 0,
+        keys_term_ok = 0;
     time dl;
     initial begin
         #(T_CONF + 300_000);            // конфигурация + старт монитора
@@ -403,7 +418,17 @@ module tb;
         while (!(pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3) && $time < dl)
             #500_000;
 
-        // --- терминальная сессия ---
+        // --- терминальная сессия v3.3 ---
+        // T1: короткий синтаксис "D 0 100" (1 цифра адрес, 3 цифры счёт)
+        //     + эхо каждого символа (P4, P3)
+        from_pos = tx_n;
+        mb_send_str("D 0 100"); mb_send(8'h0D);
+        wait_seq("D 0 100", from_pos, 4_000_000, echo_ok);
+        if (!echo_ok) $display("[МЯ] *** эхо 'D 0 100' НЕ получено");
+        wait_seq("00F0: 00 00 00 00 00", from_pos, 12_000_000, dump_short_ok);
+        if (!dump_short_ok) $display("[МЯ] *** дамп 0000h..00FFh (16 строк) НЕ СОВПАЛ");
+
+        // T2: дамп слов-паттернов RAM-теста
         from_pos = tx_n;
         mb_send_str("D 8080 08"); mb_send(8'h0D);
         wait_seq("8080: 80 80 81 80 82 80 83 80", from_pos, 4_000_000, dump_word_ok);
@@ -411,23 +436,40 @@ module tb;
 
         from_pos = tx_n;
         mb_send_str("M 8100"); mb_send(8'h0D);
-        mb_send_str("C9"); mb_send(8'h0D);
+        mb_send_str("C9 AB"); mb_send(8'h0D);
         wait_seq("OK", from_pos, 3_000_000, mod_ok);
         if (!mod_ok) $display("[МЯ] *** M 8100: OK не получен");
 
+        // T3b: строчные hex-цифры в параметрах
+        from_pos = tx_n;
+        mb_send_str("M 8110"); mb_send(8'h0D);
+        mb_send_str("cd"); mb_send(8'h0D);
+        wait_seq("OK", from_pos, 3_000_000, lc_ok);
+        from_pos = tx_n;
+        mb_send_str("D 8110 01"); mb_send(8'h0D);
+        wait_seq("8110: CD", from_pos, 3_000_000, lc_ok);
+        if (!lc_ok) $display("[МЯ] *** строчные hex НЕ приняты");
+        mb_send_str("E");
+
         from_pos = tx_n;
         mb_send_str("D 8100 02"); mb_send(8'h0D);
-        wait_seq("8100: C9 00", from_pos, 3_000_000, dump_mod_ok);
+        wait_seq("8100: C9 AB", from_pos, 3_000_000, dump_mod_ok);
         if (!dump_mod_ok) $display("[МЯ] *** дамп 8100h после M НЕ СОВПАЛ");
+
+        // T3c: последняя строка = остаток (5 байт, не добивка до 16)
+        from_pos = tx_n;
+        mb_send_str("D 8100 05"); mb_send(8'h0D);
+        wait_seq("8100: AB AB 00 00 00", from_pos, 3_000_000, rem_ok);
+        if (!rem_ok) $display("[МЯ] *** строка-остаток (5 байт) НЕ СОВПАЛА");
 
         from_pos = tx_n;
         mb_send_str("L"); mb_send(8'h0D);
         wait_seq(">", from_pos, 3_000_000, res);
         mb_send_str(":0482000011223344D0"); mb_send(8'h0D);
         mb_send_str(":00000001FF"); mb_send(8'h0D);
-        wait_seq("OK", from_pos, 5_000_000, load_ok);
+        wait_seq("..", from_pos, 5_000_000, load_ok);
         load_ok = load_ok && res;
-        if (!load_ok) $display("[МЯ] *** L: '>' или OK не получены");
+        if (!load_ok) $display("[МЯ] *** L: '>' или '..' не получены");
 
         from_pos = tx_n;
         mb_send_str("D 8200 04"); mb_send(8'h0D);
@@ -438,6 +480,18 @@ module tb;
         mb_send_str("E 8100"); mb_send(8'h0D);
         wait_seq("GO", from_pos, 4_000_000, exec_ok);
         if (!exec_ok) $display("[МЯ] *** E 8100: GO не получен");
+
+        // T4 (регрессия P1/P2): при «подключённом терминале» (RX в покое)
+        // кнопка F должна снова запустить RAM-тест и зажечь PASS-глифы
+        pass_dig0 = 0; pass_dig1 = 0; pass_dig2 = 0; pass_dig3 = 0;
+        kpress(3, 2);
+        #2_000_000;
+        krelease(3, 2);
+        dl = $time + 30_000_000;
+        while (!(pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3) && $time < dl)
+            #500_000;
+        keys_term_ok = pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3;
+        if (!keys_term_ok) $display("[МЯ] *** кнопки НЕ работают при активном терминале");
     end
 
 `endif
@@ -468,11 +522,12 @@ module tb;
             end
             $write("\n");
         end
-        $display("Сессия: дамп-слова=%b M=%b дамп-M=%b L=%b дамп-L=%b E=%b",
-                 dump_word_ok, mod_ok, dump_mod_ok, load_ok, dump_load_ok, exec_ok);
-        if (pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3 &&
-            dump_word_ok && mod_ok && dump_mod_ok && load_ok && dump_load_ok && exec_ok)
-            $display("ВЕРДИКТ: PASS (RAM-тест расширенный, КБ col=~dig, UART D/M/L/E)");
+        $display("Сессия: эхо=%b D0100=%b дамп-слова=%b M=%b дамп-M=%b строч.hex=%b остаток=%b L=%b дамп-L=%b E=%b кнопки@терм=%b",
+                 echo_ok, dump_short_ok, dump_word_ok, mod_ok, dump_mod_ok,
+                 lc_ok, rem_ok, load_ok, dump_load_ok, exec_ok, keys_term_ok);
+        if (echo_ok && dump_short_ok && dump_word_ok && mod_ok && dump_mod_ok &&
+            lc_ok && rem_ok && load_ok && dump_load_ok && exec_ok && keys_term_ok)
+            $display("ВЕРДИКТ: PASS (v3.3: терминал не отбирает дисплей/кнопки; D/M/L/E)");
         else
             $display("ВЕРДИКТ: FAIL (см. строки *** выше)");
 `else
