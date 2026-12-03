@@ -106,6 +106,11 @@ module tb;
         if (d_strong && (^busD !== 1'bx)) d_charge <= busD;
     assign (weak1, weak0) busD = d_strong ? 8'hZZ : d_charge;
     integer sram_writes = 0;
+    // ---- сторож изменения TH (диагностика ящика) ----
+    always @(smem[8'hFFAA])
+        if ($time < 3000000) $display("[%0t] TH <- %h", $time, smem[8'hFFAA]);
+    integer drain_hits = 0;
+
     // ---- трасса FSM в окне баннера (диагностика ДМА) ----
     reg [2:0] last_fsm = 0;
     always @(posedge cpld_clk) begin
@@ -323,13 +328,14 @@ module tb;
     // выталкивание TX-кольца монитора в буфер (каждый такт 25 МГц)
     reg [7:0] mb_head, mb_tail;
     always @(posedge cpld_clk) begin
-        mb_head = smem[8'hFFAA];
-        mb_tail = smem[8'hFFAB];
+        mb_head = mb_th;
+        mb_tail = mb_tt;
         while (mb_tail !== mb_head) begin
-            tx_buf[tx_n] = smem[8'hFF98 + mb_tail];
+            drain_hits = drain_hits + 1;
+            tx_buf[tx_n] = mb_tq[mb_tail];
             tx_n = tx_n + 1;
             mb_tail = (mb_tail == 15) ? 8'd0 : mb_tail + 8'd1;
-            smem[8'hFFAB] = mb_tail;
+            mb_tt = mb_tail;
         end
     end
 
@@ -337,9 +343,9 @@ module tb;
     task mb_send(input [7:0] b);
         integer idx;
         begin
-            idx = smem[8'hFFA8];
-            smem[8'hFF80 + idx] = b;
-            smem[8'hFFA8] = (idx == 23) ? 8'd0 : idx + 8'd1;
+            idx = mb_rh;
+            mb_rq[idx] = b;
+            mb_rh = (idx == 23) ? 8'd0 : idx + 8'd1;
         end
     endtask
 
@@ -449,13 +455,19 @@ module tb;
 `ifdef MON_SIM
         $display("PASS-глифы RAM-теста: %b%b%b%b", pass_dig0, pass_dig1, pass_dig2, pass_dig3);
         $display("UART-почтовый ящик: байт принято %0d", tx_n);
-        $display("МЯ state: RH=%0d RT=%0d TH=%0d TT=%0d RXq[0..5]=%h %h %h %h %h %h",
-                 smem[8'hFFA8], smem[8'hFFA9], smem[8'hFFAA], smem[8'hFFAB],
-                 smem[8'hFF80], smem[8'hFF81], smem[8'hFF82], smem[8'hFF83],
-                 smem[8'hFF84], smem[8'hFF85]);
-        $display("МЯ RAM@FF98=...");
-
-        $display("МЯ RAM@FF98(head->data)=%h %h", smem[8'hFFAA] ? smem[8'hFF98] : 0, smem[8'hFF98]);
+        $display("МЯ drain_hits=%0d; TH=%0d TT=%0d RH=%0d RT=%0d",
+                 drain_hits, mb_th, mb_tt, mb_rh, mb_rt);
+        begin : dump_tx
+            integer d_i;
+            reg [7:0] cc;
+            $write("МЯ TX-ПОТОК: ");
+            for (d_i = 0; d_i < tx_n && d_i < 600; d_i = d_i + 1) begin
+                cc = tx_buf[d_i];
+                if (cc >= 32 && cc < 127) $write("%c", cc);
+                else $write("<%02h>", cc);
+            end
+            $write("\n");
+        end
         $display("Сессия: дамп-слова=%b M=%b дамп-M=%b L=%b дамп-L=%b E=%b",
                  dump_word_ok, mod_ok, dump_mod_ok, load_ok, dump_load_ok, exec_ok);
         if (pass_dig0 && pass_dig1 && pass_dig2 && pass_dig3 &&

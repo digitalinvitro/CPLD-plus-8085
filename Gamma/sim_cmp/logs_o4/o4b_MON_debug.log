@@ -1,4 +1,5 @@
 === СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[0] TH <- 00
 [2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
 [22260000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [22630000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
@@ -398,43 +399,20 @@
 [11574420000] MB-RD#4 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
 [11921620000] MB-RD#5 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
 [11926420000] MB-RD#6 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[12273620000] MB-RD#7 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[12278420000] MB-RD#8 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[12625620000] MB-RD#9 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[12630420000] MB-RD#10 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[12977620000] MB-RD#11 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[12982420000] MB-RD#12 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[13329620000] MB-RD#13 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[13334420000] MB-RD#14 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[13681620000] MB-RD#15 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[13686420000] MB-RD#16 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[14033620000] MB-RD#17 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[14038420000] MB-RD#18 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[14385620000] MB-RD#19 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[14390420000] MB-RD#20 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[14737620000] MB-RD#21 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[14742420000] MB-RD#22 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[15089620000] MB-RD#23 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[15094420000] MB-RD#24 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
-[МЯ] *** дамп слов 8080h НЕ СОВПАЛ
-[15441620000] MB-RD#25 ffa8 -> 00 (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
-[МЯ] *** M 8100: OK не получен
-[МЯ] *** дамп 8100h после M НЕ СОВПАЛ
-[МЯ] *** L: '>' или OK не получены
-[МЯ] *** дамп 8200h НЕ СОВПАЛ
 
 ============ ИТОГИ СИМУЛЯЦИИ ============
-SRAM записей (ОЗУ/ДМА)        : 1689 (ошибок окна /WE: 0)
-Событий индикатора (seg/dig)  : 768
+SRAM записей (ОЗУ/ДМА)        : 578 (ошибок окна /WE: 0)
+Событий индикатора (seg/dig)  : 47
 Событий SND                   : 40
 Ошибок гейтинга колонок       : 0
-IN 04h: чтений 279, верных 279, ОШИБОК 0
+IN 04h: чтений 17, верных 17, ОШИБОК 0
 PASS-глифы RAM-теста: 1111
 UART-почтовый ящик: байт принято 0
-МЯ state: RH=9 RT=0 TH=0 TT=0 RXq[0..5]=34 0d 45 20 38 31
+МЯ drain_hits=0; TXq[0..3]=00 00 00 00
+МЯ state: RH=10 RT=0 TH=0 TT=0 RXq[0..5]=44 20 38 30 38 30
 МЯ RAM@FF98=...
 МЯ RAM@FF98(head->data)=00000000 00
 Сессия: дамп-слова=0 M=0 дамп-M=0 L=0 дамп-L=0 E=0
 ВЕРДИКТ: FAIL (см. строки *** выше)
 =========================================
-scripts/cpld8085/tb_o4.v:473: $finish called at 34999000000 (1ps)
+scripts/cpld8085/tb_o4.v:481: $finish called at 11999000000 (1ps)

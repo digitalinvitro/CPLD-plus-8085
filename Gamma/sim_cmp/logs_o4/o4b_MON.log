@@ -1,131 +1,436 @@
 === СИМ СТАРТ: ЦП в сбросе на время конфигурации CPLD (T_CONF=1500 нс) ===
+[0] TH <- 00
 [2450000] ЦП ВЫПУЩЕН из сброса (pin36=0) - пошла выборка 0000h
-[3540000] READ 0000 -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=00)
-[4500000] READ 0001 -> byte=00 (bus_reg=00 state=0 busD=00 busA=01)
-[5460000] READ 0002 -> byte=01 (bus_reg=01 state=0 busD=01 busA=02)
-[6420000] READ 0100 -> byte=f3 (bus_reg=f3 state=0 busD=f3 busA=00)
-[7380000] READ 0101 -> byte=31 (bus_reg=31 state=0 busD=31 busA=01)
-[8340000] READ 0102 -> byte=e0 (bus_reg=e0 state=0 busD=e0 busA=02)
-[9300000] READ 0103 -> byte=ff (bus_reg=ff state=0 busD=ff busA=03)
-[10260000] READ 0104 -> byte=3e (bus_reg=3e state=0 busD=3e busA=04)
-[11220000] READ 0105 -> byte=0f (bus_reg=0f state=0 busD=0f busA=05)
-[12180000] READ 0106 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=06)
-[13140000] READ 0107 -> byte=02 (bus_reg=02 state=0 busD=02 busA=07)
-[15380000] READ 0108 -> byte=af (bus_reg=af state=0 busD=af busA=08)
-[16340000] READ 0109 -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=09)
-[17300000] READ 010a -> byte=04 (bus_reg=04 state=0 busD=04 busA=0a)
-[19540000] READ 010b -> byte=32 (bus_reg=32 state=0 busD=32 busA=0b)
-[20500000] READ 010c -> byte=e5 (bus_reg=e5 state=0 busD=e5 busA=0c)
-[21460000] READ 010d -> byte=ff (bus_reg=ff state=0 busD=ff busA=0d)
 [22260000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [22630000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[22820000] MB-WR#1 ffe5 <- 00 (cpld_a=ffe5 cpld_d=00 busA=e5 a15=z ah=zzzzzzz HLDA=1)
 [23030000] ЦП: HOLD снят -> HLDA=0, шина возвращена
-[24020000] READ 010e -> byte=3e (bus_reg=3e state=0 busD=3e busA=0e)
-[24980000] READ 010f -> byte=80 (bus_reg=80 state=0 busD=80 busA=0f)
-[25940000] READ 0110 -> byte=32 (bus_reg=32 state=0 busD=32 busA=10)
-[26900000] READ 0111 -> byte=e4 (bus_reg=e4 state=0 busD=e4 busA=11)
-[27860000] READ 0112 -> byte=ff (bus_reg=ff state=0 busD=ff busA=12)
 [28660000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [29030000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[29220000] MB-WR#2 ffe4 <- 80 (cpld_a=ffe4 cpld_d=80 busA=e4 a15=z ah=zzzzzzz HLDA=1)
 [29430000] ЦП: HOLD снят -> HLDA=0, шина возвращена
-[30420000] READ 0113 -> byte=3e (bus_reg=3e state=0 busD=3e busA=13)
-[31380000] READ 0114 -> byte=ff (bus_reg=ff state=0 busD=ff busA=14)
-[32340000] READ 0115 -> byte=32 (bus_reg=32 state=0 busD=32 busA=15)
-[33300000] READ 0116 -> byte=ec (bus_reg=ec state=0 busD=ec busA=16)
-[34260000] READ 0117 -> byte=ff (bus_reg=ff state=0 busD=ff busA=17)
 [35060000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [35430000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[35620000] MB-WR#3 ffec <- ff (cpld_a=ffec cpld_d=ff busA=ec a15=z ah=zzzzzzz HLDA=1)
 [35830000] ЦП: HOLD снят -> HLDA=0, шина возвращена
-[36820000] READ 0118 -> byte=3e (bus_reg=3e state=0 busD=3e busA=18)
-[37780000] READ 0119 -> byte=c0 (bus_reg=c0 state=0 busD=c0 busA=19)
-[38740000] READ 011a -> byte=30 (bus_reg=30 state=0 busD=30 busA=1a)
-[39700000] READ 011b -> byte=cd (bus_reg=cd state=0 busD=cd busA=1b)
-[40660000] READ 011c -> byte=6d (bus_reg=6d state=0 busD=6d busA=1c)
-[41620000] READ 011d -> byte=06 (bus_reg=06 state=0 busD=06 busA=1d)
 [42420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [42790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[42980000] MB-WR#4 ffdf <- 01 (cpld_a=ffdf cpld_d=01 busA=df a15=z ah=zzzzzzz HLDA=1)
 [43190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
 [44020000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [44390000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[44580000] MB-WR#5 ffde <- 1e (cpld_a=ffde cpld_d=1e busA=de a15=z ah=zzzzzzz HLDA=1)
 [44790000] ЦП: HOLD снят -> HLDA=0, шина возвращена
-[45780000] READ 066d -> byte=0e (bus_reg=0e state=0 busD=0e busA=6d)
-[46740000] READ 066e -> byte=01 (bus_reg=01 state=0 busD=01 busA=6e)
-[47700000] READ 066f -> byte=c3 (bus_reg=c3 state=0 busD=c3 busA=6f)
-[48660000] READ 0670 -> byte=5b (bus_reg=5b state=0 busD=5b busA=70)
-[49620000] READ 0671 -> byte=06 (bus_reg=06 state=0 busD=06 busA=71)
-[50580000] READ 065b -> byte=3e (bus_reg=3e state=0 busD=3e busA=5b)
-[51540000] READ 065c -> byte=80 (bus_reg=80 state=0 busD=80 busA=5c)
-[52500000] READ 065d -> byte=d3 (bus_reg=d3 state=0 busD=d3 busA=5d)
-[53460000] READ 065e -> byte=04 (bus_reg=04 state=0 busD=04 busA=5e)
 [54060000] SND: 1
-[55700000] READ 065f -> byte=cd (bus_reg=cd state=0 busD=cd busA=5f)
-[56660000] READ 0660 -> byte=f8 (bus_reg=f8 state=0 busD=f8 busA=60)
-[57620000] READ 0661 -> byte=05 (bus_reg=05 state=0 busD=05 busA=61)
 [58420000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [58790000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[58980000] MB-WR#6 ffdd <- 06 (cpld_a=ffdd cpld_d=06 busA=dd a15=z ah=zzzzzzz HLDA=1)
 [59190000] ЦП: HOLD снят -> HLDA=0, шина возвращена
 [60020000] ЦП: RQM -> AKRQM=1 (середина T3), шины в Z через t_HABF=210 нс
 [60390000] ЦП: HOLD принят -> HLDA=1, шины в Z (DMA CPLD)
+[60580000] MB-WR#7 ffdc <- 62 (cpld_a=ffdc cpld_d=62 busA=dc a15=z ah=zzzzzzz HLDA=1)
 [60790000] ЦП: HOLD снят -> HLDA=0, шина возвращена
-[61780000] READ 05f8 -> byte=3e (bus_reg=3e state=0 busD=3e busA=f8)
-[62740000] READ 05f9 -> byte=08 (bus_reg=08 state=0 busD=08 busA=f9)
-[63700000] READ 05fa -> byte=3d (bus_reg=3d state=0 busD=3d busA=fa)
-[64660000] READ 05fb -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=fb)
-[65620000] READ 05fc -> byte=fa (bus_reg=fa state=0 busD=fa busA=fc)
-[66580000] READ 05fd -> byte=05 (bus_reg=05 state=0 busD=05 busA=fd)
-[67540000] READ 05fa -> byte=3d (bus_reg=3d state=0 busD=3d busA=fa)
-[68500000] READ 05fb -> byte=c2 (bus_reg=c2 state=0 busD=c2 busA=fb)
 [99820000] SND: 0
-[299180000] ИНДИКАТОР: seg=88 dig=1111
+[104740000] MB-WR#8 ffdd <- 06 (cpld_a=ffdd cpld_d=06 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[106340000] MB-WR#9 ffdc <- 68 (cpld_a=ffdc cpld_d=68 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[155940000] MB-WR#10 ffdf <- 01 (cpld_a=ffdf cpld_d=01 busA=df a15=z ah=zzzzzzz HLDA=1)
+[157540000] MB-WR#11 ffde <- 24 (cpld_a=ffde cpld_d=24 busA=de a15=z ah=zzzzzzz HLDA=1)
+[165860000] MB-WR#12 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[167460000] MB-WR#13 ffdc <- 37 (cpld_a=ffdc cpld_d=37 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[170020000] MB-WR#14 ffdb <- 0d (cpld_a=ffdb cpld_d=0d busA=db a15=z ah=zzzzzzz HLDA=1)
+[171620000] MB-WR#15 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[204020000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204060000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204100000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204140000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204180000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204220000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204260000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204300000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204340000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204380000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=0 ah=0000100
+[204500000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=1 ah=1111111
+[204540000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=1 ah=1111111
+[204580000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=1 ah=1111111
+[204620000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=1 ah=1111111
+[204660000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=0459 d=77 A15=1 ah=1111111
+[204700000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=77 A15=1 ah=1111111
+[204740000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[204780000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[204820000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[204860000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[204900000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[204940000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[204980000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[205020000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[205060000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ff98 d=00 A15=1 ah=1111111
+[205100000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205140000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205180000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205220000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205260000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205300000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205340000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205380000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205420000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205460000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205500000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=1 ah=1111111
+[205540000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205580000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205620000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205660000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205700000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205740000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ff98 d=0d A15=z ah=zzzzzzz
+[205780000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ff98 d=0d A15=z ah=zzzzzzz
+[205820000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ff98 d=0d A15=z ah=zzzzzzz
+[205860000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ff98 d=0d A15=z ah=zzzzzzz
+[205860000] MB-WR#16 ff98 <- 0d (cpld_a=ff98 cpld_d=0d busA=98 a15=z ah=zzzzzzz HLDA=1)
+[205900000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205940000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[205980000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[206020000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[206060000] FSM st=0 HOLD=0 HLDA=1 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[206100000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=0d A15=z ah=zzzzzzz
+[206140000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=0d A15=0 ah=0000100
+[206180000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=0d A15=0 ah=0000100
+[206220000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=0d A15=0 ah=0000100
+[206260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ff98 d=0d A15=0 ah=0000100
+[206300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=0d A15=0 ah=0000100
+[206340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206500000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206540000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206580000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206620000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206660000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206700000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206740000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206780000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206820000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206860000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206900000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206940000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[206980000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[207020000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=0 ah=0000100
+[207060000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=1 ah=1111111
+[207100000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=1 ah=1111111
+[207140000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=1 ah=1111111
+[207180000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=1 ah=1111111
+[207220000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045a d=f5 A15=1 ah=1111111
+[207260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=f5 A15=1 ah=1111111
+[207300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207460000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207500000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207540000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207580000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207620000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207660000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207700000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207740000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207780000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207820000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207860000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207900000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207940000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[207980000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208020000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208060000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208100000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208140000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208180000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208220000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208260000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208300000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffdb d=0d A15=z ah=zzzzzzz
+[208340000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffdb d=0d A15=z ah=zzzzzzz
+[208380000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffdb d=0d A15=z ah=zzzzzzz
+[208420000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffdb d=0d A15=z ah=zzzzzzz
+[208420000] MB-WR#17 ffdb <- 0d (cpld_a=ffdb cpld_d=0d busA=db a15=z ah=zzzzzzz HLDA=1)
+[208460000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208500000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208540000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208580000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208620000] FSM st=0 HOLD=0 HLDA=1 WE=1 a=ffdb d=0d A15=z ah=zzzzzzz
+[208660000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208700000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208740000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208780000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208820000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffdb d=0d A15=1 ah=1111111
+[208860000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=0d A15=1 ah=1111111
+[208900000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[208940000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[208980000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209020000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209060000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209100000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209140000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209180000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209220000] FSM st=3 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209260000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209300000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209340000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209380000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209420000] FSM st=4 HOLD=1 HLDA=0 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209460000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209500000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209540000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209580000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209620000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209660000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=1 ah=1111111
+[209700000] FSM st=4 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[209740000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[209780000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[209820000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[209860000] FSM st=5 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[209900000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffda d=81 A15=z ah=zzzzzzz
+[209940000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffda d=81 A15=z ah=zzzzzzz
+[209980000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffda d=81 A15=z ah=zzzzzzz
+[210020000] FSM st=6 HOLD=1 HLDA=1 WE=0 a=ffda d=81 A15=z ah=zzzzzzz
+[210020000] MB-WR#18 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[210060000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[210100000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[210140000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[210180000] FSM st=7 HOLD=1 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[210220000] FSM st=0 HOLD=0 HLDA=1 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[210260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=z ah=zzzzzzz
+[210300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=0 ah=0000100
+[210340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=0 ah=0000100
+[210380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=0 ah=0000100
+[210420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffda d=81 A15=0 ah=0000100
+[210460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=81 A15=0 ah=0000100
+[210500000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210540000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210580000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210620000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210660000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210700000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210740000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210780000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210820000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210860000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210900000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210940000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[210980000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211020000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211060000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211100000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211140000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211180000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211220000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045b d=3a A15=0 ah=0000100
+[211420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=3a A15=0 ah=0000100
+[211460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211500000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211540000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211580000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211620000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211660000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211700000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211740000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211780000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211820000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211860000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211900000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211940000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[211980000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212020000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212060000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212100000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212140000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212180000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212220000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045c d=aa A15=0 ah=0000100
+[212380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=aa A15=0 ah=0000100
+[212420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212500000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212540000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212580000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212620000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212660000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212700000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212740000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212780000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212820000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212860000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212900000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212940000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[212980000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[213020000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[213060000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[213100000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[213140000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=0 ah=0000100
+[213180000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=1 ah=1111111
+[213220000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=1 ah=1111111
+[213260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=1 ah=1111111
+[213300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045d d=ff A15=1 ah=1111111
+[213340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=ff A15=1 ah=1111111
+[213380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213500000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213540000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213580000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213620000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213660000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213700000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213740000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213780000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213820000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213860000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213900000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213940000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[213980000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[214020000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[214060000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[214100000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=1 ah=1111111
+[214140000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=0 ah=0000100
+[214180000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=0 ah=0000100
+[214220000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=0 ah=0000100
+[214260000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=ffaa d=00 A15=0 ah=0000100
+[214300000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045e d=00 A15=0 ah=0000100
+[214340000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214380000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214420000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214460000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214500000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214540000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214580000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214620000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214660000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214700000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214740000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214780000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214820000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214860000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214900000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214940000] FSM st=1 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[214980000] FSM st=0 HOLD=0 HLDA=0 WE=1 a=045e d=3c A15=0 ah=0000100
+[224100000] MB-WR#19 ffaa <- 01 (cpld_a=ffaa cpld_d=01 busA=aa a15=z ah=zzzzzzz HLDA=1)
+[242020000] MB-WR#20 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[243620000] MB-WR#21 ffdc <- 37 (cpld_a=ffdc cpld_d=37 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[246180000] MB-WR#22 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[247780000] MB-WR#23 ffda <- 8X (cpld_a=ffda cpld_d=8X busA=da a15=z ah=zzzzzzz HLDA=1)
+[282020000] MB-WR#24 ff99 <- xx (cpld_a=ff99 cpld_d=xx busA=99 a15=z ah=zzzzzzz HLDA=1)
+[284580000] MB-WR#25 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[286180000] MB-WR#26 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[300260000] MB-WR#27 ffaa <- 02 (cpld_a=ffaa cpld_d=02 busA=aa a15=z ah=zzzzzzz HLDA=1)
 [301500000] КЛАВИАТУРА: нажата K(col=3,row=2)
-[304300000] ИНДИКАТОР: seg=88 dig=0111
-[307500000] IN 04h ОК: D4..D0=00100 (разряд 0111, col=1000)
-[360300000] ИНДИКАТОР: seg=88 dig=1111
-[368300000] ИНДИКАТОР: seg=c6 dig=1111
-[373420000] ИНДИКАТОР: seg=c6 dig=1011
-[376620000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
-[429420000] ИНДИКАТОР: seg=c6 dig=1111
-[437420000] ИНДИКАТОР: seg=a1 dig=1111
-[442540000] ИНДИКАТОР: seg=a1 dig=1101
-[445740000] IN 04h ОК: D4..D0=00000 (разряд 1101, col=0010)
-[498540000] ИНДИКАТОР: seg=a1 dig=1111
-[506540000] ИНДИКАТОР: seg=86 dig=1111
-[511660000] ИНДИКАТОР: seg=86 dig=1110
-[514860000] IN 04h ОК: D4..D0=00000 (разряд 1110, col=0001)
-[567660000] ИНДИКАТОР: seg=86 dig=1111
-[746220000] SND: 1
-[791980000] SND: 0
-[842540000] SND: 1
-[888300000] SND: 0
-[938860000] SND: 1
-[984620000] SND: 0
+[318180000] MB-WR#28 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[319780000] MB-WR#29 ffdc <- 37 (cpld_a=ffdc cpld_d=37 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[322340000] MB-WR#30 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[323940000] MB-WR#31 ffda <- 8X (cpld_a=ffda cpld_d=8X busA=da a15=z ah=zzzzzzz HLDA=1)
+[358180000] MB-WR#32 ff9a <- xx (cpld_a=ff9a cpld_d=xx busA=9a a15=z ah=zzzzzzz HLDA=1)
+[360740000] MB-WR#33 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[362340000] MB-WR#34 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[376420000] MB-WR#35 ffaa <- 03 (cpld_a=ffaa cpld_d=03 busA=aa a15=z ah=zzzzzzz HLDA=1)
+[394340000] MB-WR#36 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[395940000] MB-WR#37 ffdc <- 37 (cpld_a=ffdc cpld_d=37 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[398500000] MB-WR#38 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[400100000] MB-WR#39 ffda <- 8X (cpld_a=ffda cpld_d=8X busA=da a15=z ah=zzzzzzz HLDA=1)
+[434340000] MB-WR#40 ff9b <- xx (cpld_a=ff9b cpld_d=xx busA=9b a15=z ah=zzzzzzz HLDA=1)
+[436900000] MB-WR#41 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[438500000] MB-WR#42 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[452580000] MB-WR#43 ffaa <- 04 (cpld_a=ffaa cpld_d=04 busA=aa a15=z ah=zzzzzzz HLDA=1)
+[470500000] MB-WR#44 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[472100000] MB-WR#45 ffdc <- 37 (cpld_a=ffdc cpld_d=37 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[474660000] MB-WR#46 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[476260000] MB-WR#47 ffda <- 8X (cpld_a=ffda cpld_d=8X busA=da a15=z ah=zzzzzzz HLDA=1)
+[510500000] MB-WR#48 ff9c <- xx (cpld_a=ff9c cpld_d=xx busA=9c a15=z ah=zzzzzzz HLDA=1)
+[513060000] MB-WR#49 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[514660000] MB-WR#50 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[528740000] MB-WR#51 ffaa <- 05 (cpld_a=ffaa cpld_d=05 busA=aa a15=z ah=zzzzzzz HLDA=1)
+[546660000] MB-WR#52 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[548260000] MB-WR#53 ffdc <- 37 (cpld_a=ffdc cpld_d=37 busA=dc a15=z ah=zzzzzzz HLDA=1)
+[550820000] MB-WR#54 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[552420000] MB-WR#55 ffda <- 8X (cpld_a=ffda cpld_d=8X busA=da a15=z ah=zzzzzzz HLDA=1)
+[586660000] MB-WR#56 ff9d <- xx (cpld_a=ff9d cpld_d=xx busA=9d a15=z ah=zzzzzzz HLDA=1)
+[589220000] MB-WR#57 ffdb <- xx (cpld_a=ffdb cpld_d=xx busA=db a15=z ah=zzzzzzz HLDA=1)
+[590820000] MB-WR#58 ffda <- 81 (cpld_a=ffda cpld_d=81 busA=da a15=z ah=zzzzzzz HLDA=1)
+[604900000] MB-WR#59 ffaa <- 06 (cpld_a=ffaa cpld_d=06 busA=aa a15=z ah=zzzzzzz HLDA=1)
+[622820000] MB-WR#60 ffdd <- 04 (cpld_a=ffdd cpld_d=04 busA=dd a15=z ah=zzzzzzz HLDA=1)
+[1443500000] ИНДИКАТОР: seg=88 dig=1111
+[1448620000] ИНДИКАТОР: seg=88 dig=0111
+[1451820000] IN 04h ОК: D4..D0=00100 (разряд 0111, col=1000)
+[1504620000] ИНДИКАТОР: seg=88 dig=1111
+[1512620000] ИНДИКАТОР: seg=c6 dig=1111
+[1517740000] ИНДИКАТОР: seg=c6 dig=1011
+[1520940000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
+[1573740000] ИНДИКАТОР: seg=c6 dig=1111
+[1581740000] ИНДИКАТОР: seg=a1 dig=1111
+[1586860000] ИНДИКАТОР: seg=a1 dig=1101
+[1590060000] IN 04h ОК: D4..D0=00000 (разряд 1101, col=0010)
+[1642860000] ИНДИКАТОР: seg=a1 dig=1111
+[1650860000] ИНДИКАТОР: seg=86 dig=1111
+[1655980000] ИНДИКАТОР: seg=86 dig=1110
+[1659180000] IN 04h ОК: D4..D0=00000 (разряд 1110, col=0001)
+[1711980000] ИНДИКАТОР: seg=86 dig=1111
+[1890540000] SND: 1
+[1936300000] SND: 0
+[1986860000] SND: 1
+[2032620000] SND: 0
+[2083180000] SND: 1
+[2128940000] SND: 0
 [2301500000] КЛАВИАТУРА: отпущена K(col=3,row=2)
-[10895660000] ИНДИКАТОР: seg=8c dig=1111
-[10900780000] ИНДИКАТОР: seg=8c dig=0111
-[10903980000] IN 04h ОК: D4..D0=00000 (разряд 0111, col=1000)
-[10956780000] ИНДИКАТОР: seg=8c dig=1111
-[10964780000] ИНДИКАТОР: seg=88 dig=1111
-[10973100000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
-[11042220000] IN 04h ОК: D4..D0=00000 (разряд 1101, col=0010)
-[11111340000] IN 04h ОК: D4..D0=00000 (разряд 1110, col=0001)
-[11255980000] IN 04h ОК: D4..D0=00000 (разряд 0111, col=1000)
-[11325100000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
+[12039980000] ИНДИКАТОР: seg=8c dig=1111
+[12045100000] ИНДИКАТОР: seg=8c dig=0111
+[12048300000] IN 04h ОК: D4..D0=00000 (разряд 0111, col=1000)
+[12101100000] ИНДИКАТОР: seg=8c dig=1111
+[12109100000] ИНДИКАТОР: seg=88 dig=1111
+[12117420000] IN 04h ОК: D4..D0=00000 (разряд 1011, col=0100)
+[12186540000] IN 04h ОК: D4..D0=00000 (разряд 1101, col=0010)
+[12255660000] IN 04h ОК: D4..D0=00000 (разряд 1110, col=0001)
+[12361940000] MB-RD#1 ffa8 -> 0a (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
+[12366740000] MB-RD#2 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
+[12736660000] MB-RD#3 ffa8 -> 0a (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
+[12741460000] MB-RD#4 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
+[12749140000] MB-RD#5 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
+[12764820000] MB-RD#6 ffa9 -> 00 (state=0 cpld_d=00 cpld_a=ffa9 busD=00 busA=a9 csr=1 cs=0 oe=0)
+[12794900000] MB-RD#7 ffaa -> 00 (state=0 cpld_d=00 cpld_a=ffaa busD=00 busA=aa csr=1 cs=0 oe=0)
+[12806420000] MB-RD#8 ffab -> 00 (state=0 cpld_d=00 cpld_a=ffab busD=00 busA=ab csr=1 cs=0 oe=0)
+[12814100000] MB-RD#9 ffaa -> 00 (state=0 cpld_d=00 cpld_a=ffaa busD=00 busA=aa csr=1 cs=0 oe=0)
+[12833300000] MB-RD#10 ffaa -> 00 (state=0 cpld_d=00 cpld_a=ffaa busD=00 busA=aa csr=1 cs=0 oe=0)
+[12876180000] MB-RD#11 ffa8 -> 0a (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
+[12880980000] MB-RD#12 ffa9 -> 01 (state=0 cpld_d=01 cpld_a=ffa9 busD=01 busA=a9 csr=1 cs=0 oe=0)
+[12888660000] MB-RD#13 ffa9 -> 01 (state=0 cpld_d=01 cpld_a=ffa9 busD=01 busA=a9 csr=1 cs=0 oe=0)
+[12904340000] MB-RD#14 ffa9 -> 01 (state=0 cpld_d=01 cpld_a=ffa9 busD=01 busA=a9 csr=1 cs=0 oe=0)
+[12935060000] MB-RD#15 ffa8 -> 0a (state=0 cpld_d=00 cpld_a=ffa8 busD=00 busA=a8 csr=1 cs=0 oe=0)
+[12939860000] MB-RD#16 ffa9 -> 02 (state=0 cpld_d=02 cpld_a=ffa9 busD=02 busA=a9 csr=1 cs=0 oe=0)
+[12947540000] MB-RD#17 ffa9 -> 02 (state=0 cpld_d=02 cpld_a=ffa9 busD=02 busA=a9 csr=1 cs=0 oe=0)
+[12963220000] MB-RD#18 ffa9 -> 02 (state=0 cpld_d=02 cpld_a=ffa9 busD=02 busA=a9 csr=1 cs=0 oe=0)
+[13017620000] MB-RD#19 ffaa -> 01 (state=0 cpld_d=01 cpld_a=ffaa busD=01 busA=aa csr=1 cs=0 oe=0)
+[13029140000] MB-RD#20 ffab -> 01 (state=0 cpld_d=00 cpld_a=ffab busD=00 busA=ab csr=1 cs=0 oe=0)
+[13036820000] MB-RD#21 ffaa -> 01 (state=0 cpld_d=01 cpld_a=ffaa busD=01 busA=aa csr=1 cs=0 oe=0)
+[13056020000] MB-RD#22 ffaa -> 01 (state=0 cpld_d=01 cpld_a=ffaa busD=01 busA=aa csr=1 cs=0 oe=0)
+[13087700000] MB-RD#23 ffaa -> 02 (state=0 cpld_d=02 cpld_a=ffaa busD=02 busA=aa csr=1 cs=0 oe=0)
+[13099220000] MB-RD#24 ffab -> 02 (state=0 cpld_d=00 cpld_a=ffab busD=00 busA=ab csr=1 cs=0 oe=0)
+[13106900000] MB-RD#25 ffaa -> 02 (state=0 cpld_d=02 cpld_a=ffaa busD=02 busA=aa csr=1 cs=0 oe=0)
 [МЯ] *** дамп слов 8080h НЕ СОВПАЛ
 [МЯ] *** M 8100: OK не получен
 [МЯ] *** дамп 8100h после M НЕ СОВПАЛ
-[МЯ] *** L: '>' или OK не получены
-[МЯ] *** дамп 8200h НЕ СОВПАЛ
-[МЯ] *** E 8100: GO не получен
 
 ============ ИТОГИ СИМУЛЯЦИИ ============
-SRAM записей (ОЗУ/ДМА)        : 2655 (ошибок окна /WE: 0)
-Событий индикатора (seg/dig)  : 1392
+SRAM записей (ОЗУ/ДМА)        : 1950 (ошибок окна /WE: 0)
+Событий индикатора (seg/dig)  : 23
 Событий SND                   : 40
 Ошибок гейтинга колонок       : 0
-IN 04h: чтений 506, верных 506, ОШИБОК 0
+IN 04h: чтений 8, верных 8, ОШИБОК 0
 PASS-глифы RAM-теста: 1111
-UART-почтовый ящик: байт принято 0
+UART-почтовый ящик: байт принято 148
+МЯ drain_hits=148; TH=4 TT=4 RH=8 RT=20
+МЯ TX-ПОТОК: <0d><xx><xx><xx><xx><xx><xx><xx><xx><xx><xx><xx><xx><xx><xx><xx>D: : : : : : <0d><0a>>>98: 20 20 39 09 39 20 20 20 20 14 20 20 20 20 20 <0d><0a>>>9<: 20 30 06 09 39 20 20 20 <0d><0a><0d>M: : : : : <0d> <0d><0a><0d>M: : : : :0<08> <0d><0a>
 Сессия: дамп-слова=0 M=0 дамп-M=0 L=0 дамп-L=0 E=0
 ВЕРДИКТ: FAIL (см. строки *** выше)
 =========================================
-scripts/cpld8085/tb_o4.v:452: $finish called at 54999000000 (1ps)
+scripts/cpld8085/tb_o4.v:485: $finish called at 24999000000 (1ps)

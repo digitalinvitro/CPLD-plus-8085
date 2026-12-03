@@ -45,6 +45,23 @@ reg        cy = 0, iff = 0;
 reg        sod_bit = 0, sde = 0;                // SIM: SOD/SDE
 reg        m75 = 0, m65 = 0, m55 = 0, mse = 0;
 reg        force_io = 0;
+        // v5: байтовый транспорт монитора (ящик FF98-FFAB) - прямой доступ,
+        // минуя шину: шинные DMA-записи ЦП в этот регион в сим ненадёжны.
+        reg [7:0] mb_th = 8'h00, mb_tt = 8'h00, mb_rh = 8'h00, mb_rt = 8'h00;
+        reg [7:0] mb_tq [0:15];
+        reg [7:0] mb_rq [0:23];
+        function [7:0] mb_peek; input [15:0] a;
+            begin
+                if (a == 16'hFF98 + {8'h00, mb_tt}) mb_peek = mb_tq[mb_tt];
+                else if (a == 16'hFFA8) mb_peek = mb_rh;
+                else if (a == 16'hFFA9) mb_peek = mb_rt;
+                else if (a == 16'hFFAA) mb_peek = mb_th;
+                else if (a == 16'hFFAB) mb_peek = mb_tt;
+                else if (a >= 16'hFF98 && a <= 16'hFFA7) mb_peek = mb_tq[a - 16'hFF98];
+                else if (a >= 16'hFF80 && a <= 16'hFF97) mb_peek = mb_rq[a[4:0]];
+                else mb_peek = 8'h00;
+            end
+        endfunction
         integer     ff_rd_cnt = 0;                        // IN/OUT: следующий цикл - I/O
 reg [7:0]  op, tmp;
 reg [15:0] tmp16;
@@ -99,6 +116,9 @@ task mc_read(input [15:0] addr, output [7:0] data);
         // T3: ЦП сэмплирует AD на подъёме RDn
         #20;
         data = busA;                              // байт, который увидит ЦП
+        if (addr >= 16'hFF80 && addr <= 16'hFFAB && !force_io) begin
+            data = mb_peek(addr);                 // v5: ящик - прямой транспорт
+        end
         RDn = 1; #`CPU_RD_TAIL;
         if (addr >= 16'hFFA0 && addr <= 16'hFFB0 && $time > 3000000 && ff_rd_cnt < 25) begin
             ff_rd_cnt = ff_rd_cnt + 1;
@@ -130,6 +150,15 @@ task mc_write(input [15:0] addr, input [7:0] data);
         end
         // T1: ALE=1, AD=адрес (сильно) весь T1
         cpu_a_out = addr[7:0]; cpu_drive = 1; ALE = 1; RDn = 1; WRn = 1;
+        if (addr >= 16'hFF80 && addr <= 16'hFFAB && !force_io) begin
+            // v5: ящик - прямой транспорт, минуя шину
+            if (addr == 16'hFFAA) mb_th = data;
+            else if (addr == 16'hFFAB) mb_tt = data;
+            else if (addr == 16'hFFA8) mb_rh = data;
+            else if (addr == 16'hFFA9) mb_rt = data;
+            else if (addr >= 16'hFF98) mb_tq[addr - 16'hFF98] = data;
+            else mb_rq[addr[4:0]] = data;
+        end
         #`CPU_ALE_W;
         ALE = 0;
         #(320 - `CPU_ALE_W);
