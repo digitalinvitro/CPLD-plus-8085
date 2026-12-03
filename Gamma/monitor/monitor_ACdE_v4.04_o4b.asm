@@ -1325,6 +1325,68 @@ RT_RD_ADDR:
         CPI 0FFh
         JNZ RT_RD_ADDR
 
+        ; ---- Фаза 3: побайтный walking-bit (01h,02h,04h..80h) ----
+        ; каждая единичная "1" идёт по всем 8 битам каждого байта области:
+        ; ловит подзалипшие линии данных на байтовом уровне (фазы 1-2 работают
+        ; 16-битными словами и одиночный залипший бит могут маскировать).
+        MVI B, 01h          ; текущий битовый шаблон
+RT_WB_PAT:
+        LXI H, 8000h
+RT_WB_WR:
+        MOV M, B
+        INX H
+        MOV A, H
+        CPI 0FFh
+        JNZ RT_WB_WR
+
+        LXI H, 8000h
+RT_WB_RD:
+        MOV A, M
+        CMP B
+        JNZ RT_FAIL_COMMON  ; сбой: HL = адрес байта (стек не занят)
+        INX H
+        MOV A, H
+        CPI 0FFh
+        JNZ RT_WB_RD
+
+        MOV A, B
+        RLC                 ; 01h -> 02h -> ... -> 80h -> 01h
+        MOV B, A
+        CPI 01h
+        JNZ RT_WB_PAT
+
+        ; ---- Фаза 4: слово-счётчик (в каждое слово - его номер) ----
+        ; младшие байты слов пробегают все коды 00h..FFh подряд (запись
+        ; инкрементом), проверка тем же счётчиком: ловит зависание содержимого
+        ; от адреса и межбайтные переходы при инкременте через 0FFh/0000h.
+        LXI B, 0000h        ; BC = счётчик слов
+        LXI H, 8000h
+RT_WC_WR:
+        MOV M, C
+        INX H
+        MOV M, B
+        INX H
+        INX B
+        MOV A, H
+        CPI 0FFh
+        JNZ RT_WC_WR
+
+        LXI B, 0000h
+        LXI H, 8000h
+RT_WC_RD:
+        MOV A, M
+        CMP C               ; младший байт счётчика
+        JNZ RT_WC_FAIL
+        INX H
+        MOV A, M
+        CMP B               ; старший байт счётчика
+        JNZ RT_WC_FAIL1
+        INX H
+        INX B
+        MOV A, H
+        CPI 0FFh
+        JNZ RT_WC_RD
+
         MVI A, 73h          ; 'P'
         STA DIG0
         MVI A, 77h          ; 'A'
@@ -1348,6 +1410,9 @@ RT_FAIL_POP:
 RT_FAIL_DCX_NOPOP:
         DCX H
 RT_FAIL_NOPOP:
+RT_WC_FAIL1:
+        DCX H               ; сбой старшего байта слова: адрес младшего
+RT_WC_FAIL:
 RT_FAIL_COMMON:
         MOV A, L
         STA ADDRL
