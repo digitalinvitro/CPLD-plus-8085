@@ -5,7 +5,7 @@ regression.py — РЕГРЕССИЯ СБОРКИ ВСЕХ ПРОШИВОК ре
 
 Каждый .asm из таблицы ниже пересобирается каноническим tools/asm85.py
 во временный каталог и сравнивается байт-в-байт (текст Intel HEX) с
-ЗАОКОММИЧЕННЫМ образом .hex. Это доказывает, что tools/asm85.py v1.1
+ЗАОКОММИЧЕННЫМ образом .hex. Это доказывает, что tools/asm85.py v1.3
 (надмножество asm85 + asm8085) воспроизводит весь парк прошивок репо:
 01_timer, lowsize (fw_mon/fw_test_disp/fw_text_kbd), txuart (uart_tx_test),
 xstream, gfxstream (v1/v2/v2.1/v2.2), txstress (v10/v11, полные и p04).
@@ -130,7 +130,7 @@ def main():
         for src_rel, ref_rel, why in fails:
             print('  [FAIL] %s -> %s: %s' % (src_rel, ref_rel, why))
         return 1
-    print('ВЕРДИКТ: PASS — все %d образов воспроизведены байт-в-байт (tools/asm85.py v1.1)' % len(BUILDS))
+    print('ВЕРДИКТ: PASS — все %d образов воспроизведены байт-в-байт (tools/asm85.py v1.3)' % len(BUILDS))
     return 0
 
 

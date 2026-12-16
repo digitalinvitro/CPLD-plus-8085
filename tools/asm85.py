@@ -3,6 +3,29 @@
 """
 asm85.py — КАНОНИЧЕСКИЙ ассемблер Intel 8085 проекта retro_PCLD_board (tools/).
 
+v1.3 (tools-издание) — надстройка v1.2:
+
+  + группа rr (ADD/ADC/SUB/SBB/ANA/XRA/ORA/CMP): полный операндный контроль.
+    Полная форма Intel 'ADD A, E' — НЕ ошибкa: транслируется в ADD E (83);
+    ассемблер лишь ПРЕДУПРЕЖДАЕТ о нестандартном синтаксисе (новый поток
+    предупреждений, см. WARNINGS ниже — сборка продолжается, статус 0).
+    Несуществующие формы ('ADD B,C', 'ADD', 3+ операндов) — ошибка сборки;
+    до v1.2 они МОЛЧА собирались как ADD B/ADD A — источник тихих неверных
+    прошивок (причина «мгновенной FFFE» ramtest5: генератор сверки собирался
+    из 87/8F вместо 83/8A);
+  + закрыт класс тихих неверных опкодов: MOV M,M (раньше -> 76 = HLT!),
+    PUSH/POP SP (раньше F5/F1 — на 8085 не существует), RST вне 0..7
+    (раньше <0 кодировался в битах n<<3), LXI SP,1FFFEh не ругался на
+    нестандартность (теперь предупреждение);
+  + все «нет операндов» — внятные AsmError вместо IndexError-крэша
+    (MVI B / LXI B / MOV A / INX / JMP / OUT / RST / EQU без выражения ...);
+  + фатальные ошибки Python больше не роняют трейсбек: у всех точек входа
+    (main/сборка/dизасм) аккуратный перехват и вывод одной строкой;
+  + -D NAME=мусор (не число) — ошибка CLI с именем аргумента, не ValueError;
+  + предупреждения собираются в список и печатаются в stderr потоком
+    'ВНИМАНИЕ: строка N: ...' + итог 'N предупреждений'; в main() добавлен
+    счётчик для регрессии.
+
 v1.1 (tools-издание) — надмножество всех копий ассемблера, живших по папкам.
 База = beta/xstream/scripts/asm85.py (фикс IF/ELSE, урок 11-12), плюс:
   + метки на ОТДЕЛЬНОЙ строке ("LABEL:" без инструкции) — адрес = текущий
@@ -93,6 +116,25 @@ DEC_RE = re.compile(r'\b([0-9]+)[dD]\b')
 
 class AsmError(Exception):
     pass
+
+
+WARNINGS = []      # [(номер_строки, текст)] — нестандартный синтаксис и т.п.
+
+
+def warn(lineno, text):
+    """Нестандартный, но допустимый ввод: предупреждение, сборка продолжается."""
+    WARNINGS.append((lineno, text))
+
+
+def need_ops(ops, n, mnem, lineno):
+    """v1.3: ровно n операндов у мнемоники — иначе внятная ошибка, не крэш."""
+    if len(ops) < n:
+        raise AsmError('строка %d: %s: ожидалось %d операнд(ов), получено %d '
+                       '(нет операндов)' % (lineno, mnem, n, len(ops)))
+    if len(ops) > n:
+        raise AsmError('строка %d: %s: ожидалось %d операнд(ов), получено %d: %s'
+                       % (lineno, mnem, n, len(ops), ','.join(ops)))
+    return ops
 
 
 def expr_eval(text, syms, loc):
@@ -191,15 +233,24 @@ def parse_lines(text):
                 ln.mnem = head
                 if tail:
                     ln.ops = [p.strip() for p in tail.split(',') if p.strip()]
-                # v1.2: строгий контроль формы операндов группы rr
+                # v1.3: контроль формы операндов группы rr
                 # (ADD/ADC/SUB/SBB/ANA/XRA/ORA/CMP). Каноник: 1 операнд-регистр.
-                # Полная форма Intel 'A, r' -> транслируется в r. Всё прочее — ошибка
-                # (раньше 'ADD A,E' молча собиралась как ADD A, а несуществующие
-                # 'ADD B,C' принимались как ADD B — источник тихих неверных прошивок).
+                # Полная форма Intel 'ADD A,E' — ДОПУСТИМА и транслируется
+                # в ADD E (опкод 83, как у Intel); ассемблер лишь ПРЕДУПРЕЖДАЕТ
+                # о нестандартном синтаксисе. Всё прочее — ошибка сборки:
+                # до v1.2 'ADD A,E' молча собиралась как ADD A (второй операнд
+                # терялся!), а несуществующие 'ADD B,C' принимались как ADD B —
+                # источник тихих неверных прошивок.
                 if head in GRP_R:
                     if len(ln.ops) == 2 and ln.ops[0].upper() == 'A':
+                        warn(no, '%s %s: нестандартный синтаксис (полная форма '
+                                 'Intel); собрано как %s %s'
+                             % (head, ','.join(ln.ops), head, ln.ops[1]))
                         ln.ops = [ln.ops[1]]
-                    elif len(ln.ops) != 1:
+                    elif len(ln.ops) == 0:
+                        raise AsmError('строка %d: %s: нет операнда (ожидается '
+                                       'регистр или пара A,регистр)' % (no, head))
+                    elif len(ln.ops) > 1:
                         raise AsmError('строка %d: %s принимает один регистр '
                                        '(или пару A,регистр), получено: %s'
                                        % (no, head, ','.join(ln.ops)))
@@ -321,6 +372,8 @@ def assemble(path, defines):
         if cls == 'equ':
             if not ln.label:
                 raise AsmError('строка %d: EQU требует формы  ИМЯ EQU выражение' % ln.no)
+            if not ln.ops or not ''.join(ln.ops).strip():
+                raise AsmError('строка %d: EQU без выражения' % ln.no)
             name, expr = ln.label, ','.join(ln.ops)
             ln.label = None
             try:
@@ -342,6 +395,8 @@ def assemble(path, defines):
                 syms[name] = val
             continue
         elif cls == 'org':
+            if not ln.ops:
+                raise AsmError('строка %d: ORG без адреса' % ln.no)
             newloc = expr_eval(ln.ops[0], syms, loc)
             if newloc < loc:
                 raise AsmError('строка %d: ORG назад запрещён (%Xh < %Xh)'
@@ -477,36 +532,59 @@ def _emit(ln, cls, syms, loc):
                           'получено: %s' % (ln.no, m, ','.join(ops)))
         return bytes([GRP_R[m] | check_reg(ops[0], ln.no)])
     if cls == 'mov':
-        return bytes([0x40 | (check_reg(ops[0], ln.no) << 3) | check_reg(ops[1], ln.no)])
+        need_ops(ops, 2, 'MOV', ln.no)
+        dst, src = check_reg(ops[0], ln.no), check_reg(ops[1], ln.no)
+        if dst == 6 and src == 6:
+            raise AsmError('строка %d: MOV M,M не существует в 8085 '
+                          '(и не кодируется: 76 = HLT!)' % ln.no)
+        return bytes([0x40 | (dst << 3) | src])
     if cls == 'mvi':
+        need_ops(ops, 2, 'MVI', ln.no)
         return bytes([0x06 | (check_reg(ops[0], ln.no) << 3),
                       range_check(expr_eval(ops[1], syms, loc), 0xFF, 'imm8', ln.no)])
     if cls == 'inr':
+        need_ops(ops, 1, 'INR/DCR', ln.no)
         base = 0x04 if m == 'INR' else 0x05
         return bytes([base | (check_reg(ops[0], ln.no) << 3)])
     if cls == 'rp':
+        need_ops(ops, 1, 'INX/DCX/DAD', ln.no)
         return bytes([GRP_RP[m] | (check_rp(ops[0], ln.no, RP_NO_PSW) << 4)])
     if cls == 'push':
+        # v1.3: PUSH/POP SP не существует в 8085 (только B/D/H/PSW);
+        # раньше молча эмитилось F5/F1 — на процессоре это неразрешённые опкоды
+        need_ops(ops, 1, 'PUSH/POP', ln.no)
+        r = str(ops[0]).strip().upper()
+        if r == 'SP':
+            raise AsmError('строка %d: %s SP не существует в 8085 '
+                           '(только B/D/H/PSW)' % (ln.no, m))
         return bytes([(0xC5 if m == 'PUSH' else 0xC1) | (check_rp(ops[0], ln.no, RP) << 4)])
     if cls == 'lxi':
+        need_ops(ops, 2, 'LXI', ln.no)
         rp = check_rp(ops[0], ln.no, RP_NO_PSW)
         v = range_check(expr_eval(ops[1], syms, loc), 0xFFFF, 'imm16', ln.no)
+        if str(ops[0]).strip().upper() == 'SP':
+            warn(ln.no, 'LXI SP: нестандартный для 8085 способ загрузки SP '
+                        '(обычно SPHL); собрано как есть (31 lo hi)')
         return bytes([0x01 | (rp << 4), v & 0xFF, (v >> 8) & 0xFF])
     if cls == 'stax':
+        need_ops(ops, 1, 'STAX/LDAX', ln.no)
         r = str(ops[0]).strip().upper()
         if r not in ('B', 'D'):
             raise AsmError('строка %d: STAX/LDAX только B или D' % ln.no)
         return bytes([GRP_STX[m] | (RP[r] << 4)])
     if cls == 'i8':
+        need_ops(ops, 1, m, ln.no)
         return bytes([GRP_I8[m],
                       range_check(expr_eval(ops[0], syms, loc), 0xFF, 'imm8', ln.no)])
     if cls == 'a16':
+        need_ops(ops, 1, m, ln.no)
         v = range_check(expr_eval(ops[0], syms, loc), 0xFFFF, 'addr16', ln.no)
         return bytes([GRP_A16[m], v & 0xFF, (v >> 8) & 0xFF])
     if cls == 'rst':
+        need_ops(ops, 1, 'RST', ln.no)
         n = expr_eval(ops[0], syms, loc)
-        if n > 7:
-            raise AsmError('строка %d: RST 0..7' % ln.no)
+        if not (0 <= n <= 7):
+            raise AsmError('строка %d: RST 0..7 (получено %s)' % (ln.no, ops[0]))
         return bytes([0xC7 | (n << 3)])
     raise AsmError('строка %d: класс %r не эмитится' % (ln.no, cls))
 
@@ -650,11 +728,15 @@ def main():
         if '=' not in d:
             ap.error('-D ждёт NAME=VAL, получено %r' % d)
         k, v = d.split('=', 1)
-        defines[k.strip().upper()] = int(v.strip(), 0)
+        try:
+            defines[k.strip().upper()] = int(v.strip(), 0)
+        except ValueError:
+            ap.error('-D %s: значение %r не является числом '
+                     '(десятичное / 1234h / 0x.. / 0b.. / десятичное с суффиксом d)'
+                     % (k, v))
 
     image, minaddr, maxaddr, syms, lines, enc, overrides = assemble(args.source, defines)
     ihex = intel_hex(image, minaddr, maxaddr)
-
     if args.output:
         open(args.output, 'w').write(ihex)
     if args.listing:
@@ -677,6 +759,10 @@ def main():
     print('hex      : %s' % (args.output or '(stdout)'))
     if args.bin:
         print('bin      : %s (FF-заполнение, %d байт)' % (args.bin, args.bin_size))
+    for lineno, wtext in WARNINGS:
+        print('ВНИМАНИЕ: строка %d: %s' % (lineno, wtext), file=sys.stderr)
+    if WARNINGS:
+        print('предупреждений: %d (сборка корректна)' % len(WARNINGS), file=sys.stderr)
 
 
 if __name__ == '__main__':
@@ -685,3 +771,8 @@ if __name__ == '__main__':
     except AsmError as e:
         print('ОШИБКА: %s' % e, file=sys.stderr)
         sys.exit(1)
+    except Exception as e:   # v1.3: никаких трейсбеков пользователю
+        print('ОШИБКА: внутренняя ошибка ассемблера (%s: %s) — это баг '
+              'tools/asm85.py, сообщите разработчику' % (type(e).__name__, e),
+              file=sys.stderr)
+        sys.exit(2)
