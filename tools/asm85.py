@@ -191,6 +191,18 @@ def parse_lines(text):
                 ln.mnem = head
                 if tail:
                     ln.ops = [p.strip() for p in tail.split(',') if p.strip()]
+                # v1.2: строгий контроль формы операндов группы rr
+                # (ADD/ADC/SUB/SBB/ANA/XRA/ORA/CMP). Каноник: 1 операнд-регистр.
+                # Полная форма Intel 'A, r' -> транслируется в r. Всё прочее — ошибка
+                # (раньше 'ADD A,E' молча собиралась как ADD A, а несуществующие
+                # 'ADD B,C' принимались как ADD B — источник тихих неверных прошивок).
+                if head in GRP_R:
+                    if len(ln.ops) == 2 and ln.ops[0].upper() == 'A':
+                        ln.ops = [ln.ops[1]]
+                    elif len(ln.ops) != 1:
+                        raise AsmError('строка %d: %s принимает один регистр '
+                                       '(или пару A,регистр), получено: %s'
+                                       % (no, head, ','.join(ln.ops)))
         lines.append(ln)
     return lines
 
@@ -460,6 +472,9 @@ def _emit(ln, cls, syms, loc):
     if cls == 'impl':
         return bytes([IMPL1[m]])
     if cls == 'rr':
+        if len(ops) != 1:
+            raise AsmError('строка %d: %s: один операнд-регистр (A,р -> р), '
+                          'получено: %s' % (ln.no, m, ','.join(ops)))
         return bytes([GRP_R[m] | check_reg(ops[0], ln.no)])
     if cls == 'mov':
         return bytes([0x40 | (check_reg(ops[0], ln.no) << 3) | check_reg(ops[1], ln.no)])
