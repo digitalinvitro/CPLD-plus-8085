@@ -1,0 +1,290 @@
+{
+ "o5k_din0_g640_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din0_g0_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din0_g0_wd40": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din0_g0_wd20": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din1_g640_wd100": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din1_g0_wd100": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din1_g0_wd40": {
+  "float": 64,
+  "ok": 0,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5k_din1_g0_wd20": {
+  "float": 64,
+  "ok": 0,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m1_din0_g640_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din0_g0_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din0_g0_wd40": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din0_g0_wd20": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din1_g640_wd100": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din1_g0_wd100": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din1_g0_wd40": {
+  "float": 64,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m1_din1_g0_wd20": {
+  "float": 64,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m2_din0_g640_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m2_din0_g0_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m2_din0_g0_wd40": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m2_din0_g0_wd20": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 2,
+  "stb": 16
+ },
+ "o5m2_din1_g640_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m2_din1_g0_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m2_din1_g0_wd40": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 1,
+  "stb": 16
+ },
+ "o5m2_din1_g0_wd20": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 2,
+  "stb": 16
+ },
+ "o5m3_din0_g640_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din0_g0_wd100": {
+  "float": 0,
+  "ok": 128,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din0_g0_wd40": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din0_g0_wd20": {
+  "float": 64,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din1_g640_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din1_g0_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din1_g0_wd40": {
+  "float": 64,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m3_din1_g0_wd20": {
+  "float": 64,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 16
+ },
+ "o5m4_din0_g640_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din0_g0_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din0_g0_wd40": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din0_g0_wd20": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din1_g640_wd100": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din1_g0_wd100": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din1_g0_wd40": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4_din1_g0_wd20": {
+  "float": 0,
+  "ok": 0,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din0_g640_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din0_g0_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din0_g0_wd40": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din0_g0_wd20": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din1_g640_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din1_g0_wd100": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din1_g0_wd40": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ },
+ "o5m4v2_din1_g0_wd20": {
+  "float": 0,
+  "ok": 64,
+  "arbX": 0,
+  "stb": 8
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "o5m1": [
+  {
+   "phase": 0,
+   "period": 1600.0,
+   "n_cycles": 4,
+   "hold_dn_rel": 5.0,
+   "we_fall_rel": 325.0,
+   "arb_on_rel": 285.0,
+   "cpu_rel_rel": 210.0,
+   "contention": 0,
+   "ok": true,
+   "ram": [
+    [
+     "8000",
+     "55"
+    ],
+    [
+     "8000",
+     "aa"
+    ]
+   ]
+  },
+  {
+   "phase": 5,
+   "fail": true
+  },
+  {
+   "phase": 10,
+   "fail": true
+  },
+  {
+   "phase": 15,
+   "fail": true
+  },
+  {
+   "phase": 20,
+   "fail": true
+  },
+  {
+   "phase": 25,
+   "fail": true
+  },
+  {
+   "phase": 30,
+   "fail": true
+  },
+  {
+   "phase": 35,
+   "fail": true
+  }
+ ],
+ "o5m2": [
+  {
+   "phase": 0,
+   "period": 1600.0,
+   "n_cycles": 4,
+   "hold_dn_rel": 5.0,
+   "we_fall_rel": 325.0,
+   "arb_on_rel": 285.0,
+   "cpu_rel_rel": 210.0,
+   "contention": 0,
+   "ok": true,
+   "ram": [
+    [
+     "8000",
+     "55"
+    ],
+    [
+     "8000",
+     "aa"
+    ]
+   ]
+  },
+  {
+   "phase": 5,
+   "fail": true
+  },
+  {
+   "phase": 10,
+   "fail": true
+  },
+  {
+   "phase": 15,
+   "fail": true
+  },
+  {
+   "phase": 20,
+   "fail": true
+  },
+  {
+   "phase": 25,
+   "fail": true
+  },
+  {
+   "phase": 30,
+   "fail": true
+  },
+  {
+   "phase": 35,
+   "fail": true
+  }
+ ],
+ "o5m3": [
+  {
+   "phase": 0,
+   "period": 1600.0,
+   "n_cycles": 4,
+   "hold_dn_rel": 5.0,
+   "we_fall_rel": 325.0,
+   "arb_on_rel": 285.0,
+   "cpu_rel_rel": 210.0,
+   "contention": 0,
+   "ok": true,
+   "ram": [
+    [
+     "8000",
+     "55"
+    ],
+    [
+     "8000",
+     "aa"
+    ]
+   ]
+  },
+  {
+   "phase": 5,
+   "fail": true
+  },
+  {
+   "phase": 10,
+   "fail": true
+  },
+  {
+   "phase": 15,
+   "fail": true
+  },
+  {
+   "phase": 20,
+   "fail": true
+  },
+  {
+   "phase": 25,
+   "fail": true
+  },
+  {
+   "phase": 30,
+   "fail": true
+  },
+  {
+   "phase": 35,
+   "fail": true
+  }
+ ],
+ "o5m4": [
+  {
+   "phase": 0,
+   "period": 1600.0,
+   "n_cycles": 4,
+   "hold_dn_rel": 5.0,
+   "we_fall_rel": 325.0,
+   "arb_on_rel": 285.0,
+   "cpu_rel_rel": 210.0,
+   "contention": 0,
+   "ok": true,
+   "ram": [
+    [
+     "8000",
+     "55"
+    ],
+    [
+     "8000",
+     "aa"
+    ]
+   ]
+  },
+  {
+   "phase": 5,
+   "fail": true
+  },
+  {
+   "phase": 10,
+   "fail": true
+  },
+  {
+   "phase": 15,
+   "fail": true
+  },
+  {
+   "phase": 20,
+   "fail": true
+  },
+  {
+   "phase": 25,
+   "fail": true
+  },
+  {
+   "phase": 30,
+   "fail": true
+  },
+  {
+   "phase": 35,
+   "fail": true
+  }
+ ],
+ "o5m4v2": [
+  {
+   "phase": 0,
+   "period": 1600.0,
+   "n_cycles": 4,
+   "hold_dn_rel": 5.0,
+   "we_fall_rel": 325.0,
+   "arb_on_rel": 285.0,
+   "cpu_rel_rel": 210.0,
+   "contention": 0,
+   "ok": true,
+   "ram": [
+    [
+     "8000",
+     "55"
+    ],
+    [
+     "8000",
+     "aa"
+    ]
+   ]
+  },
+  {
+   "phase": 5,
+   "fail": true
+  },
+  {
+   "phase": 10,
+   "fail": true
+  },
+  {
+   "phase": 15,
+   "fail": true
+  },
+  {
+   "phase": 20,
+   "fail": true
+  },
+  {
+   "phase": 25,
+   "fail": true
+  },
+  {
+   "phase": 30,
+   "fail": true
+  },
+  {
+   "phase": 35,
+   "fail": true
+  }
+ ]
+}
