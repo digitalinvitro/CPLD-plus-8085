@@ -1,0 +1,1563 @@
+ 
+cpldfit:  version P.20131013                        Xilinx Inc.
+                                  Fitter Report
+Design Name: retro_pcld_top                      Date: 12-25-2026,  8:08PM
+Device Used: XC95108-15-PQ100
+Fitting Status: Successful
+
+*************************  Mapped Resource Summary  **************************
+
+Macrocells     Product Terms    Function Block   Registers      Pins           
+Used/Tot       Used/Tot         Inps Used/Tot    Used/Tot       Used/Tot       
+108/108 (100%) 334 /540  ( 62%) 212/216 ( 98%)   84 /108 ( 78%) 75 /81  ( 93%)
+
+** Function Block Resources **
+
+Function    Mcells      FB Inps     Signals     Pterms      IO          
+Block       Used/Tot    Used/Tot    Used        Used/Tot    Used/Tot    
+FB1          18/18*      36/36*      38          64/90      13/14
+FB2          18/18*      36/36*      51          77/90      12/14
+FB3          18/18*      35/36       55          46/90      12/14
+FB4          18/18*      36/36*      55          52/90       3/13
+FB5          18/18*      36/36*      44          50/90       9/13
+FB6          18/18*      33/36       48          45/90       7/13
+             -----       -----                   -----       -----     
+            108/108     212/216                 334/540     56/81 
+
+* - Resource is exhausted
+
+** Global Control Resources **
+
+Signal 'cpld_clk' mapped onto global clock net GCK3.
+Global output enable net(s) unused.
+Signal 'cpld_rst' mapped onto global set/reset net GSR.
+
+** Pin Resources **
+
+Signal Type    Required     Mapped  |  Pin Type            Used    Total 
+------------------------------------|------------------------------------
+Input         :   17          17    |  I/O              :    69      75
+Output        :   26          26    |  GCK/IO           :     3       3
+Bidirectional :   30          30    |  GTS/IO           :     2       2
+GCK           :    1           1    |  GSR/IO           :     1       1
+GTS           :    0           0    |
+GSR           :    1           1    |
+                 ----        ----
+        Total     75          75
+
+** Power Data **
+
+There are 108 macrocells in high performance mode (MCHP).
+There are 0 macrocells in low power mode (MCLP).
+End of Mapped Resource Summary
+**************************  Errors and Warnings  ***************************
+
+WARNING:Cpld - Unable to retrieve the path to the iSE Project Repository. Will
+   use the default filename of 'retro_pcld_top.ise'.
+INFO:Cpld - Inferring BUFG constraint for signal 'cpld_clk' based upon the LOC
+   constraint 'P29'. It is recommended that you declare this BUFG explicitedly
+   in your design. Note that for certain device families the output of a BUFG
+   constraint can not drive a gated clock, and the BUFG constraint will be
+   ignored.
+INFO:Cpld:994 - Exhaustive fitting is trying pterm limit: 24 and input limit: 28
+*************************  Summary of Mapped Logic  ************************
+
+** 56 Outputs **
+
+Signal                                        Total Total Loc     Pin  Pin     Pin     Pwr  Slew Reg Init
+Name                                          Pts   Inps          No.  Type    Use     Mode Rate State
+A<4>                                          6     7     FB1_2   15   I/O     I/O     STD  FAST 
+OEr_n                                         1     1     FB1_3   16   I/O     O       STD  FAST 
+A<1>                                          6     7     FB1_4   21   I/O     I/O     STD  FAST 
+A<3>                                          6     7     FB1_5   17   I/O     I/O     STD  FAST 
+AH10                                          3     4     FB1_6   18   I/O     I/O     STD  FAST RESET
+A<2>                                          5     6     FB1_8   19   I/O     I/O     STD  FAST 
+CSr_n                                         3     4     FB1_9   20   I/O     O       STD  FAST 
+A<0>                                          6     7     FB1_10  26   I/O     I/O     STD  FAST 
+D<7>                                          5     7     FB1_11  22   I/O     I/O     STD  FAST RESET
+WE_n                                          1     4     FB1_12  24   GCK/I/O O       STD  FAST 
+CS_n                                          3     4     FB1_14  25   GCK/I/O O       STD  FAST 
+D<6>                                          5     7     FB1_15  27   I/O     I/O     STD  FAST RESET
+D<0>                                          5     7     FB1_17  30   I/O     I/O     STD  FAST RESET
+CS1                                           0     0     FB2_3   99   I/O     O       STD  FAST 
+AH12                                          3     4     FB2_4   4    I/O     I/O     STD  FAST RESET
+AH14                                          3     4     FB2_6   3    I/O     I/O     STD  FAST RESET
+seg<6>                                        2     5     FB2_8   5    GTS/I/O O       STD  FAST RESET
+dig<0>                                        2     5     FB2_9   6    GTS/I/O I/O     STD  FAST RESET
+A<7>                                          4     5     FB2_10  9    I/O     I/O     STD  FAST 
+AH13                                          3     4     FB2_11  8    I/O     I/O     STD  FAST RESET
+AH8                                           3     4     FB2_12  10   I/O     I/O     STD  FAST RESET
+A<6>                                          4     5     FB2_14  11   I/O     I/O     STD  FAST 
+AH9                                           3     4     FB2_15  12   I/O     I/O     STD  FAST RESET
+A<5>                                          6     17    FB2_16  13   I/O     I/O     STD  FAST 
+AH11                                          3     4     FB2_17  14   I/O     I/O     STD  FAST RESET
+D<5>                                          5     7     FB3_2   31   I/O     I/O     STD  FAST RESET
+D<1>                                          5     7     FB3_3   32   I/O     I/O     STD  FAST RESET
+D<3>                                          5     7     FB3_4   36   I/O     I/O     STD  FAST RESET
+D<4>                                          5     7     FB3_5   34   I/O     I/O     STD  FAST RESET
+D<2>                                          5     7     FB3_6   35   I/O     I/O     STD  FAST RESET
+OE_n                                          1     2     FB3_8   37   I/O     I/O     STD  FAST 
+seg<0>                                        2     5     FB3_10  45   I/O     O       STD  FAST RESET
+TX                                            2     11    FB3_11  39   I/O     O       STD  FAST 
+col3                                          1     1     FB3_12  41   I/O     O       STD  FAST 
+col2                                          1     1     FB3_14  42   I/O     O       STD  FAST 
+col1                                          1     1     FB3_15  43   I/O     O       STD  FAST 
+col0                                          1     1     FB3_16  44   I/O     O       STD  FAST 
+RESET_IN                                      1     2     FB4_3   84   I/O     O       STD  FAST 
+READY                                         0     0     FB4_5   87   I/O     O       STD  FAST 
+A15                                           3     5     FB4_17  97   I/O     I/O     STD  FAST RESET
+
+Signal                                        Total Total Loc     Pin  Pin     Pin     Pwr  Slew Reg Init
+Name                                          Pts   Inps          No.  Type    Use     Mode Rate State
+dig<3>                                        2     5     FB5_4   48   I/O     I/O     STD  FAST RESET
+seg<3>                                        2     5     FB5_8   57   I/O     O       STD  FAST RESET
+seg<4>                                        2     5     FB5_9   58   I/O     O       STD  FAST RESET
+seg<7>                                        2     5     FB5_11  60   I/O     O       STD  FAST RESET
+seg<1>                                        2     5     FB5_12  62   I/O     O       STD  FAST RESET
+dig<1>                                        2     5     FB5_14  63   I/O     I/O     STD  FAST RESET
+dig<2>                                        2     5     FB5_15  65   I/O     I/O     STD  FAST RESET
+seg<2>                                        2     5     FB5_16  61   I/O     O       STD  FAST RESET
+seg<5>                                        2     5     FB5_17  66   I/O     O       STD  FAST RESET
+SND                                           2     5     FB6_2   67   I/O     O       STD  FAST RESET
+X1                                            1     1     FB6_3   68   I/O     I/O     STD  FAST RESET
+RST75                                         1     18    FB6_4   75   I/O     O       STD  FAST RESET
+X2                                            1     1     FB6_5   69   I/O     O       STD  FAST SET
+SID                                           1     1     FB6_9   73   I/O     O       STD  FAST 
+RST65                                         3     12    FB6_12  76   I/O     O       STD  FAST RESET
+HOLD                                          1     2     FB6_16  81   I/O     O       STD  FAST 
+
+** 52 Buried Nodes **
+
+Signal                                        Total Total Loc     Pwr  Reg Init
+Name                                          Pts   Inps          Mode State
+u_rx_irq/rx_s0                                1     1     FB1_1   STD  RESET
+u_arb/cpld_a_r<7>                             2     2     FB1_7   STD  RESET
+u_arb/cpld_a_r<6>                             2     2     FB1_13  STD  RESET
+u_arb/cpld_a_r<1>                             2     2     FB1_16  STD  RESET
+u_arb/cpld_a_r<0>                             2     2     FB1_18  STD  RESET
+u_tx/baud_cnt<1>                              4     29    FB2_1   STD  RESET
+u_tx/baud_cnt<3>                              5     21    FB2_2   STD  RESET
+u_tx/baud_cnt<2>                              5     29    FB2_5   STD  RESET
+u_tx/baud_cnt<4>                              7     29    FB2_7   STD  RESET
+u_tx/baud_cnt<7>                              9     25    FB2_13  STD  RESET
+u_tx/baud_cnt<8>                              11    29    FB2_18  STD  RESET
+u_arb/wrn_s                                   1     1     FB3_1   STD  RESET
+u_arb/cpld_a_r<5>                             2     2     FB3_7   STD  RESET
+u_arb/cpld_a_r<4>                             2     2     FB3_9   STD  RESET
+u_arb/cpld_a_r<3>                             2     2     FB3_13  STD  RESET
+u_arb/cpld_a_r<2>                             2     2     FB3_17  STD  RESET
+u_tx/baud_cnt<9>                              3     27    FB3_18  STD  RESET
+t0_q                                          0     0     FB4_1   STD  RESET
+u_rx_irq/hold_cnt<5>                          2     13    FB4_2   STD  RESET
+u_reset_cpu/tt<1>                             2     3     FB4_4   STD  RESET
+u_reset_cpu/tt<0>                             2     3     FB4_6   STD  RESET
+u_tx/shreg<7>                                 3     31    FB4_7   STD  RESET
+u_tx/shreg<6>                                 3     31    FB4_8   STD  RESET
+u_tx/shreg<5>                                 3     31    FB4_9   STD  RESET
+u_tx/shreg<4>                                 3     31    FB4_10  STD  RESET
+u_tx/shreg<3>                                 3     31    FB4_11  STD  RESET
+u_tx/shreg<2>                                 3     31    FB4_12  STD  RESET
+u_tx/shreg<1>                                 3     31    FB4_13  STD  RESET
+u_tx/baud_cnt<0>                              3     18    FB4_14  STD  RESET
+u_rx_irq/hold_cnt<4>                          3     13    FB4_15  STD  RESET
+u_tx/baud_cnt<5>                              7     24    FB4_16  STD  RESET
+u_tx/baud_cnt<6>                              8     25    FB4_18  STD  RESET
+u_arb/state_FSM_FFd2                          2     4     FB5_1   STD  RESET
+u_arb/cpu_ad_out<7>/u_arb/cpu_ad_out<7>_TRST  2     3     FB5_2   STD  
+u_arb/ale_s                                   2     3     FB5_3   STD  RESET
+u_rx_irq/hold_cnt<3>                          3     13    FB5_5   STD  RESET
+u_arb/state_FSM_FFd1                          3     6     FB5_6   STD  RESET
+u_rx_irq/hold_cnt<2>                          4     13    FB5_7   STD  RESET
+u_arb/stb_q                                   4     6     FB5_10  STD  RESET
+u_arb/state_FSM_FFd3                          5     8     FB5_13  STD  RESET
+
+Signal                                        Total Total Loc     Pwr  Reg Init
+Name                                          Pts   Inps          Mode State
+u_arb/state_FSM_FFd4                          7     9     FB5_18  STD  RESET
+u_timer/cnt<3>                                1     17    FB6_1   STD  RESET
+u_timer/cnt<2>                                1     16    FB6_6   STD  RESET
+u_timer/cnt<1>                                1     15    FB6_7   STD  RESET
+u_timer/cnt<0>                                1     14    FB6_8   STD  RESET
+u_rx_irq/rx_s1                                1     1     FB6_10  STD  RESET
+u_tx/shreg<9>                                 2     28    FB6_11  STD  RESET
+u_tx/shreg<0>                                 2     16    FB6_13  STD  RESET
+u_tx/shreg<8>                                 3     29    FB6_14  STD  RESET
+u_rx_irq/hold_cnt<0>                          5     11    FB6_15  STD  RESET
+u_rx_irq/hold_cnt<1>                          6     11    FB6_17  STD  RESET
+u_tx/baud_cnt<10>                             12    28    FB6_18  STD  RESET
+
+** 19 Inputs **
+
+Signal                                        Loc     Pin  Pin     Pin     
+Name                                                  No.  Type    Use     
+cpld_clk                                      FB1_16  29   GCK/I/O GCK
+cpld_rst                                      FB2_5   1    GSR/I/O GSR/I
+RX                                            FB3_9   38   I/O     I
+row4                                          FB3_17  51   I/O     I
+CLKOUT                                        FB4_2   83   I/O     I
+HLDA                                          FB4_4   82   I/O     I
+IOM                                           FB4_6   88   I/O     I
+S1                                            FB4_8   89   I/O     I
+RDn                                           FB4_9   91   I/O     I
+WRn                                           FB4_11  92   I/O     I
+ALE                                           FB4_12  93   I/O     I
+S0                                            FB4_16  94   I/O     I
+row3                                          FB5_2   52   I/O     I
+row2                                          FB5_3   54   I/O     I
+row1                                          FB5_5   55   I/O     I
+row0                                          FB5_6   56   I/O     I
+RSTOUT                                        FB6_6   70   I/O     I
+SOD                                           FB6_8   72   I/O     I
+INTAn                                         FB6_17  80   I/O     I
+
+Legend:
+Pin No. - ~ - User Assigned
+**************************  Function Block Details  ************************
+Legend:
+Total Pt     - Total product terms used by the macrocell signal
+Imp Pt       - Product terms imported from other macrocells
+Exp Pt       - Product terms exported to other macrocells
+               in direction shown
+Unused Pt    - Unused local product terms remaining in macrocell
+Loc          - Location where logic was mapped in device
+Pin Type/Use - I  - Input             GCK - Global Clock
+               O  - Output            GTS - Global Output Enable
+              (b) - Buried macrocell  GSR - Global Set/Reset
+X(@)         - Signal used as input (wire-AND input) to the macrocell logic.
+               The number of Signals Used may exceed the number of FB Inputs
+               Used due to wire-ANDing in the switch matrix.
+Pin No.      - ~  - User Assigned
+*********************************** FB1  ***********************************
+Number of function block inputs used/remaining:               36/0
+Number of signals used by logic mapping into function block:  38
+Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
+Name                Pt      Pt    Pt  Pt               #    Type    Use
+u_rx_irq/rx_s0        1       0   \/1   3     FB1_1         (b)     (b)
+A<4>                  6       1<-   0   0     FB1_2   15    I/O     I/O
+OEr_n                 1       0   \/1   3     FB1_3   16    I/O     O
+A<1>                  6       1<-   0   0     FB1_4   21    I/O     I/O
+A<3>                  6       1<-   0   0     FB1_5   17    I/O     I/O
+AH10                  3       0   /\1   1     FB1_6   18    I/O     I/O
+u_arb/cpld_a_r<7>     2       0     0   3     FB1_7         (b)     (b)
+A<2>                  5       0     0   0     FB1_8   19    I/O     I/O
+CSr_n                 3       0   \/1   1     FB1_9   20    I/O     O
+A<0>                  6       1<-   0   0     FB1_10  26    I/O     I/O
+D<7>                  5       0     0   0     FB1_11  22    I/O     I/O
+WE_n                  1       0     0   4     FB1_12  24    GCK/I/O O
+u_arb/cpld_a_r<6>     2       0     0   3     FB1_13        (b)     (b)
+CS_n                  3       0     0   2     FB1_14  25    GCK/I/O O
+D<6>                  5       0     0   0     FB1_15  27    I/O     I/O
+u_arb/cpld_a_r<1>     2       0     0   3     FB1_16  29    GCK/I/O GCK
+D<0>                  5       0     0   0     FB1_17  30    I/O     I/O
+u_arb/cpld_a_r<0>     2       0     0   3     FB1_18        (b)     (b)
+
+Signals Used by Logic in Function Block
+  1: A15               14: A<0>.PIN                27: u_arb/cpld_a_r<1>.LFBK 
+  2: ALE               15: D<7>.PIN                28: u_arb/cpld_a_r<2> 
+  3: D<1>              16: D<6>.PIN                29: u_arb/cpld_a_r<3> 
+  4: D<2>              17: D<0>.PIN                30: u_arb/cpld_a_r<4> 
+  5: D<3>              18: OE_n.PIN                31: u_arb/cpld_d_r<0>.LFBK 
+  6: D<4>              19: RX                      32: u_arb/cpld_d_r<6>.LFBK 
+  7: FC_0_.OUT         20: row0                    33: u_arb/cpld_d_r<7>.LFBK 
+  8: IOM               21: row1                    34: u_arb/cpu_ad_out<7>/u_arb/cpu_ad_out<7>_TRST 
+  9: AH10.PIN          22: row2                    35: u_arb/state_FSM_FFd2 
+ 10: A15.PIN           23: row3                    36: u_arb/state_FSM_FFd3 
+ 11: A<7>.PIN          24: row4                    37: u_arb/state_FSM_FFd4 
+ 12: A<6>.PIN          25: u_arb/ale_s             38: u_arb/stb_q 
+ 13: A<1>.PIN          26: u_arb/cpld_a_r<0>.LFBK 
+
+Signal                        1         2         3         4 Signals FB
+Name                0----+----0----+----0----+----0----+----0 Used    Inputs
+u_rx_irq/rx_s0       ..................X..................... 1       1
+A<4>                 .....X.X.........X.....X...X.X...X...... 7       7
+OEr_n                .................X...................... 1       1
+A<1>                 ..X....X.........X..X.....XX.....X...... 7       7
+A<3>                 ....X..X.........X....X....XX....X...... 7       7
+AH10                 .X......X........X...............X...... 4       4
+u_arb/cpld_a_r<7>    .X........X............................. 2       2
+A<2>                 ...X...X.........X...X.....X.....X...... 6       6
+CSr_n                X........X.......................X.X.... 4       4
+A<0>                 .......X.........X.X.....X.X..X..X...... 7       7
+D<7>                 .X........X...X..X......X.......X....X.. 7       7
+WE_n                 ......X...........................@X@... 4       2
+u_arb/cpld_a_r<6>    .X.........X............................ 2       2
+CS_n                 X........X.......................X.X.... 4       4
+D<6>                 .X.........X...X.X......X......X.....X.. 7       7
+u_arb/cpld_a_r<1>    .X..........X........................... 2       2
+D<0>                 .X...........X..XX......X.....X......X.. 7       7
+u_arb/cpld_a_r<0>    .X...........X.......................... 2       2
+                    0----+----1----+----2----+----3----+----4
+                              0         0         0         0
+*********************************** FB2  ***********************************
+Number of function block inputs used/remaining:               36/0
+Number of signals used by logic mapping into function block:  51
+Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
+Name                Pt      Pt    Pt  Pt               #    Type    Use
+u_tx/baud_cnt<1>      4       3<- /\4   0     FB2_1         (b)     (b)
+u_tx/baud_cnt<3>      5       3<- /\3   0     FB2_2   98    I/O     (b)
+CS1                   0       0   /\3   2     FB2_3   99    I/O     O
+AH12                  3       0     0   2     FB2_4   4     I/O     I/O
+u_tx/baud_cnt<2>      5       0     0   0     FB2_5   1     GSR/I/O GSR/I
+AH14                  3       0   \/1   1     FB2_6   3     I/O     I/O
+u_tx/baud_cnt<4>      7       2<-   0   0     FB2_7         (b)     (b)
+seg<6>                2       0   /\1   2     FB2_8   5     GTS/I/O O
+dig<0>                2       0     0   3     FB2_9   6     GTS/I/O I/O
+A<7>                  4       0     0   1     FB2_10  9     I/O     I/O
+AH13                  3       0   \/1   1     FB2_11  8     I/O     I/O
+AH8                   3       1<- \/3   0     FB2_12  10    I/O     I/O
+u_tx/baud_cnt<7>      9       4<-   0   0     FB2_13        (b)     (b)
+A<6>                  4       0   /\1   0     FB2_14  11    I/O     I/O
+AH9                   3       0   \/1   1     FB2_15  12    I/O     I/O
+A<5>                  6       1<-   0   0     FB2_16  13    I/O     I/O
+AH11                  3       0   \/2   0     FB2_17  14    I/O     I/O
+u_tx/baud_cnt<8>     11       6<-   0   0     FB2_18        (b)     (b)
+
+Signals Used by Logic in Function Block
+  1: ALE               18: X1                                            35: u_tx/baud_cnt<3>.LFBK 
+  2: D<5>              19: dig_0_OBUF.LFBK                               36: u_tx/baud_cnt<4>.LFBK 
+  3: D<6>              20: seg_6_OBUF.LFBK                               37: u_tx/baud_cnt<5> 
+  4: D<7>              21: t0_q                                          38: u_tx/baud_cnt<6> 
+  5: FC_1_.OUT         22: u_arb/cpld_a_r<0>                             39: u_tx/baud_cnt<7>.LFBK 
+  6: FC_2_.OUT         23: u_arb/cpld_a_r<1>                             40: u_tx/baud_cnt<8>.LFBK 
+  7: FC_3_.OUT         24: u_arb/cpld_a_r<2>                             41: u_tx/baud_cnt<9> 
+  8: IOM               25: u_arb/cpld_a_r<3>                             42: u_tx/shreg<0> 
+  9: AH8.PIN           26: u_arb/cpld_a_r<5>                             43: u_tx/shreg<1> 
+ 10: AH9.PIN           27: u_arb/cpld_a_r<6>                             44: u_tx/shreg<2> 
+ 11: AH11.PIN          28: u_arb/cpld_a_r<7>                             45: u_tx/shreg<3> 
+ 12: AH12.PIN          29: u_arb/cpu_ad_out<7>/u_arb/cpu_ad_out<7>_TRST  46: u_tx/shreg<4> 
+ 13: AH13.PIN          30: u_arb/stb_q                                   47: u_tx/shreg<5> 
+ 14: AH14.PIN          31: u_tx/baud_cnt<0>                              48: u_tx/shreg<6> 
+ 15: A<6>.PIN          32: u_tx/baud_cnt<10>                             49: u_tx/shreg<7> 
+ 16: A<0>.PIN          33: u_tx/baud_cnt<1>.LFBK                         50: u_tx/shreg<8> 
+ 17: OE_n.PIN          34: u_tx/baud_cnt<2>.LFBK                         51: u_tx/shreg<9> 
+
+Signal                        1         2         3         4         5         6 Signals FB
+Name                0----+----0----+----0----+----0----+----0----+----0----+----0 Used    Inputs
+u_tx/baud_cnt<1>     ....XXXX.........@..@...X....X@@XXXXXXXX@@@@@@@@@@@......... 29      14
+u_tx/baud_cnt<3>     ....XX.X.........@..@...X....X@.XXX......@@@@@@@@@@......... 21      8
+CS1                  ............................................................ 0       0
+AH12                 X..........X....X...........X............................... 4       4
+u_tx/baud_cnt<2>     ....XXXX.........@..@...X....X@@XXXXXXXX@@@@@@@@@@@......... 29      14
+AH14                 X............X..X...........X............................... 4       4
+u_tx/baud_cnt<4>     ....XXXX.........@..@...X....X@XXXXXXXXXX@@@@@@@@@@......... 29      16
+seg<6>               .......X......X....X.X.......X.............................. 5       5
+dig<0>               .......X.......X..X...X......X.............................. 5       5
+A<7>                 ...X...X........X..........XX............................... 5       5
+AH13                 X...........X...X...........X............................... 4       4
+AH8                  X.......X.......X...........X............................... 4       4
+u_tx/baud_cnt<7>     ....XX.X.........X..X...X....XX.XXXXXXX..XXXXXXXXXX......... 25      25
+A<6>                 ..X....X........X.........X.X............................... 5       5
+AH9                  X........X......X...........X............................... 4       4
+A<5>                 .X..X..X........X......X.X..X............@@@@@@@@@@......... 17      7
+AH11                 X.........X.....X...........X............................... 4       4
+u_tx/baud_cnt<8>     ....XXXX.........X..X...X....XXXXXXXXXXXXXXXXXXXXXX......... 29      29
+                    0----+----1----+----2----+----3----+----4----+----5----+----6
+                              0         0         0         0         0         0
+*********************************** FB3  ***********************************
+Number of function block inputs used/remaining:               35/1
+Number of signals used by logic mapping into function block:  55
+Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
+Name                Pt      Pt    Pt  Pt               #    Type    Use
+u_arb/wrn_s           1       0     0   4     FB3_1         (b)     (b)
+D<5>                  5       0     0   0     FB3_2   31    I/O     I/O
+D<1>                  5       0     0   0     FB3_3   32    I/O     I/O
+D<3>                  5       0     0   0     FB3_4   36    I/O     I/O
+D<4>                  5       0     0   0     FB3_5   34    I/O     I/O
+D<2>                  5       0     0   0     FB3_6   35    I/O     I/O
+u_arb/cpld_a_r<5>     2       0     0   3     FB3_7         (b)     (b)
+OE_n                  1       0     0   4     FB3_8   37    I/O     I/O
+u_arb/cpld_a_r<4>     2       0     0   3     FB3_9   38    I/O     I
+seg<0>                2       0     0   3     FB3_10  45    I/O     O
+TX                    2       0     0   3     FB3_11  39    I/O     O
+col3                  1       0     0   4     FB3_12  41    I/O     O
+u_arb/cpld_a_r<3>     2       0     0   3     FB3_13        (b)     (b)
+col2                  1       0     0   4     FB3_14  42    I/O     O
+col1                  1       0     0   4     FB3_15  43    I/O     O
+col0                  1       0     0   4     FB3_16  44    I/O     O
+u_arb/cpld_a_r<2>     2       0     0   3     FB3_17  51    I/O     I
+u_tx/baud_cnt<9>      3       0     0   2     FB3_18        (b)     (b)
+
+Signals Used by Logic in Function Block
+  1: ALE                  20: dig<1>.PIN              38: u_tx/baud_cnt<2> 
+  2: FC_4_.OUT            21: dig<2>.PIN              39: u_tx/baud_cnt<3> 
+  3: FC_5_.OUT            22: dig<3>.PIN              40: u_tx/baud_cnt<4> 
+  4: IOM                  23: seg_0_OBUF.LFBK         41: u_tx/baud_cnt<5> 
+  5: A<5>.PIN             24: t0_q                    42: u_tx/baud_cnt<6> 
+  6: A<4>.PIN             25: u_arb/ale_s             43: u_tx/baud_cnt<7> 
+  7: A<3>.PIN             26: u_arb/cpld_a_r<0>       44: u_tx/baud_cnt<8> 
+  8: A<2>.PIN             27: u_arb/cpld_a_r<3>.LFBK  45: u_tx/baud_cnt<9>.LFBK 
+  9: A<1>.PIN             28: u_arb/cpld_d_r<1>.LFBK  46: u_tx/shreg<0> 
+ 10: A<0>.PIN             29: u_arb/cpld_d_r<2>.LFBK  47: u_tx/shreg<1> 
+ 11: D<5>.PIN             30: u_arb/cpld_d_r<3>.LFBK  48: u_tx/shreg<2> 
+ 12: D<4>.PIN             31: u_arb/cpld_d_r<4>.LFBK  49: u_tx/shreg<3> 
+ 13: D<3>.PIN             32: u_arb/cpld_d_r<5>.LFBK  50: u_tx/shreg<4> 
+ 14: D<2>.PIN             33: u_arb/state_FSM_FFd1    51: u_tx/shreg<5> 
+ 15: D<1>.PIN             34: u_arb/state_FSM_FFd2    52: u_tx/shreg<6> 
+ 16: OE_n_OBUF$BUF0.LFBK  35: u_arb/stb_q             53: u_tx/shreg<7> 
+ 17: WRn                  36: u_tx/baud_cnt<0>        54: u_tx/shreg<8> 
+ 18: X1                   37: u_tx/baud_cnt<1>        55: u_tx/shreg<9> 
+ 19: dig<0>.PIN          
+
+Signal                        1         2         3         4         5         6 Signals FB
+Name                0----+----0----+----0----+----0----+----0----+----0----+----0 Used    Inputs
+u_arb/wrn_s          ................X........................................... 1       1
+D<5>                 X...X.....X....X........X......X..X......................... 7       7
+D<1>                 X.......X.....XX........X..X......X......................... 7       7
+D<3>                 X.....X.....X..X........X....X....X......................... 7       7
+D<4>                 X....X.....X...X........X.....X...X......................... 7       7
+D<2>                 X......X.....X.X........X...X.....X......................... 7       7
+u_arb/cpld_a_r<5>    X...X....................................................... 2       2
+OE_n                 ................................XX.......................... 2       2
+u_arb/cpld_a_r<4>    X....X...................................................... 2       2
+seg<0>               ...X.....X............X..X........X......................... 5       5
+TX                   .X...........................................X@@@@@@@@@..... 11      2
+col3                 .....................X...................................... 1       1
+u_arb/cpld_a_r<3>    X.....X..................................................... 2       2
+col2                 ....................X....................................... 1       1
+col1                 ...................X........................................ 1       1
+col0                 ..................X......................................... 1       1
+u_arb/cpld_a_r<2>    X......X.................................................... 2       2
+u_tx/baud_cnt<9>     .XXX.............@.....@..X.......X@@@@@@@@@XX@@@@@@@@@..... 27      7
+                    0----+----1----+----2----+----3----+----4----+----5----+----6
+                              0         0         0         0         0         0
+*********************************** FB4  ***********************************
+Number of function block inputs used/remaining:               36/0
+Number of signals used by logic mapping into function block:  55
+Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
+Name                Pt      Pt    Pt  Pt               #    Type    Use
+t0_q                  0       0   /\3   2     FB4_1         (b)     (b)
+u_rx_irq/hold_cnt<5>
+                      2       0     0   3     FB4_2   83    I/O     I
+RESET_IN              1       0     0   4     FB4_3   84    I/O     O
+u_reset_cpu/tt<1>     2       0     0   3     FB4_4   82    I/O     I
+READY                 0       0     0   5     FB4_5   87    I/O     O
+u_reset_cpu/tt<0>     2       0     0   3     FB4_6   88    I/O     I
+u_tx/shreg<7>         3       0     0   2     FB4_7         (b)     (b)
+u_tx/shreg<6>         3       0     0   2     FB4_8   89    I/O     I
+u_tx/shreg<5>         3       0     0   2     FB4_9   91    I/O     I
+u_tx/shreg<4>         3       0     0   2     FB4_10        (b)     (b)
+u_tx/shreg<3>         3       0     0   2     FB4_11  92    I/O     I
+u_tx/shreg<2>         3       0     0   2     FB4_12  93    I/O     I
+u_tx/shreg<1>         3       0     0   2     FB4_13        (b)     (b)
+u_tx/baud_cnt<0>      3       0     0   2     FB4_14  95    I/O     (b)
+u_rx_irq/hold_cnt<4>
+                      3       0   \/1   1     FB4_15  96    I/O     (b)
+u_tx/baud_cnt<5>      7       2<-   0   0     FB4_16  94    I/O     I
+A15                   3       0   /\1   1     FB4_17  97    I/O     I/O
+u_tx/baud_cnt<6>      8       3<-   0   0     FB4_18        (b)     (b)
+
+Signals Used by Logic in Function Block
+  1: ALE               20: X1                                            38: u_tx/baud_cnt<2> 
+  2: CLKOUT            21: t0_q                                          39: u_tx/baud_cnt<3> 
+  3: FC_10_.OUT        22: u_arb/cpld_a_r<3>                             40: u_tx/baud_cnt<4> 
+  4: FC_11_.OUT        23: u_arb/cpu_ad_out<7>/u_arb/cpu_ad_out<7>_TRST  41: u_tx/baud_cnt<5>.LFBK 
+  5: FC_12_.OUT        24: u_arb/stb_q                                   42: u_tx/baud_cnt<6>.LFBK 
+  6: FC_6_.OUT         25: u_reset_cpu/tt<0>.LFBK                        43: u_tx/baud_cnt<7> 
+  7: FC_7_.OUT         26: u_reset_cpu/tt<1>.LFBK                        44: u_tx/baud_cnt<8> 
+  8: FC_8_.OUT         27: u_rx_irq/hold_cnt<0>                          45: u_tx/baud_cnt<9> 
+  9: FC_9_.OUT         28: u_rx_irq/hold_cnt<1>                          46: u_tx/shreg<0> 
+ 10: IOM               29: u_rx_irq/hold_cnt<2>                          47: u_tx/shreg<1>.LFBK 
+ 11: A15.PIN           30: u_rx_irq/hold_cnt<3>                          48: u_tx/shreg<2>.LFBK 
+ 12: A<6>.PIN          31: u_rx_irq/hold_cnt<4>.LFBK                     49: u_tx/shreg<3>.LFBK 
+ 13: A<5>.PIN          32: u_rx_irq/hold_cnt<5>.LFBK                     50: u_tx/shreg<4>.LFBK 
+ 14: A<4>.PIN          33: u_rx_irq/rx_s0                                51: u_tx/shreg<5>.LFBK 
+ 15: A<3>.PIN          34: u_rx_irq/rx_s1                                52: u_tx/shreg<6>.LFBK 
+ 16: A<2>.PIN          35: u_tx/baud_cnt<0>.LFBK                         53: u_tx/shreg<7>.LFBK 
+ 17: A<1>.PIN          36: u_tx/baud_cnt<10>                             54: u_tx/shreg<8> 
+ 18: A<0>.PIN          37: u_tx/baud_cnt<1>                              55: u_tx/shreg<9> 
+ 19: OE_n             
+
+Signal                        1         2         3         4         5         6 Signals FB
+Name                0----+----0----+----0----+----0----+----0----+----0----+----0 Used    Inputs
+t0_q                 ............................................................ 0       0
+u_rx_irq/hold_cnt<5> 
+                     ...XX..X...........@@.....@@@@XX@@.......................... 13      5
+RESET_IN             ........................XX.................................. 2       2
+u_reset_cpu/tt<1>    .X......................XX.................................. 3       3
+READY                ............................................................ 0       0
+u_reset_cpu/tt<0>    .X......................XX.................................. 3       3
+u_tx/shreg<7>        ..X...XXXX.X.......@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/shreg<6>        ..X...XXXX..X......@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/shreg<5>        ..X...XXXX...X.....@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/shreg<4>        ..X...XXXX....X....@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/shreg<3>        ..X...XXXX.....X...@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/shreg<2>        ..X...XXXX......X..@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/shreg<1>        ..X...XXXX.......X.@@@.@..........X@X@X@XXX@@@XXXXXXXX@..... 31      20
+u_tx/baud_cnt<0>     ......XX.X.........@@@.@..........X..........@XXXXXXXX@..... 18      12
+u_rx_irq/hold_cnt<4> 
+                     ...XX..X...........@@.....@@@@XX@@.......................... 13      5
+u_tx/baud_cnt<5>     ......XXXX.........@@X.X..........X.X@X@X....XXXXXXXXXX..... 24      20
+A15                  X....X....X.......@...@..................................... 5       3
+u_tx/baud_cnt<6>     ......XXXX.........@@X.X..........X.XXXXXX...XXXXXXXXXX..... 25      23
+                    0----+----1----+----2----+----3----+----4----+----5----+----6
+                              0         0         0         0         0         0
+*********************************** FB5  ***********************************
+Number of function block inputs used/remaining:               36/0
+Number of signals used by logic mapping into function block:  44
+Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
+Name                Pt      Pt    Pt  Pt               #    Type    Use
+u_arb/state_FSM_FFd2
+                      2       0     0   3     FB5_1         (b)     (b)
+u_arb/cpu_ad_out<7>/u_arb/cpu_ad_out<7>_TRST
+                      2       0     0   3     FB5_2   52    I/O     I
+u_arb/ale_s           2       0     0   3     FB5_3   54    I/O     I
+dig<3>                2       0     0   3     FB5_4   48    I/O     I/O
+u_rx_irq/hold_cnt<3>
+                      3       0     0   2     FB5_5   55    I/O     I
+u_arb/state_FSM_FFd1
+                      3       0     0   2     FB5_6   56    I/O     I
+u_rx_irq/hold_cnt<2>
+                      4       0     0   1     FB5_7         (b)     (b)
+seg<3>                2       0     0   3     FB5_8   57    I/O     O
+seg<4>                2       0     0   3     FB5_9   58    I/O     O
+u_arb/stb_q           4       0     0   1     FB5_10        (b)     (b)
+seg<7>                2       0     0   3     FB5_11  60    I/O     O
+seg<1>                2       0     0   3     FB5_12  62    I/O     O
+u_arb/state_FSM_FFd3
+                      5       0     0   0     FB5_13        (b)     (b)
+dig<1>                2       0     0   3     FB5_14  63    I/O     I/O
+dig<2>                2       0     0   3     FB5_15  65    I/O     I/O
+seg<2>                2       0     0   3     FB5_16  61    I/O     O
+seg<5>                2       0   \/2   1     FB5_17  66    I/O     O
+u_arb/state_FSM_FFd4
+                      7       2<-   0   0     FB5_18        (b)     (b)
+
+Signals Used by Logic in Function Block
+  1: ALE               16: WRn                31: u_arb/state_FSM_FFd1.LFBK 
+  2: CLKOUT            17: X1                 32: u_arb/state_FSM_FFd2.LFBK 
+  3: FC_11_.OUT        18: dig_1_OBUF.LFBK    33: u_arb/state_FSM_FFd3.LFBK 
+  4: FC_13_.OUT        19: dig_2_OBUF.LFBK    34: u_arb/state_FSM_FFd4.LFBK 
+  5: FC_14_.OUT        20: dig_3_OBUF.LFBK    35: u_arb/stb_q.LFBK 
+  6: HLDA              21: seg_1_OBUF.LFBK    36: u_arb/wrn_s 
+  7: IOM               22: seg_2_OBUF.LFBK    37: u_rx_irq/hold_cnt<0> 
+  8: A<7>.PIN          23: seg_3_OBUF.LFBK    38: u_rx_irq/hold_cnt<1> 
+  9: A<5>.PIN          24: seg_4_OBUF.LFBK    39: u_rx_irq/hold_cnt<2>.LFBK 
+ 10: A<4>.PIN          25: seg_5_OBUF.LFBK    40: u_rx_irq/hold_cnt<3>.LFBK 
+ 11: A<3>.PIN          26: seg_7_OBUF.LFBK    41: u_rx_irq/hold_cnt<4> 
+ 12: A<2>.PIN          27: t0_q               42: u_rx_irq/hold_cnt<5> 
+ 13: A<1>.PIN          28: u_arb/ale_s.LFBK   43: u_rx_irq/rx_s0 
+ 14: RDn               29: u_arb/cpld_a_r<0>  44: u_rx_irq/rx_s1 
+ 15: cpld_rst          30: u_arb/cpld_a_r<1> 
+
+Signal                        1         2         3         4         5 Signals FB
+Name                0----+----0----+----0----+----0----+----0----+----0 Used    Inputs
+u_arb/state_FSM_FFd2 
+                     ..............................XXXX................ 4       4
+u_arb/cpu_ad_out<7>/u_arb/cpu_ad_out<7>_TRST 
+                     ...............................XXX................ 3       3
+u_arb/ale_s          X.............X............X...................... 3       3
+dig<3>               ......X...X........X.........X....X............... 5       5
+u_rx_irq/hold_cnt<3> 
+                     ..XXX...........@.........@.........@@XX@@@@...... 13      5
+u_arb/state_FSM_FFd1 
+                     ......X.......................XXXX.X.............. 6       6
+u_rx_irq/hold_cnt<2> 
+                     ..XXX...........@.........@.........@@XX@@@@...... 13      5
+seg<3>               ......X...X...........X.....X.....X............... 5       5
+seg<4>               ......X..X.............X....X.....X............... 5       5
+u_arb/stb_q          .X.............X..............XXXX................ 6       6
+seg<7>               ......XX.................X..X.....X............... 5       5
+seg<1>               ......X.....X.......X.......X.....X............... 5       5
+u_arb/state_FSM_FFd3 
+                     X............X.............X..XXXX.X.............. 8       8
+dig<1>               ......X.....X....X...........X....X............... 5       5
+dig<2>               ......X....X......X..........X....X............... 5       5
+seg<2>               ......X....X.........X......X.....X............... 5       5
+seg<5>               ......X.X...............X...X.....X............... 5       5
+u_arb/state_FSM_FFd4 
+                     .X...XX......X................XXXX.X.............. 9       9
+                    0----+----1----+----2----+----3----+----4----+----5
+                              0         0         0         0         0
+*********************************** FB6  ***********************************
+Number of function block inputs used/remaining:               33/3
+Number of signals used by logic mapping into function block:  48
+Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
+Name                Pt      Pt    Pt  Pt               #    Type    Use
+u_timer/cnt<3>        1       0   /\4   0     FB6_1         (b)     (b)
+SND                   2       0     0   3     FB6_2   67    I/O     O
+X1                    1       0     0   4     FB6_3   68    I/O     I/O
+RST75                 1       0     0   4     FB6_4   75    I/O     O
+X2                    1       0     0   4     FB6_5   69    I/O     O
+u_timer/cnt<2>        1       0     0   4     FB6_6   70    I/O     I
+u_timer/cnt<1>        1       0     0   4     FB6_7         (b)     (b)
+u_timer/cnt<0>        1       0     0   4     FB6_8   72    I/O     I
+SID                   1       0     0   4     FB6_9   73    I/O     O
+u_rx_irq/rx_s1        1       0     0   4     FB6_10        (b)     (b)
+u_tx/shreg<9>         2       0     0   3     FB6_11  74    I/O     (b)
+RST65                 3       0     0   2     FB6_12  76    I/O     O
+u_tx/shreg<0>         2       0     0   3     FB6_13        (b)     (b)
+u_tx/shreg<8>         3       0     0   2     FB6_14  78    I/O     (b)
+u_rx_irq/hold_cnt<0>
+                      5       0     0   0     FB6_15  79    I/O     (b)
+HOLD                  1       0   \/4   0     FB6_16  81    I/O     O
+u_rx_irq/hold_cnt<1>
+                      6       4<- \/3   0     FB6_17  80    I/O     I
+u_tx/baud_cnt<10>    12       7<-   0   0     FB6_18        (b)     (b)
+
+Signals Used by Logic in Function Block
+  1: FC_15_.OUT                 17: u_rx_irq/hold_cnt<2>    33: u_tx/baud_cnt<5> 
+  2: FC_16_.OUT                 18: u_rx_irq/hold_cnt<3>    34: u_tx/baud_cnt<6> 
+  3: FC_17_.OUT                 19: u_rx_irq/hold_cnt<4>    35: u_tx/baud_cnt<7> 
+  4: HLDA                       20: u_rx_irq/hold_cnt<5>    36: u_tx/baud_cnt<8> 
+  5: IOM                        21: u_rx_irq/rx_s0          37: u_tx/baud_cnt<9> 
+  6: A<7>.PIN                   22: u_rx_irq/rx_s1.LFBK     38: u_tx/shreg<0>.LFBK 
+  7: OE_n.PIN                   23: u_timer/cnt<0>.LFBK     39: u_tx/shreg<1> 
+  8: RST65_OBUF.LFBK            24: u_timer/cnt<1>.LFBK     40: u_tx/shreg<2> 
+  9: RX                         25: u_timer/cnt<2>.LFBK     41: u_tx/shreg<3> 
+ 10: reg_snd.LFBK               26: u_timer/cnt<3>.LFBK     42: u_tx/shreg<4> 
+ 11: t0_q                       27: u_tx/baud_cnt<0>        43: u_tx/shreg<5> 
+ 12: u_arb/cpld_a_r<2>          28: u_tx/baud_cnt<10>.LFBK  44: u_tx/shreg<6> 
+ 13: u_arb/cpld_a_r<3>          29: u_tx/baud_cnt<1>        45: u_tx/shreg<7> 
+ 14: u_arb/stb_q                30: u_tx/baud_cnt<2>        46: u_tx/shreg<8>.LFBK 
+ 15: u_rx_irq/hold_cnt<0>.LFBK  31: u_tx/baud_cnt<3>        47: u_tx/shreg<9>.LFBK 
+ 16: u_rx_irq/hold_cnt<1>.LFBK  32: u_tx/baud_cnt<4>        48: x1_q.LFBK 
+
+Signal                        1         2         3         4         5 Signals FB
+Name                0----+----0----+----0----+----0----+----0----+----0 Used    Inputs
+u_timer/cnt<3>       X.........X...........XXX.@XX@X@XXX@X..........X.. 17      13
+SND                  ....XX...X.X.X.................................... 5       5
+X1                   ..........X....................................... 1       1
+RST75                X.........X...........XXXX@XX@X@XXX@X..........X.. 18      14
+X2                   ..........X....................................... 1       1
+u_timer/cnt<2>       X.........X...........XX..@XX@X@XXX@X..........X.. 16      12
+u_timer/cnt<1>       X.........X...........X...@XX@X@XXX@X..........X.. 15      11
+u_timer/cnt<0>       X.........X...............@XX@X@XXX@X..........X.. 14      10
+SID                  ........X......................................... 1       1
+u_rx_irq/rx_s1       ....................X............................. 1       1
+u_tx/shreg<9>        X.X.X.....X.@X............@XX@X@XXX@XXX@@@@@@XXX.. 28      17
+RST65                .X.....X..X...XX@@@@XX.........................X.. 12      8
+u_tx/shreg<0>        X.........X...............@XX@X@XXX@XXX........X.. 16      12
+u_tx/shreg<8>        X.X.XX....X.@X............@XX@X@XXX@XXX@@@@@@XXX.. 29      18
+u_rx_irq/hold_cnt<0> 
+                     .X........X...XX@@@@XX.........................X.. 11      7
+HOLD                 ...X..X........................................... 2       2
+u_rx_irq/hold_cnt<1> 
+                     .X........X...XXXXXXXX.........................X.. 11      11
+u_tx/baud_cnt<10>    X.X.X.....X.XX............XXXXXXXXXXXXXXXXXXXXXX.. 28      28
+                    0----+----1----+----2----+----3----+----4----+----5
+                              0         0         0         0         0
+*******************************  Equations  ********************************
+
+********** Mapped Logic **********
+
+FDCPE_A15: FDCPE port map (A15_I,A15.PIN,NOT ALE,cpld_rst,'0');
+A15 <= A15_I when A15_OE = '1' else 'Z';
+A15_OE <= FC_6_.OUT;
+
+
+A_I(0) <= ((u_arb/cpld_a_r(2) AND IOM AND row0 AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND u_arb/cpld_d_r(0).LFBK)
+	OR (NOT IOM AND u_arb/cpld_d_r(0).LFBK AND NOT OE_n.PIN)
+	OR (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	u_arb/cpld_a_r(0).LFBK AND OE_n.PIN)
+	OR (u_arb/cpld_a_r(2) AND IOM AND row0 AND NOT OE_n.PIN));
+A(0) <= A_I(0) when A_OE(0) = '1' else 'Z';
+A_OE(0) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(1) <= ((u_arb/cpld_a_r(2) AND IOM AND row1 AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(1) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(1) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	u_arb/cpld_a_r(1).LFBK AND OE_n.PIN)
+	OR (u_arb/cpld_a_r(2) AND IOM AND row1 AND NOT OE_n.PIN));
+A(1) <= A_I(1) when A_OE(1) = '1' else 'Z';
+A_OE(1) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(2) <= ((D(2) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(2) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpld_a_r(2) AND IOM AND row2)
+	OR (u_arb/cpld_a_r(2) AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND OE_n.PIN));
+A(2) <= A_I(2) when A_OE(2) = '1' else 'Z';
+A_OE(2) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(3) <= ((u_arb/cpld_a_r(2) AND IOM AND row3 AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(3) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(3) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpld_a_r(3) AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND OE_n.PIN)
+	OR (u_arb/cpld_a_r(2) AND IOM AND row3 AND NOT OE_n.PIN));
+A(3) <= A_I(3) when A_OE(3) = '1' else 'Z';
+A_OE(3) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(4) <= ((u_arb/cpld_a_r(2) AND IOM AND row4 AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(4) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(4) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpld_a_r(4) AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND OE_n.PIN)
+	OR (u_arb/cpld_a_r(2) AND IOM AND row4 AND NOT OE_n.PIN));
+A(4) <= A_I(4) when A_OE(4) = '1' else 'Z';
+A_OE(4) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(5) <= ((u_arb/cpld_a_r(2) AND IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND FC_1_.OUT)
+	OR (D(5) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(5) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpld_a_r(5) AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND OE_n.PIN)
+	OR (u_arb/cpld_a_r(2) AND IOM AND FC_1_.OUT AND NOT OE_n.PIN));
+A(5) <= A_I(5) when A_OE(5) = '1' else 'Z';
+A_OE(5) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(6) <= ((D(6) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(6) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpld_a_r(6) AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND OE_n.PIN));
+A(6) <= A_I(6) when A_OE(6) = '1' else 'Z';
+A_OE(6) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+
+A_I(7) <= ((D(7) AND NOT IOM AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (D(7) AND NOT IOM AND NOT OE_n.PIN)
+	OR (u_arb/cpld_a_r(7) AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND OE_n.PIN));
+A(7) <= A_I(7) when A_OE(7) = '1' else 'Z';
+A_OE(7) <= u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST;
+
+FDCPE_AH10: FDCPE port map (AH10_I,AH10.PIN,NOT ALE,cpld_rst,'0');
+AH10 <= AH10_I when AH10_OE = '1' else 'Z';
+AH10_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+FDCPE_AH11: FDCPE port map (AH11_I,AH11.PIN,NOT ALE,cpld_rst,'0');
+AH11 <= AH11_I when AH11_OE = '1' else 'Z';
+AH11_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+FDCPE_AH12: FDCPE port map (AH12_I,AH12.PIN,NOT ALE,cpld_rst,'0');
+AH12 <= AH12_I when AH12_OE = '1' else 'Z';
+AH12_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+FDCPE_AH13: FDCPE port map (AH13_I,AH13.PIN,NOT ALE,cpld_rst,'0');
+AH13 <= AH13_I when AH13_OE = '1' else 'Z';
+AH13_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+FDCPE_AH14: FDCPE port map (AH14_I,AH14.PIN,NOT ALE,cpld_rst,'0');
+AH14 <= AH14_I when AH14_OE = '1' else 'Z';
+AH14_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+FDCPE_AH8: FDCPE port map (AH8_I,AH8.PIN,NOT ALE,cpld_rst,'0');
+AH8 <= AH8_I when AH8_OE = '1' else 'Z';
+AH8_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+FDCPE_AH9: FDCPE port map (AH9_I,AH9.PIN,NOT ALE,cpld_rst,'0');
+AH9 <= AH9_I when AH9_OE = '1' else 'Z';
+AH9_OE <= (u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST AND 
+	OE_n.PIN);
+
+
+CS1 <= '1';
+
+
+CS_n <= NOT (((A15 AND u_arb/state_FSM_FFd3)
+	OR (A15 AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (A15.PIN AND NOT u_arb/state_FSM_FFd3 AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)));
+
+
+CSr_n <= ((A15 AND u_arb/state_FSM_FFd3)
+	OR (A15 AND 
+	u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST)
+	OR (A15.PIN AND NOT u_arb/state_FSM_FFd3 AND 
+	NOT u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST));
+
+FDCPE_D0: FDCPE port map (D_I(0),D(0),cpld_clk,cpld_rst,'0');
+D(0) <= ((u_arb/stb_q AND A(0).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(0).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(0).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(0).PIN));
+D(0) <= D_I(0) when D_OE(0) = '1' else 'Z';
+D_OE(0) <= OE_n.PIN;
+
+FDCPE_D1: FDCPE port map (D_I(1),D(1),cpld_clk,cpld_rst,'0');
+D(1) <= ((u_arb/stb_q AND A(1).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(1).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(1).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(1).PIN));
+D(1) <= D_I(1) when D_OE(1) = '1' else 'Z';
+D_OE(1) <= OE_n_OBUF$BUF0.LFBK;
+
+FDCPE_D2: FDCPE port map (D_I(2),D(2),cpld_clk,cpld_rst,'0');
+D(2) <= ((u_arb/stb_q AND A(2).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(2).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(2).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(2).PIN));
+D(2) <= D_I(2) when D_OE(2) = '1' else 'Z';
+D_OE(2) <= OE_n_OBUF$BUF0.LFBK;
+
+FDCPE_D3: FDCPE port map (D_I(3),D(3),cpld_clk,cpld_rst,'0');
+D(3) <= ((u_arb/stb_q AND A(3).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(3).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(3).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(3).PIN));
+D(3) <= D_I(3) when D_OE(3) = '1' else 'Z';
+D_OE(3) <= OE_n_OBUF$BUF0.LFBK;
+
+FDCPE_D4: FDCPE port map (D_I(4),D(4),cpld_clk,cpld_rst,'0');
+D(4) <= ((u_arb/stb_q AND A(4).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(4).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(4).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(4).PIN));
+D(4) <= D_I(4) when D_OE(4) = '1' else 'Z';
+D_OE(4) <= OE_n_OBUF$BUF0.LFBK;
+
+FDCPE_D5: FDCPE port map (D_I(5),D(5),cpld_clk,cpld_rst,'0');
+D(5) <= ((u_arb/stb_q AND A(5).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(5).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(5).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(5).PIN));
+D(5) <= D_I(5) when D_OE(5) = '1' else 'Z';
+D_OE(5) <= OE_n_OBUF$BUF0.LFBK;
+
+FDCPE_D6: FDCPE port map (D_I(6),D(6),cpld_clk,cpld_rst,'0');
+D(6) <= ((u_arb/stb_q AND A(6).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(6).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(6).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(6).PIN));
+D(6) <= D_I(6) when D_OE(6) = '1' else 'Z';
+D_OE(6) <= OE_n.PIN;
+
+FDCPE_D7: FDCPE port map (D_I(7),D(7),cpld_clk,cpld_rst,'0');
+D(7) <= ((u_arb/stb_q AND A(7).PIN)
+	OR (ALE AND NOT u_arb/stb_q AND u_arb/cpld_d_r(7).LFBK)
+	OR (NOT u_arb/stb_q AND NOT u_arb/ale_s AND 
+	u_arb/cpld_d_r(7).LFBK)
+	OR (NOT ALE AND NOT u_arb/stb_q AND u_arb/ale_s AND D(7).PIN));
+D(7) <= D_I(7) when D_OE(7) = '1' else 'Z';
+D_OE(7) <= OE_n.PIN;
+
+
+HOLD <= (NOT HLDA AND OE_n.PIN);
+
+
+OE_n <= NOT ((NOT u_arb/state_FSM_FFd1 AND NOT u_arb/state_FSM_FFd2));
+
+
+OEr_n <= OE_n.PIN;
+
+
+READY <= '1';
+
+
+RESET_IN <= (u_reset_cpu/tt(0).LFBK AND u_reset_cpu/tt(1).LFBK);
+
+FTCPE_RST65: FTCPE port map (RST65,RST65_T,cpld_clk,cpld_rst,'0');
+RST65_T <= ((NOT u_rx_irq/rx_s0 AND NOT RST65_OBUF.LFBK AND 
+	u_rx_irq/rx_s1.LFBK)
+	OR (t0_q AND u_rx_irq/rx_s0 AND FC_16_.OUT AND NOT x1_q.LFBK AND 
+	RST65_OBUF.LFBK AND u_rx_irq/hold_cnt(0).LFBK AND 
+	NOT u_rx_irq/hold_cnt(1).LFBK)
+	OR (t0_q AND FC_16_.OUT AND NOT x1_q.LFBK AND RST65_OBUF.LFBK AND 
+	NOT u_rx_irq/rx_s1.LFBK AND u_rx_irq/hold_cnt(0).LFBK AND 
+	NOT u_rx_irq/hold_cnt(1).LFBK));
+
+FTCPE_RST75: FTCPE port map (RST75,RST75_T,cpld_clk,cpld_rst,'0');
+RST75_T <= (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_timer/cnt(0).LFBK AND 
+	u_timer/cnt(1).LFBK AND u_timer/cnt(2).LFBK AND u_timer/cnt(3).LFBK AND 
+	u_tx/baud_cnt(10).LFBK);
+
+
+SID <= RX;
+
+FTCPE_SND: FTCPE port map (SND,SND_T,cpld_clk,cpld_rst,'0');
+SND_T <= ((u_arb/stb_q AND u_arb/cpld_a_r(2) AND A(7).PIN AND 
+	IOM AND NOT reg_snd.LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(2) AND NOT A(7).PIN AND 
+	IOM AND reg_snd.LFBK));
+
+
+TX <= ((u_tx/shreg(0))
+	OR (FC_4_.OUT));
+
+
+WE_n <= NOT ((NOT u_arb/state_FSM_FFd3 AND FC_0_.OUT));
+
+FTCPE_X1: FTCPE port map (X1,t0_q,cpld_clk,cpld_rst,'0');
+
+FTCPE_X2: FTCPE port map (X2,t0_q,cpld_clk,'0',cpld_rst);
+
+
+col0_I <= '1';
+col0 <= col0_I when col0_OE = '1' else 'Z';
+col0_OE <= NOT dig(0).PIN;
+
+
+col1_I <= '1';
+col1 <= col1_I when col1_OE = '1' else 'Z';
+col1_OE <= NOT dig(1).PIN;
+
+
+col2_I <= '1';
+col2 <= col2_I when col2_OE = '1' else 'Z';
+col2_OE <= NOT dig(2).PIN;
+
+
+col3_I <= '1';
+col3 <= col3_I when col3_OE = '1' else 'Z';
+col3_OE <= NOT dig(3).PIN;
+
+FTCPE_dig0: FTCPE port map (dig(0),dig_T(0),cpld_clk,'0',cpld_rst);
+dig_T(0) <= ((u_arb/stb_q AND A(0).PIN AND u_arb/cpld_a_r(1) AND 
+	IOM AND NOT dig_0_OBUF.LFBK)
+	OR (u_arb/stb_q AND NOT A(0).PIN AND u_arb/cpld_a_r(1) AND 
+	IOM AND dig_0_OBUF.LFBK));
+
+FTCPE_dig1: FTCPE port map (dig(1),dig_T(1),cpld_clk,'0',cpld_rst);
+dig_T(1) <= ((A(1).PIN AND u_arb/cpld_a_r(1) AND IOM AND 
+	NOT dig_1_OBUF.LFBK AND u_arb/stb_q.LFBK)
+	OR (NOT A(1).PIN AND u_arb/cpld_a_r(1) AND IOM AND 
+	dig_1_OBUF.LFBK AND u_arb/stb_q.LFBK));
+
+FTCPE_dig2: FTCPE port map (dig(2),dig_T(2),cpld_clk,'0',cpld_rst);
+dig_T(2) <= ((A(2).PIN AND u_arb/cpld_a_r(1) AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT dig_2_OBUF.LFBK)
+	OR (NOT A(2).PIN AND u_arb/cpld_a_r(1) AND IOM AND 
+	u_arb/stb_q.LFBK AND dig_2_OBUF.LFBK));
+
+FTCPE_dig3: FTCPE port map (dig(3),dig_T(3),cpld_clk,'0',cpld_rst);
+dig_T(3) <= ((u_arb/cpld_a_r(1) AND A(3).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT dig_3_OBUF.LFBK)
+	OR (u_arb/cpld_a_r(1) AND NOT A(3).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND dig_3_OBUF.LFBK));
+
+FTCPE_seg0: FTCPE port map (seg(0),seg_T(0),cpld_clk,'0',cpld_rst);
+seg_T(0) <= ((u_arb/stb_q AND A(0).PIN AND u_arb/cpld_a_r(0) AND 
+	IOM AND NOT seg_0_OBUF.LFBK)
+	OR (u_arb/stb_q AND NOT A(0).PIN AND u_arb/cpld_a_r(0) AND 
+	IOM AND seg_0_OBUF.LFBK));
+
+FTCPE_seg1: FTCPE port map (seg(1),seg_T(1),cpld_clk,'0',cpld_rst);
+seg_T(1) <= ((u_arb/cpld_a_r(0) AND A(1).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT seg_1_OBUF.LFBK)
+	OR (u_arb/cpld_a_r(0) AND NOT A(1).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND seg_1_OBUF.LFBK));
+
+FTCPE_seg2: FTCPE port map (seg(2),seg_T(2),cpld_clk,'0',cpld_rst);
+seg_T(2) <= ((A(2).PIN AND u_arb/cpld_a_r(0) AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT seg_2_OBUF.LFBK)
+	OR (NOT A(2).PIN AND u_arb/cpld_a_r(0) AND IOM AND 
+	u_arb/stb_q.LFBK AND seg_2_OBUF.LFBK));
+
+FTCPE_seg3: FTCPE port map (seg(3),seg_T(3),cpld_clk,'0',cpld_rst);
+seg_T(3) <= ((u_arb/cpld_a_r(0) AND A(3).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT seg_3_OBUF.LFBK)
+	OR (u_arb/cpld_a_r(0) AND NOT A(3).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND seg_3_OBUF.LFBK));
+
+FTCPE_seg4: FTCPE port map (seg(4),seg_T(4),cpld_clk,'0',cpld_rst);
+seg_T(4) <= ((u_arb/cpld_a_r(0) AND A(4).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT seg_4_OBUF.LFBK)
+	OR (u_arb/cpld_a_r(0) AND NOT A(4).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND seg_4_OBUF.LFBK));
+
+FTCPE_seg5: FTCPE port map (seg(5),seg_T(5),cpld_clk,'0',cpld_rst);
+seg_T(5) <= ((u_arb/cpld_a_r(0) AND A(5).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT seg_5_OBUF.LFBK)
+	OR (u_arb/cpld_a_r(0) AND NOT A(5).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND seg_5_OBUF.LFBK));
+
+FTCPE_seg6: FTCPE port map (seg(6),seg_T(6),cpld_clk,'0',cpld_rst);
+seg_T(6) <= ((u_arb/stb_q AND u_arb/cpld_a_r(0) AND A(6).PIN AND 
+	IOM AND NOT seg_6_OBUF.LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(0) AND NOT A(6).PIN AND 
+	IOM AND seg_6_OBUF.LFBK));
+
+FTCPE_seg7: FTCPE port map (seg(7),seg_T(7),cpld_clk,'0',cpld_rst);
+seg_T(7) <= ((u_arb/cpld_a_r(0) AND A(7).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND NOT seg_7_OBUF.LFBK)
+	OR (u_arb/cpld_a_r(0) AND NOT A(7).PIN AND IOM AND 
+	u_arb/stb_q.LFBK AND seg_7_OBUF.LFBK));
+
+FTCPE_t0_q: FTCPE port map (t0_q,'1',cpld_clk,cpld_rst,'0');
+
+FDCPE_u_arb/ale_s: FDCPE port map (u_arb/ale_s,u_arb/ale_s_D,cpld_clk,'0','0');
+u_arb/ale_s_D <= ((cpld_rst AND u_arb/ale_s.LFBK)
+	OR (NOT cpld_rst AND ALE));
+
+FDCPE_u_arb/cpld_a_r0: FDCPE port map (u_arb/cpld_a_r(0),A(0).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r1: FDCPE port map (u_arb/cpld_a_r(1),A(1).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r2: FDCPE port map (u_arb/cpld_a_r(2),A(2).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r3: FDCPE port map (u_arb/cpld_a_r(3),A(3).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r4: FDCPE port map (u_arb/cpld_a_r(4),A(4).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r5: FDCPE port map (u_arb/cpld_a_r(5),A(5).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r6: FDCPE port map (u_arb/cpld_a_r(6),A(6).PIN,NOT ALE,cpld_rst,'0');
+
+FDCPE_u_arb/cpld_a_r7: FDCPE port map (u_arb/cpld_a_r(7),A(7).PIN,NOT ALE,cpld_rst,'0');
+
+
+u_arb/cpu_ad_out(7)/u_arb/cpu_ad_out(7)_TRST <= ((u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd3.LFBK)
+	OR (u_arb/state_FSM_FFd2.LFBK AND 
+	NOT u_arb/state_FSM_FFd3.LFBK));
+
+FTCPE_u_arb/state_FSM_FFd1: FTCPE port map (u_arb/state_FSM_FFd1,u_arb/state_FSM_FFd1_T,cpld_clk,cpld_rst,'0');
+u_arb/state_FSM_FFd1_T <= ((NOT u_arb/state_FSM_FFd1.LFBK AND 
+	u_arb/state_FSM_FFd2.LFBK)
+	OR (u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK AND 
+	NOT u_arb/state_FSM_FFd3.LFBK)
+	OR (NOT u_arb/wrn_s AND NOT IOM AND NOT u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd3.LFBK));
+
+FTCPE_u_arb/state_FSM_FFd2: FTCPE port map (u_arb/state_FSM_FFd2,u_arb/state_FSM_FFd2_T,cpld_clk,cpld_rst,'0');
+u_arb/state_FSM_FFd2_T <= ((u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd2.LFBK AND NOT u_arb/state_FSM_FFd3.LFBK)
+	OR (u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK AND 
+	u_arb/state_FSM_FFd3.LFBK));
+
+FTCPE_u_arb/state_FSM_FFd3: FTCPE port map (u_arb/state_FSM_FFd3,u_arb/state_FSM_FFd3_T,cpld_clk,cpld_rst,'0');
+u_arb/state_FSM_FFd3_T <= ((NOT u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd2.LFBK AND 
+	u_arb/state_FSM_FFd3.LFBK)
+	OR (NOT u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK AND 
+	NOT u_arb/state_FSM_FFd3.LFBK)
+	OR (NOT ALE AND NOT u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd2.LFBK AND NOT u_arb/state_FSM_FFd3.LFBK AND u_arb/ale_s.LFBK)
+	OR (u_arb/wrn_s AND NOT RDn AND NOT u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd3.LFBK)
+	OR (u_arb/wrn_s AND u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK AND 
+	u_arb/state_FSM_FFd3.LFBK));
+
+FDCPE_u_arb/state_FSM_FFd4: FDCPE port map (u_arb/state_FSM_FFd4,u_arb/state_FSM_FFd4_D,cpld_clk,cpld_rst,'0');
+u_arb/state_FSM_FFd4_D <= ((NOT CLKOUT AND HLDA AND NOT u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK)
+	OR (u_arb/wrn_s AND NOT RDn AND NOT u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd3.LFBK)
+	OR (u_arb/state_FSM_FFd2.LFBK AND 
+	NOT u_arb/state_FSM_FFd3.LFBK)
+	OR (NOT u_arb/wrn_s AND u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd3.LFBK)
+	OR (NOT RDn AND u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd3.LFBK)
+	OR (u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK AND 
+	u_arb/state_FSM_FFd3.LFBK)
+	OR (CLKOUT AND NOT u_arb/wrn_s AND IOM AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd3.LFBK));
+
+FDCPE_u_arb/stb_q: FDCPE port map (u_arb/stb_q,u_arb/stb_q_D,NOT CLKOUT,WRn,'0');
+u_arb/stb_q_D <= ((u_arb/state_FSM_FFd4.LFBK AND 
+	NOT u_arb/state_FSM_FFd1.LFBK AND u_arb/state_FSM_FFd3.LFBK)
+	OR (NOT u_arb/state_FSM_FFd4.LFBK AND 
+	u_arb/state_FSM_FFd1.LFBK AND NOT u_arb/state_FSM_FFd2.LFBK));
+
+FDCPE_u_arb/wrn_s: FDCPE port map (u_arb/wrn_s,WRn,cpld_clk,'0',cpld_rst);
+
+FDCPE_u_reset_cpu/tt0: FDCPE port map (u_reset_cpu/tt(0),u_reset_cpu/tt_D(0),CLKOUT,cpld_rst,'0');
+u_reset_cpu/tt_D(0) <= (u_reset_cpu/tt(0).LFBK AND NOT u_reset_cpu/tt(1).LFBK);
+
+FDCPE_u_reset_cpu/tt1: FDCPE port map (u_reset_cpu/tt(1),u_reset_cpu/tt_D(1),CLKOUT,cpld_rst,'0');
+u_reset_cpu/tt_D(1) <= (NOT u_reset_cpu/tt(0).LFBK AND NOT u_reset_cpu/tt(1).LFBK);
+
+FDCPE_u_rx_irq/hold_cnt0: FDCPE port map (u_rx_irq/hold_cnt(0),u_rx_irq/hold_cnt_D(0),cpld_clk,cpld_rst,'0');
+u_rx_irq/hold_cnt_D(0) <= ((NOT t0_q AND NOT u_rx_irq/hold_cnt(0).LFBK)
+	OR (NOT u_rx_irq/rx_s0 AND u_rx_irq/rx_s1.LFBK)
+	OR (x1_q.LFBK AND NOT u_rx_irq/hold_cnt(0).LFBK)
+	OR (t0_q AND NOT x1_q.LFBK AND u_rx_irq/hold_cnt(0).LFBK)
+	OR (FC_16_.OUT AND NOT u_rx_irq/hold_cnt(0).LFBK AND 
+	NOT u_rx_irq/hold_cnt(1).LFBK));
+
+FDCPE_u_rx_irq/hold_cnt1: FDCPE port map (u_rx_irq/hold_cnt(1),u_rx_irq/hold_cnt_D(1),cpld_clk,cpld_rst,'0');
+u_rx_irq/hold_cnt_D(1) <= ((NOT t0_q AND NOT u_rx_irq/hold_cnt(1).LFBK)
+	OR (NOT u_rx_irq/rx_s0 AND u_rx_irq/rx_s1.LFBK)
+	OR (FC_16_.OUT AND NOT u_rx_irq/hold_cnt(1).LFBK)
+	OR (t0_q AND NOT x1_q.LFBK AND NOT u_rx_irq/hold_cnt(0).LFBK AND 
+	u_rx_irq/hold_cnt(1).LFBK)
+	OR (x1_q.LFBK AND NOT u_rx_irq/hold_cnt(1).LFBK)
+	OR (u_rx_irq/hold_cnt(0).LFBK AND 
+	NOT u_rx_irq/hold_cnt(1).LFBK));
+
+FDCPE_u_rx_irq/hold_cnt2: FDCPE port map (u_rx_irq/hold_cnt(2),u_rx_irq/hold_cnt_D(2),cpld_clk,cpld_rst,'0');
+u_rx_irq/hold_cnt_D(2) <= ((FC_11_.OUT)
+	OR (FC_13_.OUT AND u_rx_irq/hold_cnt(2).LFBK)
+	OR (NOT FC_13_.OUT AND NOT u_rx_irq/hold_cnt(2).LFBK)
+	OR (FC_14_.OUT AND NOT u_rx_irq/hold_cnt(2).LFBK AND 
+	NOT u_rx_irq/hold_cnt(3).LFBK));
+
+FTCPE_u_rx_irq/hold_cnt3: FTCPE port map (u_rx_irq/hold_cnt(3),u_rx_irq/hold_cnt_T(3),cpld_clk,cpld_rst,'0');
+u_rx_irq/hold_cnt_T(3) <= ((FC_11_.OUT AND NOT u_rx_irq/hold_cnt(3).LFBK)
+	OR (NOT FC_11_.OUT AND FC_13_.OUT AND 
+	NOT u_rx_irq/hold_cnt(2).LFBK AND u_rx_irq/hold_cnt(3).LFBK)
+	OR (FC_13_.OUT AND NOT FC_14_.OUT AND 
+	NOT u_rx_irq/hold_cnt(2).LFBK AND NOT u_rx_irq/hold_cnt(3).LFBK));
+
+FTCPE_u_rx_irq/hold_cnt4: FTCPE port map (u_rx_irq/hold_cnt(4),u_rx_irq/hold_cnt_T(4),cpld_clk,cpld_rst,'0');
+u_rx_irq/hold_cnt_T(4) <= ((FC_11_.OUT AND u_rx_irq/hold_cnt(4).LFBK)
+	OR (FC_8_.OUT AND FC_12_.OUT AND 
+	u_rx_irq/hold_cnt(4).LFBK)
+	OR (FC_8_.OUT AND NOT FC_11_.OUT AND FC_12_.OUT AND 
+	u_rx_irq/hold_cnt(5).LFBK));
+
+FTCPE_u_rx_irq/hold_cnt5: FTCPE port map (u_rx_irq/hold_cnt(5),u_rx_irq/hold_cnt_T(5),cpld_clk,cpld_rst,'0');
+u_rx_irq/hold_cnt_T(5) <= ((FC_11_.OUT AND NOT u_rx_irq/hold_cnt(5).LFBK)
+	OR (FC_8_.OUT AND NOT FC_11_.OUT AND FC_12_.OUT AND 
+	NOT u_rx_irq/hold_cnt(4).LFBK AND u_rx_irq/hold_cnt(5).LFBK));
+
+FDCPE_u_rx_irq/rx_s0: FDCPE port map (u_rx_irq/rx_s0,RX,cpld_clk,'0',cpld_rst);
+
+FDCPE_u_rx_irq/rx_s1: FDCPE port map (u_rx_irq/rx_s1,u_rx_irq/rx_s0,cpld_clk,'0',cpld_rst);
+
+FTCPE_u_timer/cnt0: FTCPE port map (u_timer/cnt(0),u_timer/cnt_T(0),cpld_clk,cpld_rst,'0');
+u_timer/cnt_T(0) <= (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_tx/baud_cnt(10).LFBK);
+
+FTCPE_u_timer/cnt1: FTCPE port map (u_timer/cnt(1),u_timer/cnt_T(1),cpld_clk,cpld_rst,'0');
+u_timer/cnt_T(1) <= (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_timer/cnt(0).LFBK AND 
+	u_tx/baud_cnt(10).LFBK);
+
+FTCPE_u_timer/cnt2: FTCPE port map (u_timer/cnt(2),u_timer/cnt_T(2),cpld_clk,cpld_rst,'0');
+u_timer/cnt_T(2) <= (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_timer/cnt(0).LFBK AND 
+	u_timer/cnt(1).LFBK AND u_tx/baud_cnt(10).LFBK);
+
+FTCPE_u_timer/cnt3: FTCPE port map (u_timer/cnt(3),u_timer/cnt_T(3),cpld_clk,cpld_rst,'0');
+u_timer/cnt_T(3) <= (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_timer/cnt(0).LFBK AND 
+	u_timer/cnt(1).LFBK AND u_timer/cnt(2).LFBK AND u_tx/baud_cnt(10).LFBK);
+
+FDCPE_u_tx/baud_cnt0: FDCPE port map (u_tx/baud_cnt(0),u_tx/baud_cnt_D(0),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(0) <= ((FC_8_.OUT AND u_tx/baud_cnt(0).LFBK)
+	OR (NOT FC_8_.OUT AND NOT u_tx/baud_cnt(0).LFBK)
+	OR (NOT u_tx/shreg(8) AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FDCPE_u_tx/baud_cnt1: FDCPE port map (u_tx/baud_cnt(1),u_tx/baud_cnt_D(1),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(1) <= ((NOT FC_2_.OUT AND NOT u_tx/baud_cnt(1).LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(3) AND IOM AND 
+	FC_1_.OUT)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND FC_3_.OUT AND 
+	u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(7).LFBK AND NOT u_tx/baud_cnt(1).LFBK AND 
+	u_tx/baud_cnt(2).LFBK AND NOT u_tx/baud_cnt(3).LFBK AND u_tx/baud_cnt(4).LFBK)
+	OR (FC_2_.OUT AND u_tx/baud_cnt(1).LFBK));
+
+FDCPE_u_tx/baud_cnt2: FDCPE port map (u_tx/baud_cnt(2),u_tx/baud_cnt_D(2),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(2) <= ((NOT FC_2_.OUT AND NOT u_tx/baud_cnt(2).LFBK)
+	OR (NOT u_tx/baud_cnt(1).LFBK AND NOT u_tx/baud_cnt(2).LFBK)
+	OR (FC_2_.OUT AND u_tx/baud_cnt(1).LFBK AND 
+	u_tx/baud_cnt(2).LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(3) AND IOM AND 
+	FC_1_.OUT)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND FC_2_.OUT AND 
+	FC_3_.OUT AND u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(7).LFBK AND 
+	u_tx/baud_cnt(2).LFBK AND NOT u_tx/baud_cnt(3).LFBK AND u_tx/baud_cnt(4).LFBK));
+
+FDCPE_u_tx/baud_cnt3: FDCPE port map (u_tx/baud_cnt(3),u_tx/baud_cnt_D(3),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(3) <= ((NOT FC_2_.OUT AND NOT u_tx/baud_cnt(3).LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(3) AND IOM AND 
+	FC_1_.OUT)
+	OR (FC_2_.OUT AND u_tx/baud_cnt(1).LFBK AND 
+	u_tx/baud_cnt(2).LFBK AND u_tx/baud_cnt(3).LFBK)
+	OR (NOT u_tx/baud_cnt(1).LFBK AND NOT u_tx/baud_cnt(3).LFBK)
+	OR (NOT u_tx/baud_cnt(2).LFBK AND NOT u_tx/baud_cnt(3).LFBK));
+
+FDCPE_u_tx/baud_cnt4: FDCPE port map (u_tx/baud_cnt(4),u_tx/baud_cnt_D(4),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(4) <= ((FC_2_.OUT AND u_tx/baud_cnt(1).LFBK AND 
+	u_tx/baud_cnt(2).LFBK AND u_tx/baud_cnt(3).LFBK AND u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND FC_2_.OUT AND 
+	FC_3_.OUT AND u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(7).LFBK AND 
+	NOT u_tx/baud_cnt(1).LFBK AND u_tx/baud_cnt(2).LFBK AND NOT u_tx/baud_cnt(3).LFBK)
+	OR (NOT FC_2_.OUT AND NOT u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(1).LFBK AND NOT u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(2).LFBK AND NOT u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(3).LFBK AND NOT u_tx/baud_cnt(4).LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(3) AND IOM AND 
+	FC_1_.OUT));
+
+FDCPE_u_tx/baud_cnt5: FDCPE port map (u_tx/baud_cnt(5),u_tx/baud_cnt_D(5),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(5) <= ((u_tx/baud_cnt(1) AND u_tx/baud_cnt(3) AND FC_8_.OUT AND 
+	FC_9_.OUT AND u_tx/baud_cnt(0).LFBK AND u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(3) AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT FC_8_.OUT AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT FC_9_.OUT AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK));
+
+FDCPE_u_tx/baud_cnt6: FDCPE port map (u_tx/baud_cnt(6),u_tx/baud_cnt_D(6),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(6) <= ((NOT FC_9_.OUT AND NOT u_tx/baud_cnt(6).LFBK)
+	OR (u_tx/baud_cnt(1) AND u_tx/baud_cnt(3) AND FC_8_.OUT AND 
+	FC_9_.OUT AND u_tx/baud_cnt(6).LFBK AND u_tx/baud_cnt(0).LFBK AND 
+	u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(6).LFBK)
+	OR (NOT u_tx/baud_cnt(3) AND NOT u_tx/baud_cnt(6).LFBK)
+	OR (NOT FC_8_.OUT AND NOT u_tx/baud_cnt(6).LFBK)
+	OR (NOT u_tx/baud_cnt(6).LFBK AND NOT u_tx/baud_cnt(0).LFBK)
+	OR (NOT u_tx/baud_cnt(6).LFBK AND NOT u_tx/baud_cnt(5).LFBK));
+
+FDCPE_u_tx/baud_cnt7: FDCPE port map (u_tx/baud_cnt(7),u_tx/baud_cnt_D(7),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(7) <= ((NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7).LFBK)
+	OR (NOT FC_2_.OUT AND NOT u_tx/baud_cnt(7).LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(3) AND IOM AND 
+	FC_1_.OUT)
+	OR (u_tx/baud_cnt(5) AND u_tx/baud_cnt(6) AND FC_2_.OUT AND 
+	u_tx/baud_cnt(7).LFBK AND u_tx/baud_cnt(1).LFBK AND u_tx/baud_cnt(2).LFBK AND 
+	u_tx/baud_cnt(3).LFBK AND u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(7).LFBK)
+	OR (NOT u_tx/baud_cnt(7).LFBK AND NOT u_tx/baud_cnt(1).LFBK)
+	OR (NOT u_tx/baud_cnt(7).LFBK AND NOT u_tx/baud_cnt(2).LFBK)
+	OR (NOT u_tx/baud_cnt(7).LFBK AND NOT u_tx/baud_cnt(3).LFBK)
+	OR (NOT u_tx/baud_cnt(7).LFBK AND NOT u_tx/baud_cnt(4).LFBK));
+
+FDCPE_u_tx/baud_cnt8: FDCPE port map (u_tx/baud_cnt(8),u_tx/baud_cnt_D(8),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(8) <= ((NOT FC_2_.OUT AND NOT u_tx/baud_cnt(8).LFBK)
+	OR (u_arb/stb_q AND u_arb/cpld_a_r(3) AND IOM AND 
+	FC_1_.OUT)
+	OR (u_tx/baud_cnt(5) AND u_tx/baud_cnt(6) AND FC_2_.OUT AND 
+	u_tx/baud_cnt(8).LFBK AND u_tx/baud_cnt(7).LFBK AND u_tx/baud_cnt(1).LFBK AND 
+	u_tx/baud_cnt(2).LFBK AND u_tx/baud_cnt(3).LFBK AND u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND FC_2_.OUT AND 
+	FC_3_.OUT AND NOT u_tx/baud_cnt(7).LFBK AND NOT u_tx/baud_cnt(1).LFBK AND 
+	u_tx/baud_cnt(2).LFBK AND NOT u_tx/baud_cnt(3).LFBK AND u_tx/baud_cnt(4).LFBK)
+	OR (NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(8).LFBK)
+	OR (NOT u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(7).LFBK)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(8).LFBK)
+	OR (NOT u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(1).LFBK)
+	OR (NOT u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(2).LFBK)
+	OR (NOT u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(3).LFBK)
+	OR (NOT u_tx/baud_cnt(8).LFBK AND NOT u_tx/baud_cnt(4).LFBK));
+
+FDCPE_u_tx/baud_cnt9: FDCPE port map (u_tx/baud_cnt(9),u_tx/baud_cnt_D(9),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(9) <= ((FC_5_.OUT AND u_tx/baud_cnt(9).LFBK)
+	OR (NOT FC_5_.OUT AND NOT u_tx/baud_cnt(9).LFBK)
+	OR (u_arb/stb_q AND NOT u_tx/shreg(0) AND IOM AND FC_4_.OUT AND 
+	u_arb/cpld_a_r(3).LFBK));
+
+FDCPE_u_tx/baud_cnt10: FDCPE port map (u_tx/baud_cnt(10),u_tx/baud_cnt_D(10),cpld_clk,cpld_rst,'0');
+u_tx/baud_cnt_D(10) <= ((NOT FC_15_.OUT AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (u_arb/stb_q AND NOT u_tx/shreg(1) AND IOM AND FC_17_.OUT AND 
+	NOT u_tx/shreg(0).LFBK AND NOT u_tx/shreg(8).LFBK AND NOT u_tx/shreg(9).LFBK)
+	OR (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK)
+	OR (t0_q AND u_tx/baud_cnt(1) AND u_tx/baud_cnt(3) AND 
+	u_tx/baud_cnt(5) AND u_tx/baud_cnt(6) AND u_tx/baud_cnt(7) AND 
+	u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_tx/baud_cnt(10).LFBK)
+	OR (NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (NOT u_tx/baud_cnt(7) AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (NOT u_tx/baud_cnt(9) AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (NOT t0_q AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (NOT u_tx/baud_cnt(3) AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(10).LFBK)
+	OR (x1_q.LFBK AND NOT u_tx/baud_cnt(10).LFBK));
+
+FTCPE_u_tx/shreg0: FTCPE port map (u_tx/shreg(0),u_tx/shreg_T(0),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(0) <= ((t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND u_tx/shreg(1) AND FC_15_.OUT AND NOT x1_q.LFBK AND 
+	u_tx/baud_cnt(10).LFBK AND NOT u_tx/shreg(0).LFBK)
+	OR (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND NOT u_tx/shreg(1) AND FC_15_.OUT AND NOT x1_q.LFBK AND 
+	u_tx/baud_cnt(10).LFBK AND u_tx/shreg(0).LFBK));
+
+FTCPE_u_tx/shreg1: FTCPE port map (u_tx/shreg(1),u_tx/shreg_T(1),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(1) <= ((NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND u_tx/shreg(2).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND A(0).PIN AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FTCPE_u_tx/shreg2: FTCPE port map (u_tx/shreg(2),u_tx/shreg_T(2),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(2) <= ((NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	u_tx/shreg(2).LFBK AND NOT u_tx/shreg(3).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	NOT u_tx/shreg(2).LFBK AND u_tx/shreg(3).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND A(1).PIN AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FTCPE_u_tx/shreg3: FTCPE port map (u_tx/shreg(3),u_tx/shreg_T(3),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(3) <= ((A(2).PIN AND NOT u_tx/shreg(8) AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	NOT u_tx/shreg(3).LFBK AND u_tx/shreg(4).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK));
+
+FTCPE_u_tx/shreg4: FTCPE port map (u_tx/shreg(4),u_tx/shreg_T(4),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(4) <= ((NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	NOT u_tx/shreg(4).LFBK AND u_tx/shreg(5).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND A(3).PIN AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FTCPE_u_tx/shreg5: FTCPE port map (u_tx/shreg(5),u_tx/shreg_T(5),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(5) <= ((NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	u_tx/shreg(6).LFBK AND NOT u_tx/shreg(5).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	NOT u_tx/shreg(6).LFBK AND u_tx/shreg(5).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND A(4).PIN AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FTCPE_u_tx/shreg6: FTCPE port map (u_tx/shreg(6),u_tx/shreg_T(6),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(6) <= ((NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	u_tx/shreg(6).LFBK AND NOT u_tx/shreg(7).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND FC_8_.OUT AND FC_9_.OUT AND FC_10_.OUT AND 
+	NOT u_tx/shreg(6).LFBK AND u_tx/shreg(7).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND A(5).PIN AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FTCPE_u_tx/shreg7: FTCPE port map (u_tx/shreg(7),u_tx/shreg_T(7),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(7) <= ((NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND u_tx/shreg(8) AND FC_8_.OUT AND FC_9_.OUT AND 
+	FC_10_.OUT AND NOT u_tx/shreg(7).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(7) AND NOT u_tx/shreg(8) AND FC_8_.OUT AND FC_9_.OUT AND 
+	FC_10_.OUT AND u_tx/shreg(7).LFBK AND NOT u_tx/baud_cnt(6).LFBK AND 
+	u_tx/baud_cnt(0).LFBK AND NOT u_tx/baud_cnt(5).LFBK)
+	OR (NOT u_tx/shreg(8) AND A(6).PIN AND IOM AND FC_7_.OUT AND 
+	NOT u_tx/shreg(1).LFBK AND NOT u_tx/shreg(2).LFBK AND NOT u_tx/shreg(6).LFBK AND 
+	NOT u_tx/shreg(3).LFBK AND NOT u_tx/shreg(4).LFBK AND NOT u_tx/shreg(5).LFBK AND 
+	NOT u_tx/shreg(7).LFBK));
+
+FTCPE_u_tx/shreg8: FTCPE port map (u_tx/shreg(8),u_tx/shreg_T(8),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(8) <= ((u_arb/stb_q AND NOT u_tx/shreg(1) AND A(7).PIN AND IOM AND 
+	FC_17_.OUT AND NOT u_tx/shreg(0).LFBK AND NOT u_tx/shreg(8).LFBK AND 
+	NOT u_tx/shreg(9).LFBK)
+	OR (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_tx/baud_cnt(10).LFBK AND 
+	u_tx/shreg(8).LFBK AND NOT u_tx/shreg(9).LFBK)
+	OR (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_tx/baud_cnt(10).LFBK AND 
+	NOT u_tx/shreg(8).LFBK AND u_tx/shreg(9).LFBK));
+
+FTCPE_u_tx/shreg9: FTCPE port map (u_tx/shreg(9),u_tx/shreg_T(9),cpld_clk,cpld_rst,'0');
+u_tx/shreg_T(9) <= ((u_arb/stb_q AND NOT u_tx/shreg(1) AND IOM AND FC_17_.OUT AND 
+	NOT u_tx/shreg(0).LFBK AND NOT u_tx/shreg(8).LFBK AND NOT u_tx/shreg(9).LFBK)
+	OR (t0_q AND NOT u_tx/baud_cnt(1) AND NOT u_tx/baud_cnt(3) AND 
+	NOT u_tx/baud_cnt(5) AND NOT u_tx/baud_cnt(6) AND NOT u_tx/baud_cnt(7) AND 
+	NOT u_tx/baud_cnt(9) AND FC_15_.OUT AND NOT x1_q.LFBK AND u_tx/baud_cnt(10).LFBK AND 
+	u_tx/shreg(9).LFBK));
+
+Register Legend:
+ FDCPE (Q,D,C,CLR,PRE); 
+ FTCPE (Q,D,C,CLR,PRE); 
+ LDCP  (Q,D,G,CLR,PRE); 
+
+******************************  Device Pin Out *****************************
+
+Device : XC95108-15-PQ100
+
+
+   ----------------------------------------  
+  /100 98  96  94  92  90  88  86  84  82  \
+ |   99  97  95  93  91  89  87  85  83  81 |
+ | 1                                    80  | 
+ | 2                                    79  | 
+ | 3                                    78  | 
+ | 4                                    77  | 
+ | 5                                    76  | 
+ | 6                                    75  | 
+ | 7                                    74  | 
+ | 8                                    73  | 
+ | 9                                    72  | 
+ | 10                                   71  | 
+ | 11                                   70  | 
+ | 12                                   69  | 
+ | 13          XC95108-15-PQ100         68  | 
+ | 14                                   67  | 
+ | 15                                   66  | 
+ | 16                                   65  | 
+ | 17                                   64  | 
+ | 18                                   63  | 
+ | 19                                   62  | 
+ | 20                                   61  | 
+ | 21                                   60  | 
+ | 22                                   59  | 
+ | 23                                   58  | 
+ | 24                                   57  | 
+ | 25                                   56  | 
+ | 26                                   55  | 
+ | 27                                   54  | 
+ | 28                                   53  | 
+ | 29                                   52  | 
+ | 30                                   51  | 
+ |   32  34  36  38  40  42  44  46  48  50 |
+  \31  33  35  37  39  41  43  45  47  49  /
+   ----------------------------------------  
+
+
+Pin Signal                         Pin Signal                        
+No. Name                           No. Name                          
+  1 cpld_rst                         51 row4                          
+  2 GND                              52 row3                          
+  3 AH14                             53 VCC                           
+  4 AH12                             54 row2                          
+  5 seg<6>                           55 row1                          
+  6 dig<0>                           56 row0                          
+  7 VCC                              57 seg<3>                        
+  8 AH13                             58 seg<4>                        
+  9 A<7>                             59 VCC                           
+ 10 AH8                              60 seg<7>                        
+ 11 A<6>                             61 seg<2>                        
+ 12 AH9                              62 seg<1>                        
+ 13 A<5>                             63 dig<1>                        
+ 14 AH11                             64 GND                           
+ 15 A<4>                             65 dig<2>                        
+ 16 OEr_n                            66 seg<5>                        
+ 17 A<3>                             67 SND                           
+ 18 AH10                             68 X1                            
+ 19 A<2>                             69 X2                            
+ 20 CSr_n                            70 RSTOUT                        
+ 21 A<1>                             71 GND                           
+ 22 D<7>                             72 SOD                           
+ 23 GND                              73 SID                           
+ 24 WE_n                             74 PGND                          
+ 25 CS_n                             75 RST75                         
+ 26 A<0>                             76 RST65                         
+ 27 D<6>                             77 GND                           
+ 28 VCC                              78 PGND                          
+ 29 cpld_clk                         79 PGND                          
+ 30 D<0>                             80 INTAn                         
+ 31 D<5>                             81 HOLD                          
+ 32 D<1>                             82 HLDA                          
+ 33 GND                              83 CLKOUT                        
+ 34 D<4>                             84 RESET_IN                      
+ 35 D<2>                             85 TDO                           
+ 36 D<3>                             86 GND                           
+ 37 OE_n                             87 READY                         
+ 38 RX                               88 IOM                           
+ 39 TX                               89 S1                            
+ 40 VCC                              90 VCC                           
+ 41 col3                             91 RDn                           
+ 42 col2                             92 WRn                           
+ 43 col1                             93 ALE                           
+ 44 col0                             94 S0                            
+ 45 seg<0>                           95 PGND                          
+ 46 GND                              96 PGND                          
+ 47 TDI                              97 A15                           
+ 48 dig<3>                           98 PGND                          
+ 49 TMS                              99 CS1                           
+ 50 TCK                             100 VCC                           
+
+
+Legend :  NC  = Not Connected, unbonded pin
+         PGND = Unused I/O configured as additional Ground pin
+         TIE  = Unused I/O floating -- must tie to VCC, GND or other signal
+         VCC  = Dedicated Power Pin
+         GND  = Dedicated Ground Pin
+         TDI  = Test Data In, JTAG pin
+         TDO  = Test Data Out, JTAG pin
+         TCK  = Test Clock, JTAG pin
+         TMS  = Test Mode Select, JTAG pin
+  PROHIBITED  = User reserved pin
+****************************  Compiler Options  ****************************
+
+Following is a list of all global compiler options used by the fitter run.
+
+Device(s) Specified                         : xc95108-15-PQ100
+Optimization Method                         : DENSITY
+Multi-Level Logic Optimization              : ON
+Ignore Timing Specifications                : OFF
+Default Register Power Up Value             : LOW
+Keep User Location Constraints              : ON
+What-You-See-Is-What-You-Get                : OFF
+Exhaustive Fitting                          : ON
+Keep Unused Inputs                          : ON
+Slew Rate                                   : FAST
+Power Mode                                  : STD
+Ground on Unused IOs                        : ON
+Global Clock Optimization                   : ON
+Global Set/Reset Optimization               : ON
+Global Ouput Enable Optimization            : ON
+FASTConnect/UIM optimzation                 : ON
+Local Feedback                              : ON
+Pin Feedback                                : ON
+Input Limit                                 : 28
+Pterm Limit                                 : 24
