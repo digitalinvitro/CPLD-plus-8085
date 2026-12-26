@@ -1,3 +1,4 @@
+ORG=0000  код=935 байт, сегментов=1
 8000  3E 0F         7T          MVI A, 0Fh          ; гасим разряды и колонки клавиатуры
 8002  D3 02        10T          OUT DIGP             ; (монитор при GO уже погасил; повтор не мешает)
 8004  3E FF         7T          MVI A, 0FFh
@@ -82,12 +83,12 @@
 80D0  32 93 FF     13T          STA T0L             ; T0 = TICK (снимаем ДО EI)
 80D3  3A 81 FF     13T          LDA TICKH
 80D6  32 94 FF     13T          STA T0H
-80D9  3E DE         7T          MVI A, 0DEh
+80D9  3E DB         7T          MVI A, 0DBh
 80DB  30            4T          SIM
 80DC  FB            4T          EI
 80DD  C9           10T          RET
 80DE  F3            4T          DI
-80DF  3E DE         7T          MVI A, 0DEh         ; M7.5=1: тики остановлены
+80DF  3E DF         7T          MVI A, 0DFh         ; MSE=1, M7.5=1: тики остановлены, M5.5/M6.5 тоже
 80E1  30            4T          SIM
 80E2  3A 80 FF     13T          LDA TICKL
 80E5  5F            4T          MOV E, A            ; E = TICKL
@@ -405,3 +406,4 @@
 839E  00 00 64                  DB 00h, 00h, 64h    ;    100 = 0x64
 83A1  00 00 0A                  DB 00h, 00h, 0Ah    ;     10 = 0xA
 83A4  00 00 01                  DB 00h, 00h, 01h    ;      1 = 0x1
+OK: wtest_150.bin/.hex

@@ -31,6 +31,7 @@ o5ks41f-hwtx_swrx_timer150Hz.
 Печать результата - в консоль; скорость из строк парсится и сверяется
 с моделью времени (T-состояния + тики).
 """
+import os
 import sys
 
 T_NS = 320.0                # T = 320 нс (3.125 МГц)
@@ -67,7 +68,15 @@ class CPU8085:
         self.f_cy = False
         self.f_ac = False
         self.m75 = 1               # маска RST7.5 (после старта: замаскирован)
+        self.m65 = 1               # маска RST6.5
+        self.m55 = 1               # маска RST5.5
         self.i7_5 = 0              # защёлка RST7.5 (фронт)
+        self.i6_5 = 0              # RST6.5 не моделируется (терминал)
+        self.i5_5 = 1              # RST5.5: ПИН P78 = PGND (Ground on
+        #  unused IOs) -> на этой плате вход RST5.5 постоянно в '0'.
+        # Уровневое прерывание: пока M5.5=0 и IE=1 -> шторм в 002Ch.
+        # Модель следит: если код разблокировал M5.5 - счётчик растёт.
+        self.int55_count = 0       # входов в RST5.5-шторм (детектор бага)
         self.t = 0
         self.halted = False
         self.io = None
@@ -165,6 +174,16 @@ class CPU8085:
         self.i7_5 = 1            # защёлка фронта
 
     def check_int(self):
+        # RST5.5-шторм-детектор: пин P78 = PGND (низкий уровень);
+        # уровневое прерывание срабатывает непрерывно, пока M5.5=0/IE=1.
+        # Вектор 002Ch в образе мониторов ACdE - RET, но каждый вход
+        # = 12T + CALL-механика; счётчик здесь - маркер найденного бага
+        # (0 = маска не разблокировалась - правильно).
+        if self.ie and not self.m55 and self.i5_5:
+            self.int55_count += 1
+            if self.int55_count > 200:
+                return False        # не моделируем шторм полностью -
+            # (счётчик выше порога = FAIL в проверке W10 ниже)
         if self.ie and not self.m75 and self.i7_5:
             self.i7_5 = 0
             self.ie = 0           # в ISR запрещены до EI
@@ -176,18 +195,26 @@ class CPU8085:
 
     def sim(self):
         v = self.a
-        # Intel 8085 SIM: D7=SOD, D6=SDE, D5=xxx, D4=R7.5, D3=MSE,
-        # D2=M5.5, D1=M6.5, D0=M7.5
+        # Intel 8085 SIM (биты по datasheet): D7=SOD, D6=SDE, D5=xxx,
+        # D4=сброс защёлки RST7.5, D3=MSE (разрешение записи масок),
+        # D2=M7.5, D1=M6.5, D0=M5.5 (1 в бите = прерывание замаскировано)
         if v & 0x08:               # MSE
-            self.m75 = v & 1
+            self.m75 = (v >> 2) & 1
+            self.m65 = (v >> 1) & 1
+            self.m55 = v & 1
         if v & 0x10:               # сброс защёлки RST7.5
             self.i7_5 = 0
 
     def rim(self):
-        # D7=SID (не используется WTEST), D6=I7.5
+        # Intel 8085 RIM: D7=SID, D6=I7.5, D5=I6.5, D4=I5.5,
+        # D3=IE, D2=M7.5, D1=M6.5, D0=M5.5
         v = (self.i7_5 & 1) << 6
+        v |= (self.i6_5 & 1) << 5
+        v |= (self.i5_5 & 1) << 4
         v |= (1 if self.ie else 0) << 3
-        v |= ((1 - self.m75) & 1) << 2
+        v |= self.m75 << 2
+        v |= self.m65 << 1
+        v |= self.m55
         return v
 
     # ---- шаг ----
@@ -572,6 +599,8 @@ def run(hexpath):
     # делает PH_INIT (EI + M7.5=0)
     cpu.ie = 0
     cpu.m75 = 1
+    cpu.m65 = 1
+    cpu.m55 = 1
     # ловушка возврата: RET из WSTART уходит в 0x0076 (HLT) - не в
     # пустое ПЗУ (без монитора в модели)
     cpu.push(0x0076)
@@ -651,6 +680,22 @@ def main():
         # доминирующим и фазы сблизятся
         chk('W9 B < W (байтная дороже словной в сим)', nums['B'] < nums['W'],
             'B=%d W=%d' % (nums['B'], nums['W']))
+    # W10: RST5.5-шторм-детектор. Пин RST5.5 (P78) в дизайне
+    # o5ks41f-hwtx_swrx_timer150Hz сконфигурирован PGND (Ground on
+    # Unused IOs = ON): разблок M5.5 при EI=1 = непрерывный вход в
+    # 002Ch = зависание монитора ("дисплей гаснет"). Правильные маски
+    # держат M5.5=1 всегда -> шторм = 0 входов.
+    chk('W10 нет RST5.5-шторма (M5.5 всегда замаскирован)',
+        cpu.int55_count == 0, 'int55=%d' % cpu.int55_count)
+    # W11: структура HEX - ОДНА EOF-запись в конце (несколько EOF =
+    # обрезанная прошивка во внешнем программаторе ПЗУ; причина
+    # "монитор не заработал" 2026-12-26). Проверяем и hex WTEST, и hex
+    # монитора v4.04t.
+    for hp in (hexpath, hexpath.replace('wtest_150', 'monitor_ACdE_v4.04t_stage5')):
+        if os.path.exists(hp):
+            eof = sum(1 for l in open(hp) if l.strip() == ':00000001FF')
+            chk('W11 один EOF в %s' % os.path.basename(hp), eof == 1,
+                'EOF-записей=%d' % eof)
 
     print()
     print('ИТОГ: %s (%d проверок провалено)' %

@@ -1,3 +1,4 @@
+ORG=0000  код=2674 байт, сегментов=13
 0000  C3 00 01     10T          JMP START
 0008  C9           10T          RET
 0010  C9           10T          RET
@@ -47,7 +48,7 @@
 012D  AF            4T          XRA A               ; v4.04t: тики таймера = 0
 012E  32 80 FF     13T          STA TICKL
 0131  32 81 FF     13T          STA TICKH
-0134  3E DC         7T          MVI A, SIM_TIM      ; v4.04t: RST 6.5 (терминал) + RST 7.5 (таймер 150 Гц) разрешены
+0134  3E D9         7T          MVI A, SIM_TIM      ; v4.04t: RST 6.5 (терминал) + RST 7.5 (таймер 150 Гц) разрешены
 0136  30            4T          SIM
 0137  FB            4T          EI                  ; Разрешаем прерывания для приёма команд с терминала
 0138  CD E2 09     17T          CALL REFRESH_DISP   ; Регенерация 4 разрядов LD1
@@ -249,7 +250,7 @@
 02F3  CD 8F 01     17T          CALL ENTER_MENU
 02F6  21 9C 00     10T          LXI H, TXOK
 02F9  CD 2F 08     17T          CALL TX_STR
-02FC  3E DC         7T          MVI A, SIM_TIM      ; v4.04t: снова разрешаем RST 6.5 + таймер RST 7.5
+02FC  3E D9         7T          MVI A, SIM_TIM      ; v4.04t: снова разрешаем RST 6.5 + таймер RST 7.5
 02FE  30            4T          SIM
 02FF  FB            4T          EI
 0300  C3 38 01     10T          JMP MAIN_LOOP
@@ -314,7 +315,7 @@
 0383  F1           10T          POP PSW
 0384  E1           10T          POP H               ; Убираем адрес возврата из прерывания
 0385  C3 D1 02     10T          JMP GO_EXEC
-0388  3E DC         7T          MVI A, SIM_TIM      ; v4.04t: разрешаем RST 6.5 и RST 7.5 (таймер)
+0388  3E D9         7T          MVI A, SIM_TIM      ; v4.04t: разрешаем RST 6.5 и RST 7.5 (таймер)
 038A  E1           10T          POP H
 038B  D1           10T          POP D
 038C  C1           10T          POP B
@@ -1244,3 +1245,4 @@
 0AB8  F1           10T          POP PSW
 0AB9  FB            4T          EI                 ; вход в прерывание сбросил IE - восстановить
 0ABA  C9           10T          RET
+OK: monitor_ACdE_v4.04t_stage5.bin/.hex
