@@ -1,0 +1,1246 @@
+0000  C3 00 01     10T          JMP START
+0008  C9           10T          RET
+0010  C9           10T          RET
+0018  C9           10T          RET
+0020  C9           10T          RET
+0024  C9           10T          RET
+0028  C9           10T          RET
+0030  C9           10T          RET
+0034  C3 03 03     10T          JMP ISR_RST65       ; RST 6.5: спад RX (старт-бит) от одновибратора CPLD
+0038  C9           10T          RET
+003C  C3 A6 0A     10T          JMP TMISR
+0044  3F 06 5B 4F 66 6D 7D 07      GTBL:   DB 3Fh, 06h, 5Bh, 4Fh, 66h, 6Dh, 7Dh, 07h
+004C  7F 6F 77 7C 39 5E 79 71              DB 7Fh, 6Fh, 77h, 7Ch, 39h, 5Eh, 79h, 71h
+0054  0A 0B 0C 0D       KEYTBL: DB 0Ah, 0Bh, 0Ch, 0Dh   ; row0: A  B  C  D (col0..col3)
+0058  07 08 09 0E               DB 07h, 08h, 09h, 0Eh   ; row1: 7  8  9  E
+005C  04 05 06 0F               DB 04h, 05h, 06h, 0Fh   ; row2: 4  5  6  F
+0060  01 02 03 10               DB 01h, 02h, 03h, 10h   ; row3: 1  2  3  Enter (10h)
+0064  00 11 12 FF               DB 00h, 11h, 12h, 0FFh  ; row4: 0  F1 (11h)  F2 (12h)  --
+0068  00 00             RAMPAT: DB 00h, 00h             ; Слово 0000h
+006A  FF FF                     DB 0FFh, 0FFh           ; Слово FFFFh
+006C  AA 55                     DB 0AAh, 55h            ; Слово 55AAh
+006E  55 AA                     DB 55h, 0AAh            ; Слово AA55h
+0070  0D 0A 41 43 64 45 20 76 34 2E 30 34 74 20 28 73 74 61 67 65 5F 35 5F 72 78 5F 34 38 30 30 20 74 69 6D 65 72 31 35 30 29 0D 0A 3E 00      TXBAN:  DB 0Dh, 0Ah, 'ACdE v4.04t (stage_5_rx_4800 timer150)', 0Dh, 0Ah, '>', 00h
+009C  0D 0A 4F 4B 0D 0A 3E 00      TXOK:   DB 0Dh, 0Ah, 'OK', 0Dh, 0Ah, '>', 00h
+00A4  0D 0A 45 52 52 0D 0A 3E 00      TXERR:  DB 0Dh, 0Ah, 'ERR', 0Dh, 0Ah, '>', 00h
+00AD  0D 0A 00          TXCRLF: DB 0Dh, 0Ah, 00h
+00B0  43 6D 64 3A 20 44 20 5B 61 64 64 72 20 5B 6C 65 6E 5D 5D 20 2F 20 45 20 61 64 64 72 20 62 62 2E 2E 20 2F 20 47 20 5B 61 64 64 72 5D 20 2F 20 46 20 2F 20 3A 48 45 58 0D 0A 00      TXHELP: DB 'Cmd: D [addr [len]] / E addr bb.. / G [addr] / F / :HEX', 0Dh, 0Ah, 00h
+0100  F3            4T          DI
+0101  31 E0 FF     10T          LXI SP, SP0
+0104  3E 0F         7T          MVI A, 0Fh
+0106  D3 02        10T          OUT DIGP            ; Гасим индикатор и все колонки клавиатуры
+0108  AF            4T          XRA A
+0109  D3 04        10T          OUT KBP             ; Выключаем зуммер (D7=0)
+010B  32 E5 FF     13T          STA ADDRL
+010E  32 FB FF     13T          STA GOFLAG
+0111  32 F0 FF     13T          STA HEX1ST          ; Сброс флага захвата адреса Intel HEX
+0114  3E 80         7T          MVI A, 80h          ; Стартовый рабочий адрес = 8000h
+0116  32 E4 FF     13T          STA ADDRH
+0119  3E FF         7T          MVI A, K_NONE
+011B  32 EC FF     13T          STA LASTKEY
+011E  3E DF         7T          MVI A, SIM_DIS      ; Маскируем RST6.5 (и RST7.5) на время инициализации
+0120  30            4T          SIM
+0121  CD 9C 0A     17T          CALL BEEP_OK        ; Короткий приветственный сигнал
+0124  21 70 00     10T          LXI H, TXBAN
+0127  CD 2F 08     17T          CALL TX_STR         ; Отправляем баннер в терминал (аппаратный TX 4800)
+012A  CD 8F 01     17T          CALL ENTER_MENU     ; Переходим в меню "ACdE"
+012D  AF            4T          XRA A               ; v4.04t: тики таймера = 0
+012E  32 80 FF     13T          STA TICKL
+0131  32 81 FF     13T          STA TICKH
+0134  3E DC         7T          MVI A, SIM_TIM      ; v4.04t: RST 6.5 (терминал) + RST 7.5 (таймер 150 Гц) разрешены
+0136  30            4T          SIM
+0137  FB            4T          EI                  ; Разрешаем прерывания для приёма команд с терминала
+0138  CD E2 09     17T          CALL REFRESH_DISP   ; Регенерация 4 разрядов LD1
+013B  CD 32 0A     17T          CALL SCAN_KEY       ; Опрос матрицы 5x4 через DIGP
+013E  FE FF         7T          CPI K_NONE
+0140  CA 38 01     10T          JZ MAIN_LOOP
+0143  47            4T          MOV B, A
+0144  C5           11T          PUSH B
+0145  CD 88 0A     17T          CALL BEEP_CLICK
+0148  C1           10T          POP B
+0149  78            4T          MOV A, B
+014A  FE 11         7T          CPI K_F1
+014C  CA 73 01     10T          JZ DO_F1
+014F  FE 12         7T          CPI K_F2
+0151  CA 79 01     10T          JZ DO_F2
+0154  3A E2 FF     13T          LDA STATE
+0157  FE 00         7T          CPI ST_MENU
+0159  CA A9 01     10T          JZ HND_MENU
+015C  FE 01         7T          CPI ST_ADDR
+015E  CA DA 01     10T          JZ HND_ADDR
+0161  FE 02         7T          CPI ST_PROG
+0163  CA 1C 02     10T          JZ HND_PROG
+0166  FE 03         7T          CPI ST_VIEW
+0168  CA 98 02     10T          JZ HND_VIEW
+016B  FE 04         7T          CPI ST_SHOW
+016D  CA B8 02     10T          JZ HND_SHOW
+0170  C3 38 01     10T          JMP MAIN_LOOP
+0173  CD 8F 01     17T          CALL ENTER_MENU
+0176  C3 38 01     10T          JMP MAIN_LOOP
+0179  3A E2 FF     13T          LDA STATE
+017C  FE 04         7T          CPI ST_SHOW
+017E  CA 38 01     10T          JZ MAIN_LOOP
+0181  32 E3 FF     13T          STA PREVST
+0184  3E 04         7T          MVI A, ST_SHOW
+0186  32 E2 FF     13T          STA STATE
+0189  CD 5E 09     17T          CALL SHOW_ADDR_DIGS
+018C  C3 38 01     10T          JMP MAIN_LOOP
+018F  3E 00         7T          MVI A, ST_MENU
+0191  32 E2 FF     13T          STA STATE
+0194  3E 77         7T          MVI A, 77h          ; 'A'
+0196  32 E8 FF     13T          STA DIG0
+0199  3E 39         7T          MVI A, 39h          ; 'C'
+019B  32 E9 FF     13T          STA DIG1
+019E  3E 5E         7T          MVI A, 5Eh          ; 'd'
+01A0  32 EA FF     13T          STA DIG2
+01A3  3E 79         7T          MVI A, 79h          ; 'E'
+01A5  32 EB FF     13T          STA DIG3
+01A8  C9           10T          RET
+01A9  78            4T          MOV A, B
+01AA  FE 0A         7T          CPI 0Ah             ; 'A' -> Ввод адреса
+01AC  CA CB 01     10T          JZ GO_ADDR
+01AF  FE 0C         7T          CPI 0Ch             ; 'C' -> Ввод кода
+01B1  CA 06 02     10T          JZ GO_PROG
+01B4  FE 0D         7T          CPI 0Dh             ; 'd' -> Просмотр памяти
+01B6  CA 8A 02     10T          JZ GO_VIEW
+01B9  FE 0E         7T          CPI 0Eh             ; 'E' -> Запуск программы (GO)
+01BB  CA D1 02     10T          JZ GO_EXEC
+01BE  FE 0B         7T          CPI 0Bh             ; 'b' -> Ручной загрузчик Intel HEX (4800 бод)
+01C0  CA 17 06     10T          JZ GO_HEXLOAD
+01C3  FE 0F         7T          CPI 0Fh             ; 'F' -> Встроенный 16-битный RAM-тест
+01C5  CA 4D 08     10T          JZ GO_RAMTEST
+01C8  C3 38 01     10T          JMP MAIN_LOOP
+01CB  3E 01         7T          MVI A, ST_ADDR
+01CD  32 E2 FF     13T          STA STATE
+01D0  AF            4T          XRA A
+01D1  32 E6 FF     13T          STA NIBCNT
+01D4  CD 5E 09     17T          CALL SHOW_ADDR_DIGS
+01D7  C3 38 01     10T          JMP MAIN_LOOP
+01DA  78            4T          MOV A, B
+01DB  FE 10         7T          CPI K_ENT
+01DD  CA 00 02     10T          JZ ADDR_DONE
+01E0  FE 10         7T          CPI 10h
+01E2  D2 38 01     10T          JNC MAIN_LOOP
+01E5  3A E5 FF     13T          LDA ADDRL
+01E8  6F            4T          MOV L, A
+01E9  3A E4 FF     13T          LDA ADDRH
+01EC  67            4T          MOV H, A
+01ED  29           10T          DAD H
+01EE  29           10T          DAD H
+01EF  29           10T          DAD H
+01F0  29           10T          DAD H
+01F1  7D            4T          MOV A, L
+01F2  B0            4T          ORA B
+01F3  32 E5 FF     13T          STA ADDRL
+01F6  7C            4T          MOV A, H
+01F7  32 E4 FF     13T          STA ADDRH
+01FA  CD 5E 09     17T          CALL SHOW_ADDR_DIGS
+01FD  C3 38 01     10T          JMP MAIN_LOOP
+0200  CD 0C 02     17T          CALL ENTER_PROG
+0203  C3 38 01     10T          JMP MAIN_LOOP
+0206  CD 0C 02     17T          CALL ENTER_PROG
+0209  C3 38 01     10T          JMP MAIN_LOOP
+020C  3E 02         7T          MVI A, ST_PROG
+020E  32 E2 FF     13T          STA STATE
+0211  AF            4T          XRA A
+0212  32 E6 FF     13T          STA NIBCNT
+0215  CD CA 09     17T          CALL LOAD_CUR_BYTE
+0218  CD 93 09     17T          CALL SHOW_BYTE_DIGS
+021B  C9           10T          RET
+021C  78            4T          MOV A, B
+021D  FE 10         7T          CPI K_ENT
+021F  CA 54 02     10T          JZ PROG_COMMIT
+0222  FE 10         7T          CPI 10h
+0224  D2 38 01     10T          JNC MAIN_LOOP
+0227  3A E6 FF     13T          LDA NIBCNT
+022A  B7            4T          ORA A
+022B  C2 3D 02     10T          JNZ PROG_SECOND_NIB
+022E  78            4T          MOV A, B
+022F  32 E7 FF     13T          STA BYTEBUF
+0232  3E 01         7T          MVI A, 1
+0234  32 E6 FF     13T          STA NIBCNT
+0237  CD 93 09     17T          CALL SHOW_BYTE_DIGS
+023A  C3 38 01     10T          JMP MAIN_LOOP
+023D  3A E7 FF     13T          LDA BYTEBUF
+0240  07            4T          RLC
+0241  07            4T          RLC
+0242  07            4T          RLC
+0243  07            4T          RLC
+0244  E6 F0         7T          ANI 0F0h
+0246  B0            4T          ORA B
+0247  32 E7 FF     13T          STA BYTEBUF
+024A  AF            4T          XRA A
+024B  32 E6 FF     13T          STA NIBCNT
+024E  CD 93 09     17T          CALL SHOW_BYTE_DIGS
+0251  C3 38 01     10T          JMP MAIN_LOOP
+0254  3A E5 FF     13T          LDA ADDRL
+0257  6F            4T          MOV L, A
+0258  3A E4 FF     13T          LDA ADDRH
+025B  67            4T          MOV H, A
+025C  3A E7 FF     13T          LDA BYTEBUF
+025F  77            7T          MOV M, A
+0260  BE            4T          CMP M
+0261  C2 73 02     10T          JNZ PROG_ERR
+0264  23            6T          INX H
+0265  7D            4T          MOV A, L
+0266  32 E5 FF     13T          STA ADDRL
+0269  7C            4T          MOV A, H
+026A  32 E4 FF     13T          STA ADDRH
+026D  CD 0C 02     17T          CALL ENTER_PROG
+0270  C3 38 01     10T          JMP MAIN_LOOP
+0273  3E 79         7T          MVI A, 79h          ; 'E'
+0275  32 E8 FF     13T          STA DIG0
+0278  3E 50         7T          MVI A, 50h          ; 'r'
+027A  32 E9 FF     13T          STA DIG1
+027D  32 EA FF     13T          STA DIG2
+0280  AF            4T          XRA A
+0281  32 EB FF     13T          STA DIG3
+0284  CD A1 0A     17T          CALL BEEP_ERR
+0287  C3 38 01     10T          JMP MAIN_LOOP
+028A  3E 03         7T          MVI A, ST_VIEW
+028C  32 E2 FF     13T          STA STATE
+028F  CD CA 09     17T          CALL LOAD_CUR_BYTE
+0292  CD 93 09     17T          CALL SHOW_BYTE_DIGS
+0295  C3 38 01     10T          JMP MAIN_LOOP
+0298  78            4T          MOV A, B
+0299  FE 10         7T          CPI K_ENT
+029B  C2 38 01     10T          JNZ MAIN_LOOP
+029E  3A E5 FF     13T          LDA ADDRL
+02A1  6F            4T          MOV L, A
+02A2  3A E4 FF     13T          LDA ADDRH
+02A5  67            4T          MOV H, A
+02A6  23            6T          INX H
+02A7  7D            4T          MOV A, L
+02A8  32 E5 FF     13T          STA ADDRL
+02AB  7C            4T          MOV A, H
+02AC  32 E4 FF     13T          STA ADDRH
+02AF  CD CA 09     17T          CALL LOAD_CUR_BYTE
+02B2  CD 93 09     17T          CALL SHOW_BYTE_DIGS
+02B5  C3 38 01     10T          JMP MAIN_LOOP
+02B8  78            4T          MOV A, B
+02B9  FE 10         7T          CPI K_ENT
+02BB  C2 38 01     10T          JNZ MAIN_LOOP
+02BE  3A E3 FF     13T          LDA PREVST
+02C1  FE 02         7T          CPI ST_PROG
+02C3  CA 06 02     10T          JZ GO_PROG
+02C6  FE 03         7T          CPI ST_VIEW
+02C8  CA 8A 02     10T          JZ GO_VIEW
+02CB  CD 8F 01     17T          CALL ENTER_MENU
+02CE  C3 38 01     10T          JMP MAIN_LOOP
+02D1  F3            4T          DI
+02D2  3E DF         7T          MVI A, SIM_DIS      ; Маскируем RST6.5 на время работы программы пользователя
+02D4  30            4T          SIM
+02D5  3E 0F         7T          MVI A, 0Fh
+02D7  D3 02        10T          OUT DIGP            ; Гасим индикатор и колонки
+02D9  AF            4T          XRA A
+02DA  D3 04        10T          OUT KBP             ; Выключаем зуммер
+02DC  3A E5 FF     13T          LDA ADDRL
+02DF  6F            4T          MOV L, A
+02E0  3A E4 FF     13T          LDA ADDRH
+02E3  67            4T          MOV H, A
+02E4  11 E9 02     10T          LXI D, RET_FROM_USER
+02E7  D5           11T          PUSH D
+02E8  E9            6T          PCHL
+02E9  F3            4T          DI
+02EA  31 E0 FF     10T          LXI SP, SP0
+02ED  3E DF         7T          MVI A, SIM_DIS
+02EF  30            4T          SIM
+02F0  CD 9C 0A     17T          CALL BEEP_OK
+02F3  CD 8F 01     17T          CALL ENTER_MENU
+02F6  21 9C 00     10T          LXI H, TXOK
+02F9  CD 2F 08     17T          CALL TX_STR
+02FC  3E DC         7T          MVI A, SIM_TIM      ; v4.04t: снова разрешаем RST 6.5 + таймер RST 7.5
+02FE  30            4T          SIM
+02FF  FB            4T          EI
+0300  C3 38 01     10T          JMP MAIN_LOOP
+0303  F5           11T          PUSH PSW
+0304  C5           11T          PUSH B
+0305  D5           11T          PUSH D
+0306  E5           11T          PUSH H
+0307  3E 0F         7T          MVI A, 0Fh
+0309  D3 02        10T          OUT DIGP            ; Гасим индикатор на время приёма по UART
+030B  CD DB 07     17T          CALL RX_FIRST_BYTE
+030E  FE 3A         7T          CPI ':'             ; Начало Intel HEX?
+0310  CA 6F 03     10T          JZ ISR_AUTO_HEX
+0313  FE 0D         7T          CPI 0Dh             ; Пустой Enter?
+0315  CA 61 03     10T          JZ ISR_PROMPT_ONLY
+0318  FE 0A         7T          CPI 0Ah
+031A  CA 88 03     10T          JZ ISR_DONE
+031D  21 00 FF     10T          LXI H, HEXBUF
+0320  77            7T          MOV M, A
+0321  23            6T          INX H
+0322  CD 00 08     17T          CALL RX_BYTE
+0325  FE 0D         7T          CPI 0Dh             ; Enter (CR) завершает ввод команды
+0327  CA 4D 03     10T          JZ ISR_CMD_END
+032A  FE 0A         7T          CPI 0Ah             ; Игнорируем LF
+032C  CA 22 03     10T          JZ ISR_CMD_LOOP
+032F  FE 08         7T          CPI 08h             ; Backspace (BS)
+0331  CA 44 03     10T          JZ ISR_BS
+0334  FE 7F         7T          CPI 7Fh             ; Delete (DEL)
+0336  CA 44 03     10T          JZ ISR_BS
+0339  77            7T          MOV M, A
+033A  23            6T          INX H
+033B  7D            4T          MOV A, L
+033C  FE 7E         7T          CPI 7Eh
+033E  C2 22 03     10T          JNZ ISR_CMD_LOOP
+0341  C3 4D 03     10T          JMP ISR_CMD_END
+0344  7D            4T          MOV A, L
+0345  B7            4T          ORA A
+0346  CA 22 03     10T          JZ ISR_CMD_LOOP
+0349  2B            6T          DCX H               ; Стирание в буфере; эхо строки будет при CR
+034A  C3 22 03     10T          JMP ISR_CMD_LOOP
+034D  36 00         7T          MVI M, 00h
+034F  21 00 FF     10T          LXI H, HEXBUF
+0352  CD 2F 08     17T          CALL TX_STR
+0355  21 AD 00     10T          LXI H, TXCRLF
+0358  CD 2F 08     17T          CALL TX_STR
+035B  CD 90 03     17T          CALL PARSE_TERM_CMD
+035E  C3 75 03     10T          JMP ISR_CHECK_GO
+0361  21 AD 00     10T          LXI H, TXCRLF
+0364  CD 2F 08     17T          CALL TX_STR
+0367  3E 3E         7T          MVI A, '>'
+0369  CD 39 08     17T          CALL TX_BYTE
+036C  C3 88 03     10T          JMP ISR_DONE
+036F  CD 3A 06     17T          CALL HEX_STREAM_BODY
+0372  C3 88 03     10T          JMP ISR_DONE
+0375  3A FB FF     13T          LDA GOFLAG
+0378  B7            4T          ORA A
+0379  CA 88 03     10T          JZ ISR_DONE
+037C  AF            4T          XRA A
+037D  32 FB FF     13T          STA GOFLAG
+0380  E1           10T          POP H
+0381  D1           10T          POP D
+0382  C1           10T          POP B
+0383  F1           10T          POP PSW
+0384  E1           10T          POP H               ; Убираем адрес возврата из прерывания
+0385  C3 D1 02     10T          JMP GO_EXEC
+0388  3E DC         7T          MVI A, SIM_TIM      ; v4.04t: разрешаем RST 6.5 и RST 7.5 (таймер)
+038A  E1           10T          POP H
+038B  D1           10T          POP D
+038C  C1           10T          POP B
+038D  F1           10T          POP PSW
+038E  FB            4T          EI
+038F  C9           10T          RET
+0390  21 00 FF     10T          LXI H, HEXBUF
+0393  CD 87 05     17T          CALL SKIP_SPACES
+0396  7E            7T          MOV A, M
+0397  B7            4T          ORA A
+0398  C8           10T          RZ
+0399  CD 8F 05     17T          CALL TO_UPPER
+039C  23            6T          INX H               ; HL указывает на аргументы после буквы команды
+039D  FE 44         7T          CPI 'D'
+039F  CA CE 03     10T          JZ CMD_DUMP
+03A2  FE 45         7T          CPI 'E'
+03A4  CA 0F 05     10T          JZ CMD_EDIT
+03A7  FE 47         7T          CPI 'G'
+03A9  CA 57 05     10T          JZ CMD_GO
+03AC  FE 46         7T          CPI 'F'
+03AE  CA 73 05     10T          JZ CMD_RAMTEST
+03B1  FE 48         7T          CPI 'H'
+03B3  CA C2 03     10T          JZ CMD_HELP
+03B6  FE 3F         7T          CPI '?'
+03B8  CA C2 03     10T          JZ CMD_HELP
+03BB  21 A4 00     10T          LXI H, TXERR
+03BE  CD 2F 08     17T          CALL TX_STR
+03C1  C9           10T          RET
+03C2  21 B0 00     10T          LXI H, TXHELP
+03C5  CD 2F 08     17T          CALL TX_STR
+03C8  3E 3E         7T          MVI A, '>'
+03CA  CD 39 08     17T          CALL TX_BYTE
+03CD  C9           10T          RET
+03CE  CD 87 05     17T          CALL SKIP_SPACES
+03D1  7E            7T          MOV A, M
+03D2  B7            4T          ORA A
+03D3  CA 02 04     10T          JZ CMD_DUMP_DEF     ; Без аргументов -> 16 байт с текущего ADDR
+03D6  CD 98 05     17T          CALL PARSE_HEX16    ; DE = начальный адрес
+03D9  DA 08 05     10T          JC CMD_DUMP_ERR
+03DC  7B            4T          MOV A, E
+03DD  32 E5 FF     13T          STA ADDRL
+03E0  7A            4T          MOV A, D
+03E1  32 E4 FF     13T          STA ADDRH
+03E4  CD 87 05     17T          CALL SKIP_SPACES
+03E7  7E            7T          MOV A, M
+03E8  B7            4T          ORA A
+03E9  CA 02 04     10T          JZ CMD_DUMP_DEF     ; Указан только адрес -> длина 16 байт (0010h)
+03EC  CD 98 05     17T          CALL PARSE_HEX16    ; DE = длина дампа
+03EF  DA 08 05     10T          JC CMD_DUMP_ERR
+03F2  7A            4T          MOV A, D
+03F3  B3            4T          ORA E
+03F4  CA 08 05     10T          JZ CMD_DUMP_ERR     ; Нулевая длина недопустима
+03F7  7B            4T          MOV A, E
+03F8  32 F6 FF     13T          STA DMPLENL
+03FB  7A            4T          MOV A, D
+03FC  32 F5 FF     13T          STA DMPLENH
+03FF  C3 0B 04     10T          JMP CMD_DUMP_START
+0402  3E 10         7T          MVI A, 10h
+0404  32 F6 FF     13T          STA DMPLENL
+0407  AF            4T          XRA A
+0408  32 F5 FF     13T          STA DMPLENH
+040B  3A E5 FF     13T          LDA ADDRL
+040E  6F            4T          MOV L, A
+040F  3A E4 FF     13T          LDA ADDRH
+0412  67            4T          MOV H, A            ; HL = текущий адрес дампа
+0413  3A F5 FF     13T          LDA DMPLENH
+0416  47            4T          MOV B, A
+0417  3A F6 FF     13T          LDA DMPLENL
+041A  B0            4T          ORA B
+041B  CA FA 04     10T          JZ DMP_ALL_DONE
+041E  7D            4T          MOV A, L
+041F  32 F9 FF     13T          STA DMPSTRL
+0422  7C            4T          MOV A, H
+0423  32 F8 FF     13T          STA DMPSTRH
+0426  3A F5 FF     13T          LDA DMPLENH
+0429  B7            4T          ORA A
+042A  C2 3B 04     10T          JNZ DMP_ROW_16
+042D  3A F6 FF     13T          LDA DMPLENL
+0430  FE 10         7T          CPI 10h
+0432  D2 3B 04     10T          JNC DMP_ROW_16
+0435  32 F7 FF     13T          STA DMPROW
+0438  C3 40 04     10T          JMP DMP_PRINT_ADDR
+043B  3E 10         7T          MVI A, 10h
+043D  32 F7 FF     13T          STA DMPROW
+0440  7C            4T          MOV A, H
+0441  CD F5 05     17T          CALL TX_HEX8
+0444  7D            4T          MOV A, L
+0445  CD F5 05     17T          CALL TX_HEX8
+0448  3E 3A         7T          MVI A, ':'
+044A  CD 39 08     17T          CALL TX_BYTE
+044D  3E 20         7T          MVI A, ' '
+044F  CD 39 08     17T          CALL TX_BYTE
+0452  3A F7 FF     13T          LDA DMPROW
+0455  32 FA FF     13T          STA DMPCNT
+0458  7E            7T          MOV A, M
+0459  23            6T          INX H
+045A  E5           11T          PUSH H              ; Сохраняем текущий указатель HL в ОЗУ
+045B  CD F5 05     17T          CALL TX_HEX8
+045E  3E 20         7T          MVI A, ' '
+0460  CD 39 08     17T          CALL TX_BYTE
+0463  E1           10T          POP H               ; Восстанавливаем HL
+0464  3A FA FF     13T          LDA DMPCNT
+0467  3D            4T          DCR A
+0468  32 FA FF     13T          STA DMPCNT
+046B  C2 58 04     10T          JNZ DMP_HEX_LOOP
+046E  7D            4T          MOV A, L
+046F  32 E5 FF     13T          STA ADDRL
+0472  7C            4T          MOV A, H
+0473  32 E4 FF     13T          STA ADDRH
+0476  3A F7 FF     13T          LDA DMPROW
+0479  47            4T          MOV B, A
+047A  3E 10         7T          MVI A, 10h
+047C  90            4T          SUB B
+047D  CA 9C 04     10T          JZ DMP_ASCII_SEP
+0480  32 FA FF     13T          STA DMPCNT
+0483  3E 20         7T          MVI A, ' '
+0485  CD 39 08     17T          CALL TX_BYTE
+0488  3E 20         7T          MVI A, ' '
+048A  CD 39 08     17T          CALL TX_BYTE
+048D  3E 20         7T          MVI A, ' '
+048F  CD 39 08     17T          CALL TX_BYTE
+0492  3A FA FF     13T          LDA DMPCNT
+0495  3D            4T          DCR A
+0496  32 FA FF     13T          STA DMPCNT
+0499  C2 83 04     10T          JNZ DMP_PAD_LOOP
+049C  3E 7C         7T          MVI A, '|'
+049E  CD 39 08     17T          CALL TX_BYTE
+04A1  3E 20         7T          MVI A, ' '
+04A3  CD 39 08     17T          CALL TX_BYTE
+04A6  3A F9 FF     13T          LDA DMPSTRL
+04A9  6F            4T          MOV L, A
+04AA  3A F8 FF     13T          LDA DMPSTRH
+04AD  67            4T          MOV H, A
+04AE  3A F7 FF     13T          LDA DMPROW
+04B1  32 FA FF     13T          STA DMPCNT
+04B4  7E            7T          MOV A, M
+04B5  23            6T          INX H
+04B6  E5           11T          PUSH H
+04B7  FE 20         7T          CPI 20h
+04B9  DA C4 04     10T          JC DMP_ASC_DOT
+04BC  FE 7F         7T          CPI 7Fh
+04BE  D2 C4 04     10T          JNC DMP_ASC_DOT
+04C1  C3 C6 04     10T          JMP DMP_ASC_OUT
+04C4  3E 2E         7T          MVI A, '.'
+04C6  CD 39 08     17T          CALL TX_BYTE
+04C9  E1           10T          POP H
+04CA  3A FA FF     13T          LDA DMPCNT
+04CD  3D            4T          DCR A
+04CE  32 FA FF     13T          STA DMPCNT
+04D1  C2 B4 04     10T          JNZ DMP_ASC_LOOP
+04D4  21 AD 00     10T          LXI H, TXCRLF
+04D7  CD 2F 08     17T          CALL TX_STR
+04DA  3A F7 FF     13T          LDA DMPROW
+04DD  47            4T          MOV B, A
+04DE  3A F6 FF     13T          LDA DMPLENL
+04E1  90            4T          SUB B
+04E2  32 F6 FF     13T          STA DMPLENL
+04E5  D2 EF 04     10T          JNC DMP_NO_BORROW
+04E8  3A F5 FF     13T          LDA DMPLENH
+04EB  3D            4T          DCR A
+04EC  32 F5 FF     13T          STA DMPLENH
+04EF  3A E5 FF     13T          LDA ADDRL
+04F2  6F            4T          MOV L, A
+04F3  3A E4 FF     13T          LDA ADDRH
+04F6  67            4T          MOV H, A
+04F7  C3 13 04     10T          JMP DMP_LINE_LOOP
+04FA  CD 5E 09     17T          CALL SHOW_ADDR_DIGS
+04FD  3E 04         7T          MVI A, ST_SHOW
+04FF  32 E2 FF     13T          STA STATE
+0502  3E 3E         7T          MVI A, '>'
+0504  CD 39 08     17T          CALL TX_BYTE
+0507  C9           10T          RET
+0508  21 A4 00     10T          LXI H, TXERR
+050B  CD 2F 08     17T          CALL TX_STR
+050E  C9           10T          RET
+050F  CD 87 05     17T          CALL SKIP_SPACES
+0512  CD 98 05     17T          CALL PARSE_HEX16    ; DE = начальный адрес записи
+0515  DA 50 05     10T          JC CMD_EDIT_ERR
+0518  7B            4T          MOV A, E
+0519  32 E5 FF     13T          STA ADDRL
+051C  7A            4T          MOV A, D
+051D  32 E4 FF     13T          STA ADDRH
+0520  0E 00         7T          MVI C, 00h          ; Счётчик записанных байт
+0522  CD 87 05     17T          CALL SKIP_SPACES
+0525  7E            7T          MOV A, M
+0526  B7            4T          ORA A
+0527  CA 3C 05     10T          JZ CMD_EDIT_DONE
+052A  CD C1 05     17T          CALL PARSE_HEX8     ; B = очередной байт
+052D  DA 50 05     10T          JC CMD_EDIT_ERR
+0530  78            4T          MOV A, B
+0531  12            7T          STAX D
+0532  1A            7T          LDAX D
+0533  B8            4T          CMP B
+0534  C2 50 05     10T          JNZ CMD_EDIT_ERR    ; Ошибка записи (ПЗУ или неисправное ОЗУ)
+0537  13            6T          INX D
+0538  0C            4T          INR C
+0539  C3 22 05     10T          JMP CMD_EDIT_LOOP
+053C  79            4T          MOV A, C
+053D  B7            4T          ORA A
+053E  CA 50 05     10T          JZ CMD_EDIT_ERR     ; Не указано ни одного байта
+0541  CD 5E 09     17T          CALL SHOW_ADDR_DIGS
+0544  3E 04         7T          MVI A, ST_SHOW
+0546  32 E2 FF     13T          STA STATE
+0549  21 9C 00     10T          LXI H, TXOK
+054C  CD 2F 08     17T          CALL TX_STR
+054F  C9           10T          RET
+0550  21 A4 00     10T          LXI H, TXERR
+0553  CD 2F 08     17T          CALL TX_STR
+0556  C9           10T          RET
+0557  CD 87 05     17T          CALL SKIP_SPACES
+055A  7E            7T          MOV A, M
+055B  B7            4T          ORA A
+055C  CA 6D 05     10T          JZ CMD_GO_SET
+055F  CD 98 05     17T          CALL PARSE_HEX16
+0562  DA 50 05     10T          JC CMD_EDIT_ERR
+0565  7B            4T          MOV A, E
+0566  32 E5 FF     13T          STA ADDRL
+0569  7A            4T          MOV A, D
+056A  32 E4 FF     13T          STA ADDRH
+056D  3E 01         7T          MVI A, 01h
+056F  32 FB FF     13T          STA GOFLAG
+0572  C9           10T          RET
+0573  CD 5B 08     17T          CALL RUN_RAMTEST_CORE
+0576  C2 80 05     10T          JNZ CMD_RT_FAIL
+0579  21 9C 00     10T          LXI H, TXOK
+057C  CD 2F 08     17T          CALL TX_STR
+057F  C9           10T          RET
+0580  21 A4 00     10T          LXI H, TXERR
+0583  CD 2F 08     17T          CALL TX_STR
+0586  C9           10T          RET
+0587  7E            7T          MOV A, M
+0588  FE 20         7T          CPI ' '
+058A  C0           10T          RNZ
+058B  23            6T          INX H
+058C  C3 87 05     10T          JMP SKIP_SPACES
+058F  FE 61         7T          CPI 'a'
+0591  D8           10T          RC
+0592  FE 7B         7T          CPI 'z'+1
+0594  D0           10T          RNC
+0595  D6 20         7T          SUI 20h
+0597  C9           10T          RET
+0598  11 00 00     10T          LXI D, 0000h
+059B  0E 00         7T          MVI C, 00h
+059D  7E            7T          MOV A, M
+059E  CD D8 05     17T          CALL CHECK_HEX_CHAR
+05A1  DA B3 05     10T          JC PH16_END
+05A4  23            6T          INX H
+05A5  0C            4T          INR C
+05A6  47            4T          MOV B, A
+05A7  EB            4T          XCHG
+05A8  29           10T          DAD H
+05A9  29           10T          DAD H
+05AA  29           10T          DAD H
+05AB  29           10T          DAD H
+05AC  7D            4T          MOV A, L
+05AD  B0            4T          ORA B
+05AE  6F            4T          MOV L, A
+05AF  EB            4T          XCHG
+05B0  C3 9D 05     10T          JMP PH16_LP
+05B3  79            4T          MOV A, C
+05B4  B7            4T          ORA A
+05B5  CA BF 05     10T          JZ PH16_ERR
+05B8  FE 05         7T          CPI 05h
+05BA  D2 BF 05     10T          JNC PH16_ERR
+05BD  B7            4T          ORA A               ; CY = 0
+05BE  C9           10T          RET
+05BF  37            4T          STC
+05C0  C9           10T          RET
+05C1  7E            7T          MOV A, M
+05C2  CD D8 05     17T          CALL CHECK_HEX_CHAR
+05C5  D8           10T          RC
+05C6  23            6T          INX H
+05C7  07            4T          RLC
+05C8  07            4T          RLC
+05C9  07            4T          RLC
+05CA  07            4T          RLC
+05CB  E6 F0         7T          ANI 0F0h
+05CD  47            4T          MOV B, A
+05CE  7E            7T          MOV A, M
+05CF  CD D8 05     17T          CALL CHECK_HEX_CHAR
+05D2  D8           10T          RC
+05D3  23            6T          INX H
+05D4  B0            4T          ORA B
+05D5  47            4T          MOV B, A
+05D6  B7            4T          ORA A               ; CY = 0
+05D7  C9           10T          RET
+05D8  CD 8F 05     17T          CALL TO_UPPER
+05DB  FE 30         7T          CPI '0'
+05DD  D8           10T          RC
+05DE  FE 3A         7T          CPI '9'+1
+05E0  DA EF 05     10T          JC CHC_DIG
+05E3  FE 41         7T          CPI 'A'
+05E5  D8           10T          RC
+05E6  FE 47         7T          CPI 'F'+1
+05E8  D2 F3 05     10T          JNC CHC_BAD
+05EB  D6 37         7T          SUI 'A'-10
+05ED  B7            4T          ORA A
+05EE  C9           10T          RET
+05EF  D6 30         7T          SUI '0'
+05F1  B7            4T          ORA A
+05F2  C9           10T          RET
+05F3  37            4T          STC
+05F4  C9           10T          RET
+05F5  F5           11T          PUSH PSW
+05F6  0F            4T          RRC
+05F7  0F            4T          RRC
+05F8  0F            4T          RRC
+05F9  0F            4T          RRC
+05FA  E6 0F         7T          ANI 0Fh
+05FC  CD 0C 06     17T          CALL NIB_TO_ASCII
+05FF  CD 39 08     17T          CALL TX_BYTE
+0602  F1           10T          POP PSW
+0603  E6 0F         7T          ANI 0Fh
+0605  CD 0C 06     17T          CALL NIB_TO_ASCII
+0608  CD 39 08     17T          CALL TX_BYTE
+060B  C9           10T          RET
+060C  FE 0A         7T          CPI 10
+060E  DA 14 06     10T          JC NTA_DIG
+0611  C6 37         7T          ADI 'A'-10
+0613  C9           10T          RET
+0614  C6 30         7T          ADI '0'
+0616  C9           10T          RET
+0617  F3            4T          DI
+0618  3E DF         7T          MVI A, SIM_DIS      ; На время ручной загрузки маскируем RST 6.5
+061A  30            4T          SIM
+061B  3E 0F         7T          MVI A, 0Fh
+061D  D3 02        10T          OUT DIGP            ; Гасим индикатор на время приёма HEX
+061F  AF            4T          XRA A
+0620  32 F0 FF     13T          STA HEX1ST          ; Сбрасываем флаг захвата стартового адреса
+0623  3E 3E         7T          MVI A, '>'          ; Сигнал готовности в терминал ПК
+0625  CD 39 08     17T          CALL TX_BYTE
+0628  CD 32 06     17T          CALL HEX_WAIT_COLON ; Ждём ':' -> HEX_STREAM_BODY (RET по концу/ошибке потока)
+062B  3E DD         7T          MVI A, SIM_EN       ; После загрузки снова разрешаем RST 6.5
+062D  30            4T          SIM
+062E  FB            4T          EI
+062F  C3 38 01     10T          JMP MAIN_LOOP
+0632  CD 00 08     17T          CALL RX_BYTE
+0635  FE 3A         7T          CPI ':'
+0637  C2 32 06     10T          JNZ HEX_WAIT_COLON
+063A  3A F0 FF     13T          LDA HEX1ST
+063D  FE 01         7T          CPI 01h
+063F  CA 46 06     10T          JZ HEX_RCV_START
+0642  AF            4T          XRA A
+0643  32 F0 FF     13T          STA HEX1ST
+0646  21 00 FF     10T          LXI H, HEXBUF
+0649  3E FF         7T          MVI A, 0FFh
+064B  32 FC FF     13T          STA HEXNIB
+064E  AF            4T          XRA A
+064F  32 FD FF     13T          STA HEXMODE         ; 0 = приём заголовка записи
+0652  32 FE FF     13T          STA HEXHDR
+0655  32 F1 FF     13T          STA LSUM
+0658  CD 00 08     17T          CALL RX_BYTE
+065B  FE 0D         7T          CPI 0Dh
+065D  CA 73 06     10T          JZ HEX_LINE_END
+0660  FE 0A         7T          CPI 0Ah
+0662  CA 73 06     10T          JZ HEX_LINE_END
+0665  77            7T          MOV M, A
+0666  23            6T          INX H
+0667  CD A7 06     17T          CALL HEX_FEED_CHAR  ; разбор байта на лету, во время приёма строки
+066A  7D            4T          MOV A, L
+066B  FE 7F         7T          CPI 7Fh
+066D  C2 58 06     10T          JNZ HEX_RCV_LINE
+0670  C3 73 06     10T          JMP HEX_LINE_END
+0673  36 00         7T          MVI M, 00h
+0675  3A FD FF     13T          LDA HEXMODE
+0678  FE 02         7T          CPI 02h
+067A  C2 81 07     10T          JNZ HEX_ERR         ; строка оборвана до контрольной суммы
+067D  3A F1 FF     13T          LDA LSUM
+0680  B7            4T          ORA A
+0681  C2 81 07     10T          JNZ HEX_ERR
+0684  3E 2E         7T          MVI A, '.'
+0686  CD 39 08     17T          CALL TX_BYTE
+0689  3A F2 FF     13T          LDA LTY
+068C  FE 01         7T          CPI 01h
+068E  C2 32 06     10T          JNZ HEX_WAIT_COLON
+0691  AF            4T          XRA A
+0692  32 F0 FF     13T          STA HEX1ST          ; Сбрасываем флаг для следующей загрузки
+0695  CD 5E 09     17T          CALL SHOW_ADDR_DIGS
+0698  3E 04         7T          MVI A, ST_SHOW
+069A  32 E2 FF     13T          STA STATE
+069D  21 9C 00     10T          LXI H, TXOK
+06A0  CD 2F 08     17T          CALL TX_STR
+06A3  CD 9C 0A     17T          CALL BEEP_OK
+06A6  C9           10T          RET                 ; RST6.5/EI разрешает вызывающая сторона (ISR_DONE или GO_HEXLOAD)
+06A7  E5           11T          PUSH H
+06A8  CD D1 07     17T          CALL ASCII_TO_NIB
+06AB  4F            4T          MOV C, A
+06AC  3A FD FF     13T          LDA HEXMODE
+06AF  FE 02         7T          CPI 02h
+06B1  CA D2 06     10T          JZ HFC_DONE         ; хвост после контрольной суммы игнорируем
+06B4  3A FC FF     13T          LDA HEXNIB
+06B7  FE FF         7T          CPI 0FFh
+06B9  C2 C3 06     10T          JNZ HFC_LOW
+06BC  79            4T          MOV A, C
+06BD  32 FC FF     13T          STA HEXNIB
+06C0  C3 D2 06     10T          JMP HFC_DONE
+06C3  07            4T          RLC
+06C4  07            4T          RLC
+06C5  07            4T          RLC
+06C6  07            4T          RLC
+06C7  B1            4T          ORA C
+06C8  47            4T          MOV B, A            ; собранный байт
+06C9  3E FF         7T          MVI A, 0FFh
+06CB  32 FC FF     13T          STA HEXNIB
+06CE  78            4T          MOV A, B
+06CF  CD D4 06     17T          CALL HEX_PUT_BYTE
+06D2  E1           10T          POP H
+06D3  C9           10T          RET
+06D4  47            4T          MOV B, A
+06D5  3A FD FF     13T          LDA HEXMODE
+06D8  FE 01         7T          CPI 01h
+06DA  CA 4A 07     10T          JZ HPB_MODE1
+06DD  FE 02         7T          CPI 02h
+06DF  C8           10T          RZ
+06E0  3A F1 FF     13T          LDA LSUM
+06E3  80            4T          ADD B
+06E4  32 F1 FF     13T          STA LSUM
+06E7  3A FE FF     13T          LDA HEXHDR
+06EA  FE 00         7T          CPI 00h
+06EC  CA 30 07     10T          JZ HPB_H0
+06EF  FE 01         7T          CPI 01h
+06F1  CA 37 07     10T          JZ HPB_H1
+06F4  FE 02         7T          CPI 02h
+06F6  CA 3E 07     10T          JZ HPB_H2
+06F9  78            4T          MOV A, B
+06FA  32 F2 FF     13T          STA LTY
+06FD  3A F2 FF     13T          LDA LTY
+0700  B7            4T          ORA A
+0701  C2 23 07     10T          JNZ HPB_HDR_DONE
+0704  3A EF FF     13T          LDA LBPC
+0707  B7            4T          ORA A
+0708  CA 23 07     10T          JZ HPB_HDR_DONE
+070B  3A F0 FF     13T          LDA HEX1ST
+070E  B7            4T          ORA A
+070F  C2 23 07     10T          JNZ HPB_HDR_DONE
+0712  3A EE FF     13T          LDA CURL
+0715  32 E5 FF     13T          STA ADDRL
+0718  3A ED FF     13T          LDA CURH
+071B  32 E4 FF     13T          STA ADDRH
+071E  3E 01         7T          MVI A, 01h
+0720  32 F0 FF     13T          STA HEX1ST
+0723  3A EF FF     13T          LDA LBPC
+0726  3C            4T          INR A               ; байты данных + контрольная сумма
+0727  32 FF FF     13T          STA HEXCNT
+072A  3E 01         7T          MVI A, 01h
+072C  32 FD FF     13T          STA HEXMODE
+072F  C9           10T          RET
+0730  78            4T          MOV A, B
+0731  32 EF FF     13T          STA LBPC
+0734  C3 42 07     10T          JMP HPB_HDR_NEXT
+0737  78            4T          MOV A, B
+0738  32 ED FF     13T          STA CURH
+073B  C3 42 07     10T          JMP HPB_HDR_NEXT
+073E  78            4T          MOV A, B
+073F  32 EE FF     13T          STA CURL
+0742  3A FE FF     13T          LDA HEXHDR
+0745  3C            4T          INR A
+0746  32 FE FF     13T          STA HEXHDR
+0749  C9           10T          RET
+074A  3A FF FF     13T          LDA HEXCNT
+074D  FE 01         7T          CPI 01h
+074F  CA 70 07     10T          JZ HPB_CHK          ; последний байт — контрольная сумма
+0752  3D            4T          DCR A
+0753  32 FF FF     13T          STA HEXCNT
+0756  3A EE FF     13T          LDA CURL
+0759  6F            4T          MOV L, A
+075A  3A ED FF     13T          LDA CURH
+075D  67            4T          MOV H, A
+075E  70            7T          MOV M, B
+075F  23            6T          INX H
+0760  7C            4T          MOV A, H
+0761  32 ED FF     13T          STA CURH
+0764  7D            4T          MOV A, L
+0765  32 EE FF     13T          STA CURL
+0768  3A F1 FF     13T          LDA LSUM
+076B  80            4T          ADD B
+076C  32 F1 FF     13T          STA LSUM
+076F  C9           10T          RET
+0770  3A F1 FF     13T          LDA LSUM
+0773  80            4T          ADD B
+0774  32 F1 FF     13T          STA LSUM
+0777  AF            4T          XRA A
+0778  32 FF FF     13T          STA HEXCNT
+077B  3E 02         7T          MVI A, 02h
+077D  32 FD FF     13T          STA HEXMODE
+0780  C9           10T          RET
+0781  AF            4T          XRA A
+0782  32 F0 FF     13T          STA HEX1ST
+0785  3E 0D         7T          MVI A, 0Dh
+0787  CD 39 08     17T          CALL TX_BYTE
+078A  3E 0A         7T          MVI A, 0Ah
+078C  CD 39 08     17T          CALL TX_BYTE
+078F  21 00 FF     10T          LXI H, HEXBUF
+0792  7E            7T          MOV A, M
+0793  B7            4T          ORA A
+0794  CA 9E 07     10T          JZ HERR_END
+0797  CD 39 08     17T          CALL TX_BYTE
+079A  23            6T          INX H
+079B  C3 92 07     10T          JMP HERR_LP
+079E  3E 79         7T          MVI A, 79h          ; "Err " на индикатор
+07A0  32 E8 FF     13T          STA DIG0
+07A3  3E 50         7T          MVI A, 50h
+07A5  32 E9 FF     13T          STA DIG1
+07A8  32 EA FF     13T          STA DIG2
+07AB  AF            4T          XRA A
+07AC  32 EB FF     13T          STA DIG3
+07AF  3E 04         7T          MVI A, ST_SHOW
+07B1  32 E2 FF     13T          STA STATE
+07B4  21 A4 00     10T          LXI H, TXERR
+07B7  CD 2F 08     17T          CALL TX_STR
+07BA  CD A1 0A     17T          CALL BEEP_ERR
+07BD  C9           10T          RET                 ; RST6.5/EI разрешает вызывающая сторона (ISR_DONE или GO_HEXLOAD)
+07BE  7E            7T          MOV A, M
+07BF  23            6T          INX H
+07C0  CD D1 07     17T          CALL ASCII_TO_NIB
+07C3  07            4T          RLC
+07C4  07            4T          RLC
+07C5  07            4T          RLC
+07C6  07            4T          RLC
+07C7  E6 F0         7T          ANI 0F0h
+07C9  47            4T          MOV B, A
+07CA  7E            7T          MOV A, M
+07CB  23            6T          INX H
+07CC  CD D1 07     17T          CALL ASCII_TO_NIB
+07CF  B0            4T          ORA B
+07D0  C9           10T          RET
+07D1  D6 30         7T          SUI '0'
+07D3  FE 0A         7T          CPI 10
+07D5  D8           10T          RC
+07D6  D6 07         7T          SUI 7
+07D8  E6 0F         7T          ANI 0Fh
+07DA  C9           10T          RET
+07DB  16 13         7T          MVI D, RXHB
+07DD  15            4T  RXF_H:  DCR D
+07DE  C2 DD 07     10T          JNZ RXF_H
+07E1  0E 08         7T          MVI C, 8
+07E3  1E 00         7T          MVI E, 00h
+07E5  16 29         7T  RXF_B:  MVI D, RXFB
+07E7  15            4T  RXF_F:  DCR D
+07E8  C2 E7 07     10T          JNZ RXF_F
+07EB  20            4T          RIM
+07EC  E6 80         7T          ANI 80h
+07EE  47            4T          MOV B, A
+07EF  7B            4T          MOV A, E
+07F0  B7            4T          ORA A
+07F1  1F            4T          RAR
+07F2  B0            4T          ORA B
+07F3  5F            4T          MOV E, A
+07F4  0D            4T          DCR C
+07F5  C2 E5 07     10T          JNZ RXF_B
+07F8  16 13         7T          MVI D, RXHB
+07FA  15            4T  RXF_S:  DCR D
+07FB  C2 FA 07     10T          JNZ RXF_S
+07FE  7B            4T          MOV A, E
+07FF  C9           10T          RET
+0800  20            4T          RIM
+0801  B7            4T          ORA A
+0802  FA 00 08     10T          JM RX_BYTE
+0805  16 13         7T          MVI D, RXHB
+0807  15            4T  RX_HLP: DCR D
+0808  C2 07 08     10T          JNZ RX_HLP
+080B  20            4T          RIM
+080C  B7            4T          ORA A
+080D  FA 00 08     10T          JM RX_BYTE
+0810  0E 08         7T          MVI C, 8
+0812  1E 00         7T          MVI E, 00h
+0814  16 29         7T  RX_BLP: MVI D, RXFB
+0816  15            4T  RX_FLP: DCR D
+0817  C2 16 08     10T          JNZ RX_FLP
+081A  20            4T          RIM
+081B  E6 80         7T          ANI 80h
+081D  47            4T          MOV B, A
+081E  7B            4T          MOV A, E
+081F  B7            4T          ORA A
+0820  1F            4T          RAR
+0821  B0            4T          ORA B
+0822  5F            4T          MOV E, A
+0823  0D            4T          DCR C
+0824  C2 14 08     10T          JNZ RX_BLP
+0827  16 13         7T          MVI D, RXHB
+0829  15            4T  RX_SLP: DCR D
+082A  C2 29 08     10T          JNZ RX_SLP
+082D  7B            4T          MOV A, E
+082E  C9           10T          RET
+082F  7E            7T          MOV A, M
+0830  B7            4T          ORA A
+0831  C8           10T          RZ
+0832  CD 39 08     17T          CALL TX_BYTE
+0835  23            6T          INX H
+0836  C3 2F 08     10T          JMP TX_STR
+0839  F5           11T          PUSH PSW            ; Сохраняем A и флаги
+083A  C5           11T          PUSH B
+083B  D5           11T          PUSH D
+083C  E5           11T          PUSH H
+083D  5F            4T          MOV  E, A           ; E = передаваемый байт (восстановится из стека)
+083E  DB 04        10T          IN   KBP            ; D5 = TXRDY (1 = передатчик свободен)
+0840  E6 20         7T          ANI  TXRDY
+0842  CA 3E 08     10T          JZ   TX_WAIT
+0845  7B            4T          MOV  A, E
+0846  D3 08        10T          OUT  TXP            ; Запуск аппаратной передачи 8N1 4800
+0848  E1           10T          POP  H
+0849  D1           10T          POP  D
+084A  C1           10T          POP  B
+084B  F1           10T          POP  PSW
+084C  C9           10T          RET
+084D  F3            4T          DI
+084E  3E DF         7T          MVI A, SIM_DIS
+0850  30            4T          SIM
+0851  CD 5B 08     17T          CALL RUN_RAMTEST_CORE
+0854  3E DD         7T          MVI A, SIM_EN
+0856  30            4T          SIM
+0857  FB            4T          EI
+0858  C3 38 01     10T          JMP MAIN_LOOP
+085B  3E 0F         7T          MVI A, 0Fh
+085D  D3 02        10T          OUT DIGP
+085F  11 68 00     10T          LXI D, RAMPAT
+0862  0E 04         7T          MVI C, 4
+0864  1A            7T          LDAX D
+0865  32 F4 FF     13T          STA TMPL
+0868  13            6T          INX D
+0869  1A            7T          LDAX D
+086A  32 F3 FF     13T          STA TMPH
+086D  13            6T          INX D
+086E  D5           11T          PUSH D
+086F  C5           11T          PUSH B
+0870  21 00 80     10T          LXI H, 8000h
+0873  3A F4 FF     13T          LDA TMPL
+0876  77            7T          MOV M, A
+0877  23            6T          INX H
+0878  3A F3 FF     13T          LDA TMPH
+087B  77            7T          MOV M, A
+087C  23            6T          INX H
+087D  7C            4T          MOV A, H
+087E  FE FF         7T          CPI 0FFh
+0880  C2 73 08     10T          JNZ RT_WR_WORD
+0883  21 00 80     10T          LXI H, 8000h
+0886  3A F4 FF     13T          LDA TMPL
+0889  BE            4T          CMP M
+088A  C2 2F 09     10T          JNZ RT_FAIL_POP
+088D  23            6T          INX H
+088E  3A F3 FF     13T          LDA TMPH
+0891  BE            4T          CMP M
+0892  C2 2E 09     10T          JNZ RT_FAIL_DCX_POP
+0895  23            6T          INX H
+0896  7C            4T          MOV A, H
+0897  FE FF         7T          CPI 0FFh
+0899  C2 86 08     10T          JNZ RT_RD_WORD
+089C  C1           10T          POP B
+089D  D1           10T          POP D
+089E  0D            4T          DCR C
+089F  C2 64 08     10T          JNZ RT_PAT_LOOP
+08A2  21 00 80     10T          LXI H, 8000h
+08A5  75            7T          MOV M, L
+08A6  23            6T          INX H
+08A7  74            7T          MOV M, H
+08A8  23            6T          INX H
+08A9  7C            4T          MOV A, H
+08AA  FE FF         7T          CPI 0FFh
+08AC  C2 A5 08     10T          JNZ RT_WR_ADDR
+08AF  21 00 80     10T          LXI H, 8000h
+08B2  7E            7T          MOV A, M
+08B3  BD            4T          CMP L
+08B4  C2 35 09     10T          JNZ RT_FAIL_NOPOP
+08B7  23            6T          INX H
+08B8  7E            7T          MOV A, M
+08B9  BC            4T          CMP H
+08BA  C2 34 09     10T          JNZ RT_FAIL_DCX_NOPOP
+08BD  23            6T          INX H
+08BE  7C            4T          MOV A, H
+08BF  FE FF         7T          CPI 0FFh
+08C1  C2 B2 08     10T          JNZ RT_RD_ADDR
+08C4  06 01         7T          MVI B, 01h          ; текущий битовый шаблон
+08C6  21 00 80     10T          LXI H, 8000h
+08C9  70            7T          MOV M, B
+08CA  23            6T          INX H
+08CB  7C            4T          MOV A, H
+08CC  FE FF         7T          CPI 0FFh
+08CE  C2 C9 08     10T          JNZ RT_WB_WR
+08D1  21 00 80     10T          LXI H, 8000h
+08D4  7E            7T          MOV A, M
+08D5  B8            4T          CMP B
+08D6  C2 36 09     10T          JNZ RT_FAIL_COMMON  ; сбой: HL = адрес байта (стек не занят)
+08D9  23            6T          INX H
+08DA  7C            4T          MOV A, H
+08DB  FE FF         7T          CPI 0FFh
+08DD  C2 D4 08     10T          JNZ RT_WB_RD
+08E0  78            4T          MOV A, B
+08E1  07            4T          RLC                 ; 01h -> 02h -> ... -> 80h -> 01h
+08E2  47            4T          MOV B, A
+08E3  FE 01         7T          CPI 01h
+08E5  C2 C6 08     10T          JNZ RT_WB_PAT
+08E8  01 00 00     10T          LXI B, 0000h        ; BC = счётчик слов
+08EB  21 00 80     10T          LXI H, 8000h
+08EE  71            7T          MOV M, C
+08EF  23            6T          INX H
+08F0  70            7T          MOV M, B
+08F1  23            6T          INX H
+08F2  03            6T          INX B
+08F3  7C            4T          MOV A, H
+08F4  FE FF         7T          CPI 0FFh
+08F6  C2 EE 08     10T          JNZ RT_WC_WR
+08F9  01 00 00     10T          LXI B, 0000h
+08FC  21 00 80     10T          LXI H, 8000h
+08FF  7E            7T          MOV A, M
+0900  B9            4T          CMP C               ; младший байт счётчика
+0901  C2 36 09     10T          JNZ RT_WC_FAIL
+0904  23            6T          INX H
+0905  7E            7T          MOV A, M
+0906  B8            4T          CMP B               ; старший байт счётчика
+0907  C2 35 09     10T          JNZ RT_WC_FAIL1
+090A  23            6T          INX H
+090B  03            6T          INX B
+090C  7C            4T          MOV A, H
+090D  FE FF         7T          CPI 0FFh
+090F  C2 FF 08     10T          JNZ RT_WC_RD
+0912  3E 73         7T          MVI A, 73h          ; 'P'
+0914  32 E8 FF     13T          STA DIG0
+0917  3E 77         7T          MVI A, 77h          ; 'A'
+0919  32 E9 FF     13T          STA DIG1
+091C  3E 6D         7T          MVI A, 6Dh          ; 'S'
+091E  32 EA FF     13T          STA DIG2
+0921  32 EB FF     13T          STA DIG3
+0924  3E 04         7T          MVI A, ST_SHOW
+0926  32 E2 FF     13T          STA STATE
+0929  CD 9C 0A     17T          CALL BEEP_OK
+092C  AF            4T          XRA A               ; Z = 1 (успех)
+092D  C9           10T          RET
+092E  2B            6T          DCX H
+092F  C1           10T          POP B
+0930  D1           10T          POP D
+0931  C3 36 09     10T          JMP RT_FAIL_COMMON
+0934  2B            6T          DCX H
+0935  2B            6T          DCX H               ; сбой старшего байта слова: адрес младшего
+0936  7D            4T          MOV A, L
+0937  32 E5 FF     13T          STA ADDRL
+093A  7C            4T          MOV A, H
+093B  32 E4 FF     13T          STA ADDRH
+093E  3E 71         7T          MVI A, 71h          ; 'F'
+0940  32 E8 FF     13T          STA DIG0
+0943  3E 77         7T          MVI A, 77h          ; 'A'
+0945  32 E9 FF     13T          STA DIG1
+0948  3E 06         7T          MVI A, 06h          ; 'I'
+094A  32 EA FF     13T          STA DIG2
+094D  3E 38         7T          MVI A, 38h          ; 'L'
+094F  32 EB FF     13T          STA DIG3
+0952  3E 04         7T          MVI A, ST_SHOW
+0954  32 E2 FF     13T          STA STATE
+0957  CD A1 0A     17T          CALL BEEP_ERR
+095A  3E 01         7T          MVI A, 01h
+095C  B7            4T          ORA A               ; Z = 0 (ошибка)
+095D  C9           10T          RET
+095E  3A E4 FF     13T          LDA ADDRH
+0961  0F            4T          RRC
+0962  0F            4T          RRC
+0963  0F            4T          RRC
+0964  0F            4T          RRC
+0965  E6 0F         7T          ANI 0Fh
+0967  CD D7 09     17T          CALL NIB_TO_GLYPH
+096A  32 E8 FF     13T          STA DIG0
+096D  3A E4 FF     13T          LDA ADDRH
+0970  E6 0F         7T          ANI 0Fh
+0972  CD D7 09     17T          CALL NIB_TO_GLYPH
+0975  32 E9 FF     13T          STA DIG1
+0978  3A E5 FF     13T          LDA ADDRL
+097B  0F            4T          RRC
+097C  0F            4T          RRC
+097D  0F            4T          RRC
+097E  0F            4T          RRC
+097F  E6 0F         7T          ANI 0Fh
+0981  CD D7 09     17T          CALL NIB_TO_GLYPH
+0984  32 EA FF     13T          STA DIG2
+0987  3A E5 FF     13T          LDA ADDRL
+098A  E6 0F         7T          ANI 0Fh
+098C  CD D7 09     17T          CALL NIB_TO_GLYPH
+098F  32 EB FF     13T          STA DIG3
+0992  C9           10T          RET
+0993  3A E5 FF     13T          LDA ADDRL
+0996  0F            4T          RRC
+0997  0F            4T          RRC
+0998  0F            4T          RRC
+0999  0F            4T          RRC
+099A  E6 0F         7T          ANI 0Fh
+099C  CD D7 09     17T          CALL NIB_TO_GLYPH
+099F  32 E8 FF     13T          STA DIG0
+09A2  3A E5 FF     13T          LDA ADDRL
+09A5  E6 0F         7T          ANI 0Fh
+09A7  CD D7 09     17T          CALL NIB_TO_GLYPH
+09AA  F6 80         7T          ORI 80h
+09AC  32 E9 FF     13T          STA DIG1
+09AF  3A E7 FF     13T          LDA BYTEBUF
+09B2  0F            4T          RRC
+09B3  0F            4T          RRC
+09B4  0F            4T          RRC
+09B5  0F            4T          RRC
+09B6  E6 0F         7T          ANI 0Fh
+09B8  CD D7 09     17T          CALL NIB_TO_GLYPH
+09BB  32 EA FF     13T          STA DIG2
+09BE  3A E7 FF     13T          LDA BYTEBUF
+09C1  E6 0F         7T          ANI 0Fh
+09C3  CD D7 09     17T          CALL NIB_TO_GLYPH
+09C6  32 EB FF     13T          STA DIG3
+09C9  C9           10T          RET
+09CA  3A E5 FF     13T          LDA ADDRL
+09CD  6F            4T          MOV L, A
+09CE  3A E4 FF     13T          LDA ADDRH
+09D1  67            4T          MOV H, A
+09D2  7E            7T          MOV A, M
+09D3  32 E7 FF     13T          STA BYTEBUF
+09D6  C9           10T          RET
+09D7  21 44 00     10T          LXI H, GTBL
+09DA  85            4T          ADD L
+09DB  6F            4T          MOV L, A
+09DC  D2 E0 09     10T          JNC NTG_NC
+09DF  24            4T          INR H
+09E0  7E            7T  NTG_NC: MOV A, M
+09E1  C9           10T          RET
+09E2  3E 0F         7T          MVI A, 0Fh
+09E4  D3 02        10T          OUT DIGP
+09E6  3A E8 FF     13T          LDA DIG0
+09E9  2F            4T          CMA
+09EA  D3 01        10T          OUT SEGP
+09EC  3E 07         7T          MVI A, 07h          ; Крайний левый разряд (dig[3]=0)
+09EE  D3 02        10T          OUT DIGP
+09F0  CD 2B 0A     17T          CALL DLY_1MS
+09F3  3E 0F         7T          MVI A, 0Fh
+09F5  D3 02        10T          OUT DIGP
+09F7  3A E9 FF     13T          LDA DIG1
+09FA  2F            4T          CMA
+09FB  D3 01        10T          OUT SEGP
+09FD  3E 0B         7T          MVI A, 0Bh          ; 2-й разряд слева (dig[2]=0)
+09FF  D3 02        10T          OUT DIGP
+0A01  CD 2B 0A     17T          CALL DLY_1MS
+0A04  3E 0F         7T          MVI A, 0Fh
+0A06  D3 02        10T          OUT DIGP
+0A08  3A EA FF     13T          LDA DIG2
+0A0B  2F            4T          CMA
+0A0C  D3 01        10T          OUT SEGP
+0A0E  3E 0D         7T          MVI A, 0Dh          ; 3-й разряд слева (dig[1]=0)
+0A10  D3 02        10T          OUT DIGP
+0A12  CD 2B 0A     17T          CALL DLY_1MS
+0A15  3E 0F         7T          MVI A, 0Fh
+0A17  D3 02        10T          OUT DIGP
+0A19  3A EB FF     13T          LDA DIG3
+0A1C  2F            4T          CMA
+0A1D  D3 01        10T          OUT SEGP
+0A1F  3E 0E         7T          MVI A, 0Eh          ; Крайний правый разряд (dig[0]=0)
+0A21  D3 02        10T          OUT DIGP
+0A23  CD 2B 0A     17T          CALL DLY_1MS
+0A26  3E 0F         7T          MVI A, 0Fh
+0A28  D3 02        10T          OUT DIGP
+0A2A  C9           10T          RET
+0A2B  3E 80         7T          MVI A, 80h
+0A2D  3D            4T  D1M_L:  DCR A
+0A2E  C2 2D 0A     10T          JNZ D1M_L
+0A31  C9           10T          RET
+0A32  3E FF         7T          MVI A, 0FFh
+0A34  D3 01        10T          OUT SEGP
+0A36  06 0E         7T          MVI B, 0Eh          ; 1110b -> dig[0]=0 -> col0='1'
+0A38  0E 00         7T          MVI C, 00h
+0A3A  78            4T  SK_COL: MOV A, B
+0A3B  D3 02        10T          OUT DIGP
+0A3D  00            4T          NOP
+0A3E  DB 04        10T          IN  KBP
+0A40  E6 1F         7T          ANI 1Fh
+0A42  C2 60 0A     10T          JNZ SK_HIT
+0A45  0C            4T          INR C
+0A46  79            4T          MOV A, C
+0A47  FE 04         7T          CPI 04h
+0A49  CA 56 0A     10T          JZ SK_NONE
+0A4C  78            4T          MOV A, B
+0A4D  07            4T          RLC
+0A4E  F6 01         7T          ORI 01h
+0A50  E6 0F         7T          ANI 0Fh
+0A52  47            4T          MOV B, A
+0A53  C3 3A 0A     10T          JMP SK_COL
+0A56  3E 0F         7T          MVI A, 0Fh
+0A58  D3 02        10T          OUT DIGP
+0A5A  3E FF         7T          MVI A, K_NONE
+0A5C  32 EC FF     13T          STA LASTKEY
+0A5F  C9           10T          RET
+0A60  1E 00         7T          MVI E, 00h
+0A62  0F            4T  SK_ROW: RRC
+0A63  DA 6A 0A     10T          JC SK_FOUND
+0A66  1C            4T          INR E
+0A67  C3 62 0A     10T          JMP SK_ROW
+0A6A  3E 0F         7T          MVI A, 0Fh
+0A6C  D3 02        10T          OUT DIGP
+0A6E  7B            4T          MOV A, E
+0A6F  87            4T          ADD A
+0A70  87            4T          ADD A
+0A71  81            4T          ADD C
+0A72  21 54 00     10T          LXI H, KEYTBL
+0A75  85            4T          ADD L
+0A76  6F            4T          MOV L, A
+0A77  D2 7B 0A     10T          JNC SK_NC
+0A7A  24            4T          INR H
+0A7B  56            7T  SK_NC:  MOV D, M
+0A7C  3A EC FF     13T          LDA LASTKEY
+0A7F  BA            4T          CMP D
+0A80  3E FF         7T          MVI A, K_NONE
+0A82  C8           10T          RZ
+0A83  7A            4T          MOV A, D
+0A84  32 EC FF     13T          STA LASTKEY
+0A87  C9           10T          RET
+0A88  0E 12         7T          MVI C, 18
+0A8A  3E 80         7T  BC_LP:  MVI A, 80h
+0A8C  D3 04        10T          OUT KBP
+0A8E  CD 2B 0A     17T          CALL DLY_1MS
+0A91  AF            4T          XRA A
+0A92  D3 04        10T          OUT KBP
+0A94  CD 2B 0A     17T          CALL DLY_1MS
+0A97  0D            4T          DCR C
+0A98  C2 8A 0A     10T          JNZ BC_LP
+0A9B  C9           10T          RET
+0A9C  0E 3C         7T          MVI C, 60
+0A9E  C3 8A 0A     10T          JMP BC_LP
+0AA1  0E C8         7T          MVI C, 200
+0AA3  C3 8A 0A     10T          JMP BC_LP
+0AA6  F5           11T          PUSH PSW
+0AA7  3A 80 FF     13T          LDA TICKL
+0AAA  3C            4T          INR A
+0AAB  32 80 FF     13T          STA TICKL
+0AAE  C2 B8 0A     10T          JNZ TMISR_X        ; переноса нет - выходим
+0AB1  3A 81 FF     13T          LDA TICKH          ; тик 256 -> инкремент старшего байта
+0AB4  3C            4T          INR A
+0AB5  32 81 FF     13T          STA TICKH
+0AB8  F1           10T          POP PSW
+0AB9  FB            4T          EI                 ; вход в прерывание сбросил IE - восстановить
+0ABA  C9           10T          RET

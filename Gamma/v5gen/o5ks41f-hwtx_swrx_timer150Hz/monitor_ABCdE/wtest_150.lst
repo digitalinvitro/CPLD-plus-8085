@@ -1,0 +1,407 @@
+8000  3E 0F         7T          MVI A, 0Fh          ; гасим разряды и колонки клавиатуры
+8002  D3 02        10T          OUT DIGP             ; (монитор при GO уже погасил; повтор не мешает)
+8004  3E FF         7T          MVI A, 0FFh
+8006  D3 01        10T          OUT SEGP
+8008  AF            4T          XRA A
+8009  D3 04        10T          OUT KBP             ; зуммер off
+800B  21 57 83     10T          LXI H, MSG0
+800E  CD 40 83     17T          CALL TX_STR          ; баннер
+8011  3E 42         7T          MVI A, 'B'
+8013  32 95 FF     13T          STA WCH
+8016  3E 06         7T          MVI A, G1
+8018  32 96 FF     13T          STA WGD0
+801B  CD 4C 83     17T          CALL WSHOW           ; '1' на индикаторе
+801E  CD 59 80     17T          CALL WRBYTE_PH
+8021  CD 54 81     17T          CALL PR_SPEED
+8024  3E 57         7T          MVI A, 'W'
+8026  32 95 FF     13T          STA WCH
+8029  3E 5B         7T          MVI A, G2
+802B  32 96 FF     13T          STA WGD0
+802E  CD 4C 83     17T          CALL WSHOW
+8031  CD 7A 80     17T          CALL WRWORD_PH
+8034  CD 54 81     17T          CALL PR_SPEED
+8037  3E 55         7T          MVI A, 'U'
+8039  32 95 FF     13T          STA WCH
+803C  3E 4F         7T          MVI A, G3
+803E  32 96 FF     13T          STA WGD0
+8041  CD 4C 83     17T          CALL WSHOW
+8044  CD A1 80     17T          CALL WRBURST_PH
+8047  CD 54 81     17T          CALL PR_SPEED
+804A  21 8E 83     10T          LXI H, MSGDONE
+804D  CD 40 83     17T          CALL TX_STR
+8050  3E 5E         7T          MVI A, Gd           ; 'd' на индикаторе
+8052  32 96 FF     13T          STA WGD0
+8055  CD 4C 83     17T          CALL WSHOW
+8058  C9           10T          RET                 ; -> RET_FROM_USER монитора (OK + меню)
+8059  CD C3 80     17T          CALL PH_INIT
+805C  21 00 84     10T          LXI H, WRBASE
+805F  36 A5         7T          MVI M, 0A5h          ; запись байта (10T)
+8061  23            6T          INX H                ; (6T)
+8062  CD FD 80     17T          CALL INCBYT
+8065  CD 18 81     17T          CALL CHKPH_H         ; CY=1: конец фазы; Z=1: рестарт HL
+8068  D2 6E 80     10T          JNC WRB_CHK
+806B  C3 DE 80     10T          JMP PH_FIN
+806E  CA 74 80     10T          JZ WRB_RST           ; Z=1: проход завершён, тиков мало
+8071  C3 5F 80     10T          JMP WRB_LP
+8074  21 00 84     10T          LXI H, WRBASE        ; рестарт указателя (новый проход)
+8077  C3 5F 80     10T          JMP WRB_LP
+807A  CD C3 80     17T          CALL PH_INIT
+807D  21 00 84     10T          LXI H, WRBASE
+8080  3E A5         7T          MVI A, 0A5h
+8082  77            7T          MOV M, A            ; младший байт слова (7T)
+8083  23            6T          INX H               ; (6T)
+8084  77            7T          MOV M, A            ; старший байт слова (7T)
+8085  23            6T          INX H               ; (6T)
+8086  CD FD 80     17T          CALL INCBYT
+8089  CD FD 80     17T          CALL INCBYT
+808C  CD 18 81     17T          CALL CHKPH_H
+808F  D2 95 80     10T          JNC WRW_CHK
+8092  C3 DE 80     10T          JMP PH_FIN
+8095  CA 9B 80     10T          JZ WRW_RST
+8098  C3 82 80     10T          JMP WRW_LP
+809B  21 00 84     10T          LXI H, WRBASE
+809E  C3 82 80     10T          JMP WRW_LP
+80A1  CD C3 80     17T          CALL PH_INIT
+80A4  01 00 84     10T          LXI B, WRBASE
+80A7  3E A5         7T          MVI A, 0A5h
+80A9  02            7T          STAX B              ; запись по (BC) (7T)
+80AA  03            6T          INX B               ; (6T)
+80AB  CD FD 80     17T          CALL INCBYT
+80AE  CD 21 81     17T          CALL CHKPH_B
+80B1  D2 B7 80     10T          JNC WRU_CHK
+80B4  C3 DE 80     10T          JMP PH_FIN
+80B7  CA BD 80     10T          JZ WRU_RST
+80BA  C3 A9 80     10T          JMP WRU_LP
+80BD  01 00 84     10T          LXI B, WRBASE
+80C0  C3 A9 80     10T          JMP WRU_LP
+80C3  AF            4T          XRA A
+80C4  32 90 FF     13T          STA BYTL
+80C7  32 91 FF     13T          STA BYTH
+80CA  32 92 FF     13T          STA BYTU
+80CD  3A 80 FF     13T          LDA TICKL
+80D0  32 93 FF     13T          STA T0L             ; T0 = TICK (снимаем ДО EI)
+80D3  3A 81 FF     13T          LDA TICKH
+80D6  32 94 FF     13T          STA T0H
+80D9  3E DE         7T          MVI A, 0DEh
+80DB  30            4T          SIM
+80DC  FB            4T          EI
+80DD  C9           10T          RET
+80DE  F3            4T          DI
+80DF  3E DE         7T          MVI A, 0DEh         ; M7.5=1: тики остановлены
+80E1  30            4T          SIM
+80E2  3A 80 FF     13T          LDA TICKL
+80E5  5F            4T          MOV E, A            ; E = TICKL
+80E6  3A 93 FF     13T          LDA T0L
+80E9  4F            4T          MOV C, A            ; C = T0L
+80EA  7B            4T          MOV A, E
+80EB  91            4T          SUB C               ; A = TICKL - T0L, CY = заём
+80EC  32 93 FF     13T          STA T0L
+80EF  3A 81 FF     13T          LDA TICKH
+80F2  5F            4T          MOV E, A
+80F3  3A 94 FF     13T          LDA T0H
+80F6  4F            4T          MOV C, A
+80F7  7B            4T          MOV A, E
+80F8  99            4T          SBB C               ; A = TICKH - T0H - заём
+80F9  32 94 FF     13T          STA T0H             ; T0H:T0L = тики фазы (>= 45)
+80FC  C9           10T          RET
+80FD  3A 90 FF     13T          LDA BYTL
+8100  C6 01         7T          ADI 1
+8102  32 90 FF     13T          STA BYTL
+8105  C0           10T          RNZ
+8106  3A 91 FF     13T          LDA BYTH
+8109  C6 01         7T          ADI 1
+810B  32 91 FF     13T          STA BYTH
+810E  C0           10T          RNZ
+810F  3A 92 FF     13T          LDA BYTU
+8112  C6 01         7T          ADI 1
+8114  32 92 FF     13T          STA BYTU
+8117  C9           10T          RET
+8118  7C            4T          MOV A, H            ; фазы B/W: указатель HL
+8119  FE FF         7T          CPI 0FFh
+811B  C2 2A 81     10T          JNZ CHKPH_NO        ; проход не завершён: CY=0
+811E  C3 2D 81     10T          JMP CHK_TICKS
+8121  78            4T          MOV A, B            ; фаза U: указатель BC
+8122  FE FF         7T          CPI 0FFh
+8124  C2 2A 81     10T          JNZ CHKPH_NO
+8127  C3 2D 81     10T          JMP CHK_TICKS       ; B == FFh: полный проход - к проверке тиков
+812A  AF            4T          XRA A               ; A = 0, CY = 0 (XRA сбрасывает CY)
+812B  3C            4T          INR A               ; A = 1: Z=0, CY не тронут -> "пишем дальше"
+812C  C9           10T          RET
+812D  3A 80 FF     13T          LDA TICKL
+8130  5F            4T          MOV E, A
+8131  3A 93 FF     13T          LDA T0L
+8134  4F            4T          MOV C, A
+8135  7B            4T          MOV A, E
+8136  91            4T          SUB C               ; A = TICKL - T0L, CY = заём
+8137  5F            4T          MOV E, A            ; E = младший байт разности
+8138  3A 81 FF     13T          LDA TICKH
+813B  57            4T          MOV D, A
+813C  3A 94 FF     13T          LDA T0H
+813F  4F            4T          MOV C, A
+8140  7A            4T          MOV A, D
+8141  99            4T          SBB C               ; A = TICKH - T0H - заём
+8142  57            4T          MOV D, A            ; DE = тики фазы (16 бит)
+8143  7A            4T          MOV A, D
+8144  B7            4T          ORA A
+8145  C2 52 81     10T          JNZ CHKT_END         ; тиков > 255 - точно конец
+8148  7B            4T          MOV A, E
+8149  FE 2D         7T          CPI TICKS_MIN
+814B  DA 50 81     10T          JC CHK_RESTART       ; тиков < 45: рестарт указателя (CY=0)
+814E  37            4T          STC                 ; тиков >= 45: конец фазы
+814F  C9           10T          RET
+8150  AF            4T          XRA A               ; A=0 -> Z=1, CY=0 (признак рестарта)
+8151  C9           10T          RET
+8152  37            4T          STC
+8153  C9           10T          RET
+8154  3E 0D         7T          MVI A, 0Dh
+8156  CD 2C 83     17T          CALL TXW
+8159  3E 0A         7T          MVI A, 0Ah
+815B  CD 2C 83     17T          CALL TXW
+815E  3A 95 FF     13T          LDA WCH
+8161  CD 2C 83     17T          CALL TXW
+8164  3E 20         7T          MVI A, ' '
+8166  CD 2C 83     17T          CALL TXW
+8169  3E 20         7T          MVI A, ' '
+816B  CD 2C 83     17T          CALL TXW
+816E  AF            4T          XRA A                ; QR = 0
+816F  32 9A FF     13T          STA QR0
+8172  32 9B FF     13T          STA QR1
+8175  32 9C FF     13T          STA QR2
+8178  CD B1 81     17T          CALL CPMDB          ; MD = BYT
+817B  0E 07         7T          MVI C, 7
+817D  CD C4 81     17T          CALL SHLMD          ; MD = BYT << 7
+8180  CD DF 81     17T          CALL ADDQR          ; QR += MD
+8183  CD B1 81     17T          CALL CPMDB          ; MD = BYT << 4:
+8186  0E 04         7T          MVI C, 4
+8188  CD C4 81     17T          CALL SHLMD
+818B  CD DF 81     17T          CALL ADDQR
+818E  CD B1 81     17T          CALL CPMDB          ; MD = BYT << 2:
+8191  0E 02         7T          MVI C, 2
+8193  CD C4 81     17T          CALL SHLMD
+8196  CD DF 81     17T          CALL ADDQR
+8199  CD B1 81     17T          CALL CPMDB          ; MD = BYT << 1:
+819C  0E 01         7T          MVI C, 1
+819E  CD C4 81     17T          CALL SHLMD
+81A1  CD DF 81     17T          CALL ADDQR          ; QR = BYT x 150
+81A4  CD 01 82     17T          CALL DIV24
+81A7  CD B1 82     17T          CALL PR_DEC24
+81AA  21 83 83     10T          LXI H, MSGUN         ; " bytes/s" + CR LF
+81AD  CD 40 83     17T          CALL TX_STR
+81B0  C9           10T          RET
+81B1  3A 90 FF     13T          LDA BYTL
+81B4  32 97 FF     13T          STA MD0
+81B7  3A 91 FF     13T          LDA BYTH
+81BA  32 98 FF     13T          STA MD1
+81BD  3A 92 FF     13T          LDA BYTU
+81C0  32 99 FF     13T          STA MD2
+81C3  C9           10T          RET
+81C4  AF            4T          XRA A               ; A = 0 (CY не определён - чистим)
+81C5  3A 97 FF     13T          LDA MD0
+81C8  87            4T          ADD A               ; MD0 <<= 1 (вход CY=0)
+81C9  32 97 FF     13T          STA MD0
+81CC  3A 98 FF     13T          LDA MD1
+81CF  17            4T          RAL                 ; MD1 = (MD1<<1)|CY(из MD0)
+81D0  32 98 FF     13T          STA MD1
+81D3  3A 99 FF     13T          LDA MD2
+81D6  17            4T          RAL                 ; MD2 = (MD2<<1)|CY(из MD1); старш. бит - в CY
+81D7  32 99 FF     13T          STA MD2             ; (переполнение MD не грозит: BYT*128 < 2^24)
+81DA  0D            4T          DCR C
+81DB  C2 C4 81     10T          JNZ SHLMD
+81DE  C9           10T          RET
+81DF  3A 97 FF     13T          LDA MD0
+81E2  5F            4T          MOV E, A            ; E = MD0
+81E3  3A 9A FF     13T          LDA QR0
+81E6  83            4T          ADD E
+81E7  32 9A FF     13T          STA QR0
+81EA  3A 98 FF     13T          LDA MD1
+81ED  5F            4T          MOV E, A            ; E = MD1
+81EE  3A 9B FF     13T          LDA QR1
+81F1  8B            4T          ADC E
+81F2  32 9B FF     13T          STA QR1
+81F5  3A 99 FF     13T          LDA MD2
+81F8  5F            4T          MOV E, A            ; E = MD2
+81F9  3A 9C FF     13T          LDA QR2
+81FC  8B            4T          ADC E
+81FD  32 9C FF     13T          STA QR2
+8200  C9           10T          RET
+8201  AF            4T          XRA A
+8202  32 9D FF     13T          STA RR0
+8205  32 9E FF     13T          STA RR1
+8208  32 97 FF     13T          STA MD0
+820B  32 98 FF     13T          STA MD1
+820E  32 99 FF     13T          STA MD2
+8211  0E 18         7T          MVI C, 24           ; счётчик бит (C!)
+8213  3A 9C FF     13T          LDA QR2
+8216  07            4T          RLC                 ; старший бит QR2 -> CY (сохранить!)
+8217  47            4T          MOV B, A            ; временно: B = QR2<<1 (без переноса) - НЕТ:
+8218  F5           11T          PUSH PSW            ; сохранить CY = снятый старший бит QR2
+8219  AF            4T          XRA A               ; CY = 0 (очистить вход для QR0)
+821A  3A 9A FF     13T          LDA QR0
+821D  17            4T          RAL                 ; QR0 = (QR0<<1)|0; CY = старший бит QR0
+821E  32 9A FF     13T          STA QR0
+8221  3A 9B FF     13T          LDA QR1
+8224  17            4T          RAL                 ; QR1 = (QR1<<1)|CY(из QR0)
+8225  32 9B FF     13T          STA QR1
+8228  3A 9C FF     13T          LDA QR2
+822B  17            4T          RAL                 ; QR2 = (QR2<<1)|CY(из QR1); НО старший
+822C  32 9C FF     13T          STA QR2             ; бит QR2 при этом затёрт смещением
+822F  F1           10T          POP PSW             ; восстановить CY = снятый бит делимого
+8230  3E 00         7T          MVI A, 0
+8232  CE 00         7T          ACI 0               ; A = CY (0/1)
+8234  47            4T          MOV B, A            ; B = бит делимого
+8235  3A 9D FF     13T          LDA RR0
+8238  87            4T          ADD A               ; RR0 <<= 1; CY = старший бит RR0 (перенос)
+8239  5F            4T          MOV E, A            ; E = сдвинутый RR0 (перенос уже в CY)
+823A  3E 00         7T          MVI A, 0
+823C  CE 00         7T          ACI 0               ; A = CY (0/1) - перенос из RR0
+823E  57            4T          MOV D, A            ; D = перенос
+823F  7B            4T          MOV A, E
+8240  B0            4T          ORA B               ; вставка бита делимого в младший бит RR0
+8241  32 9D FF     13T          STA RR0             ; (ORA сбросил CY - перенос уже в D)
+8244  3A 9E FF     13T          LDA RR1
+8247  87            4T          ADD A               ; RR1 <<= 1; CY = старший бит RR1
+8248  5F            4T          MOV E, A            ; (старший бит RR1 теряется: R < Y <= 65535)
+8249  7A            4T          MOV A, D            ; A = перенос из RR0
+824A  B3            4T          ORA E               ; RR1 | перенос в младший бит
+824B  32 9E FF     13T          STA RR1
+824E  3A 97 FF     13T          LDA MD0
+8251  87            4T          ADD A               ; MD0 <<= 1; CY = старший бит MD0
+8252  32 97 FF     13T          STA MD0
+8255  3A 98 FF     13T          LDA MD1
+8258  17            4T          RAL                 ; MD1 = (MD1<<1)|CY(из MD0)
+8259  32 98 FF     13T          STA MD1
+825C  3A 99 FF     13T          LDA MD2
+825F  17            4T          RAL                 ; MD2 = (MD2<<1)|CY(из MD1)
+8260  32 99 FF     13T          STA MD2
+8263  3A 94 FF     13T          LDA T0H
+8266  57            4T          MOV D, A            ; D = Y_hi
+8267  3A 9E FF     13T          LDA RR1
+826A  92            4T          SUB D               ; A = RR1 - Y_hi, CY = заём
+826B  DA 9A 82     10T          JC DIV24_NEXT       ; RR1 < Y_hi -> RR < Y: бит частного = 0
+826E  C2 7C 82     10T          JNZ DIV24_GE        ; RR1 > Y_hi -> RR > Y: вычитаем
+8271  3A 93 FF     13T          LDA T0L
+8274  57            4T          MOV D, A            ; D = Y_lo
+8275  3A 9D FF     13T          LDA RR0
+8278  92            4T          SUB D               ; A = RR0 - Y_lo, CY = заём
+8279  DA 9A 82     10T          JC DIV24_NEXT       ; RR0 < Y_lo -> RR < Y: бит частного = 0
+827C  3A 93 FF     13T          LDA T0L
+827F  57            4T          MOV D, A            ; D = Y_lo
+8280  3A 9D FF     13T          LDA RR0
+8283  92            4T          SUB D
+8284  32 9D FF     13T          STA RR0
+8287  3A 94 FF     13T          LDA T0H
+828A  57            4T          MOV D, A            ; D = Y_hi (SBB учтёт CY от младшего)
+828B  3A 9E FF     13T          LDA RR1
+828E  9A            4T          SBB D
+828F  32 9E FF     13T          STA RR1
+8292  3A 97 FF     13T          LDA MD0
+8295  F6 01         7T          ORI 1
+8297  32 97 FF     13T          STA MD0
+829A  0D            4T          DCR C
+829B  C2 13 82     10T          JNZ DIV24_LP
+829E  3A 97 FF     13T          LDA MD0
+82A1  32 9A FF     13T          STA QR0
+82A4  3A 98 FF     13T          LDA MD1
+82A7  32 9B FF     13T          STA QR1
+82AA  3A 99 FF     13T          LDA MD2
+82AD  32 9C FF     13T          STA QR2
+82B0  C9           10T          RET
+82B1  0E 00         7T          MVI C, 0
+82B3  16 06         7T          MVI D, 6
+82B5  21 95 83     10T          LXI H, DECPOW
+82B8  7E            7T          MOV A, M
+82B9  32 99 FF     13T          STA MD2
+82BC  23            6T          INX H
+82BD  7E            7T          MOV A, M
+82BE  32 98 FF     13T          STA MD1
+82C1  23            6T          INX H
+82C2  7E            7T          MOV A, M
+82C3  32 97 FF     13T          STA MD0
+82C6  23            6T          INX H
+82C7  06 00         7T          MVI B, 0            ; B = счётчик цифры 0..9
+82C9  3A 97 FF     13T          LDA MD0
+82CC  5F            4T          MOV E, A
+82CD  3A 9A FF     13T          LDA QR0
+82D0  93            4T          SUB E
+82D1  32 9A FF     13T          STA QR0
+82D4  3A 98 FF     13T          LDA MD1
+82D7  5F            4T          MOV E, A
+82D8  3A 9B FF     13T          LDA QR1
+82DB  9B            4T          SBB E
+82DC  32 9B FF     13T          STA QR1
+82DF  3A 99 FF     13T          LDA MD2
+82E2  5F            4T          MOV E, A
+82E3  3A 9C FF     13T          LDA QR2
+82E6  9B            4T          SBB E
+82E7  32 9C FF     13T          STA QR2
+82EA  DA F1 82     10T          JC PRD_RESTORE      ; заём: QR < MD - конец вычитаний
+82ED  04            4T          INR B               ; (B = счётчик цифр 0..9)
+82EE  C3 C9 82     10T          JMP PRD_LOOP
+82F1  3A 97 FF     13T          LDA MD0
+82F4  5F            4T          MOV E, A
+82F5  3A 9A FF     13T          LDA QR0
+82F8  83            4T          ADD E
+82F9  32 9A FF     13T          STA QR0
+82FC  3A 98 FF     13T          LDA MD1
+82FF  5F            4T          MOV E, A
+8300  3A 9B FF     13T          LDA QR1
+8303  8B            4T          ADC E
+8304  32 9B FF     13T          STA QR1
+8307  3A 99 FF     13T          LDA MD2
+830A  5F            4T          MOV E, A
+830B  3A 9C FF     13T          LDA QR2
+830E  8B            4T          ADC E
+830F  32 9C FF     13T          STA QR2
+8312  78            4T          MOV A, B
+8313  B1            4T          ORA C               ; цифра != 0 ИЛИ уже печатали?
+8314  CA 1F 83     10T          JZ PRD_SKIP
+8317  0E 01         7T          MVI C, 1            ; уже печатали
+8319  78            4T          MOV A, B
+831A  C6 30         7T          ADI '0'
+831C  CD 2C 83     17T          CALL TXW
+831F  15            4T          DCR D
+8320  C2 B8 82     10T          JNZ PRD_LP
+8323  79            4T          MOV A, C
+8324  B7            4T          ORA A
+8325  C0           10T          RNZ
+8326  3E 30         7T          MVI A, '0'
+8328  CD 2C 83     17T          CALL TXW
+832B  C9           10T          RET
+832C  F5           11T          PUSH PSW
+832D  C5           11T          PUSH B
+832E  D5           11T          PUSH D
+832F  E5           11T          PUSH H
+8330  5F            4T          MOV E, A
+8331  DB 04        10T          IN KBP
+8333  E6 20         7T          ANI TXRDY
+8335  CA 31 83     10T          JZ TXW_W
+8338  7B            4T          MOV A, E
+8339  D3 08        10T          OUT TXP
+833B  E1           10T          POP H
+833C  D1           10T          POP D
+833D  C1           10T          POP B
+833E  F1           10T          POP PSW
+833F  C9           10T          RET
+8340  7E            7T          MOV A, M
+8341  B7            4T          ORA A
+8342  C8           10T          RZ
+8343  E5           11T          PUSH H
+8344  CD 2C 83     17T          CALL TXW
+8347  E1           10T          POP H
+8348  23            6T          INX H
+8349  C3 40 83     10T          JMP TX_STR
+834C  3A 96 FF     13T          LDA WGD0
+834F  2F            4T          CMA
+8350  D3 01        10T          OUT SEGP
+8352  3E 07         7T          MVI A, 07h          ; левый разряд LD1 (dig3=0)
+8354  D3 02        10T          OUT DIGP
+8356  C9           10T          RET
+8357  52 41 4D 20 77 72 69 74 65 20 73 70 65 65 64 20 74 65 73 74 20 28 52 53 54 37 2E 35 20 31 35 30 48 7A 20 74 69 6D 65 72 29 0D 0A 00      MSG0:   DB 'RAM write speed test (RST7.5 150Hz timer)', 0Dh, 0Ah, 00h
+8383  20 62 79 74 65 73 2F 73 0D 0A 00      MSGUN:  DB ' bytes/s', 0Dh, 0Ah, 00h
+838E  64 6F 6E 65 0D 0A 00      MSGDONE: DB 'done', 0Dh, 0Ah, 00h
+8395  01 86 A0          DECPOW: DB 01h, 86h, 0A0h   ; 100000 = 0x186A0
+8398  00 27 10                  DB 00h, 27h, 10h    ;  10000 = 0x2710
+839B  00 03 E8                  DB 00h, 03h, 0E8h   ;   1000 = 0x3E8
+839E  00 00 64                  DB 00h, 00h, 64h    ;    100 = 0x64
+83A1  00 00 0A                  DB 00h, 00h, 0Ah    ;     10 = 0xA
+83A4  00 00 01                  DB 00h, 00h, 01h    ;      1 = 0x1
