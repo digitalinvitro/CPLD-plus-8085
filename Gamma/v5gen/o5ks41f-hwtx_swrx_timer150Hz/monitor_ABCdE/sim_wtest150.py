@@ -290,6 +290,8 @@ class CPU8085:
         if op == 0x76:  # HLT
             self.halted = True
             return 7
+        if op == 0x00:  # NOP (нужен MAIN_LOOP монитора: SCAN_KEY NOP)
+            return 4
         if 0x40 <= op <= 0x7F:  # MOV
             src = op & 7
             dst = (op >> 3) & 7
@@ -483,7 +485,11 @@ class CPU8085:
             return 10
         if op == 0xC7 or op in (0xCF, 0xD7, 0xDF, 0xE7, 0xEF, 0xF7, 0xFF):  # RST
             self.push(self.pc)
-            self.pc = (op & 0x38) << 3
+            # Вектор RST n = n*8: биты 3..5 опкода уже содержат n, так
+            # что вектор = op & 0x38 (БЕЗ дополнительного сдвига: раньше
+            # было (op & 0x38) << 3 и RST 2 уводил PC на 0080h - в
+            # баннер; найдено при симуляции apidemo на API v4.05).
+            self.pc = op & 0x38
             return 12
         if op == 0xE9:  # PCHL
             self.pc = self.hl()
